@@ -134,15 +134,6 @@ export function Header() {
               </span>
             </Link>
 
-            {/* Grid Menu Button */}
-            <motion.button
-              className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-foreground hover:bg-white/10 transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label="Menu"
-            >
-              <LayoutGrid className="w-4 h-4" />
-            </motion.button>
           </div>
 
           {/* Mobile Menu Button */}

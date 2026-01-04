@@ -181,45 +181,7 @@ export function HeroSection() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Left Social Sidebar */}
-      <motion.div
-        className="absolute left-6 lg:left-8 top-1/2 -translate-y-1/2 z-20 hidden xl:flex flex-col items-center gap-5"
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1, duration: 0.6 }}
-      >
-        <span
-          className="text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-medium"
-          style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-        >
-          Follow us:
-        </span>
-        <div className="w-px h-6 bg-white/20" />
-        <div className="flex flex-col gap-3">
-          {[
-            { icon: "𝕏", href: siteConfig.social.twitter, label: "Twitter" },
-            { icon: "in", href: siteConfig.social.linkedin, label: "LinkedIn" },
-            { icon: "◎", href: siteConfig.social.instagram, label: "Instagram" },
-            { icon: "f", href: siteConfig.social.facebook, label: "Facebook" },
-          ].map((social) => (
-            <motion.a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-muted-foreground transition-colors duration-200"
-              variants={socialIconVariants}
-              initial="rest"
-              whileHover="hover"
-              whileTap={{ scale: 0.95 }}
-              aria-label={social.label}
-              style={{ willChange: "transform" }}
-            >
-              <span className="text-xs font-medium">{social.icon}</span>
-            </motion.a>
-          ))}
-        </div>
-      </motion.div>
+
 
       {/* Main Content Container */}
       <div className="relative z-10 min-h-screen flex flex-col">
@@ -309,22 +271,7 @@ export function HeroSection() {
                   <ChevronRight className="w-5 h-5" />
                 </motion.button>
 
-                {/* Slide Counter */}
-                <div className="flex items-center gap-3 ml-3 md:ml-4 text-sm">
-                  <motion.span
-                    key={currentSlide}
-                    className="text-accent font-semibold tabular-nums"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    0{currentSlide + 1}
-                  </motion.span>
-                  <span className="w-8 md:w-10 h-px bg-white/30" />
-                  <span className="text-muted-foreground tabular-nums">
-                    0{heroSlides.length}
-                  </span>
-                </div>
+
               </motion.div>
             </div>
           </div>
