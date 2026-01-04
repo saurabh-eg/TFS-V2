@@ -1,103 +1,231 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { Quote, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Card } from "@/components/ui/card";
-import { FadeIn, SlideIn } from "@/components/animations";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
-// Testimonials Section - Matching Tekmino Design
+// Animation Variants
+// ===========================================
+
+const cardVariants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? 100 : -100,
+    opacity: 0,
+    scale: 0.95,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+    scale: 1,
+    transition: {
+      duration: 0.5,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  },
+  exit: (direction: number) => ({
+    x: direction < 0 ? 100 : -100,
+    opacity: 0,
+    scale: 0.95,
+    transition: {
+      duration: 0.4,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  }),
+} satisfies Variants;
+
+const starVariants = {
+  hidden: { scale: 0, opacity: 0 },
+  visible: (i: number) => ({
+    scale: 1,
+    opacity: 1,
+    transition: {
+      duration: 0.3,
+      delay: 0.1 + i * 0.08,
+      ease: "backOut" as const,
+    },
+  }),
+} satisfies Variants;
+
+const avatarVariants = {
+  hidden: { scale: 0.8, opacity: 0 },
+  visible: {
+    scale: 1,
+    opacity: 1,
+    transition: { duration: 0.4, ease: "backOut" as const },
+  },
+  hover: {
+    scale: 1.05,
+    boxShadow: "0 0 20px rgba(211, 237, 49, 0.3)",
+    transition: { duration: 0.2 },
+  },
+} satisfies Variants;
+
+const quoteVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] as const },
+  },
+} satisfies Variants;
+
+// ===========================================
+// Testimonials Section Component
 // ===========================================
 
 export function TestimonialsSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [[page, direction], setPage] = useState([0, 0]);
+  const prefersReducedMotion = useReducedMotion();
 
-  const nextTestimonial = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
+  const paginate = useCallback((newDirection: number) => {
+    const newIndex = (currentIndex + newDirection + testimonials.length) % testimonials.length;
+    setCurrentIndex(newIndex);
+    setPage([newIndex, newDirection]);
+  }, [currentIndex]);
 
-  const prevTestimonial = () => {
-    setCurrentIndex(
-      (prev) => (prev - 1 + testimonials.length) % testimonials.length
-    );
-  };
+  const goToSlide = useCallback((index: number) => {
+    const direction = index > currentIndex ? 1 : -1;
+    setCurrentIndex(index);
+    setPage([index, direction]);
+  }, [currentIndex]);
+
+  // Auto-advance testimonials
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const interval = setInterval(() => {
+      paginate(1);
+    }, 8000);
+    return () => clearInterval(interval);
+  }, [paginate, prefersReducedMotion]);
+
+  const currentTestimonial = testimonials[currentIndex];
 
   return (
     <Section id="testimonials" spacing="lg" withGradient>
       <div className="max-w-4xl mx-auto">
-        <FadeIn>
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: prefersReducedMotion ? 0.1 : 0.6 }}
+        >
           <SectionHeader
             eyebrow="Testimonials"
             title="What Our Clients Say"
             description="Don't just take our word for it. Here's what our clients have to say about working with us."
           />
-        </FadeIn>
+        </motion.div>
 
         {/* Testimonial Slider */}
-        <SlideIn direction="up" delay={0.2}>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+        >
           <div className="relative">
             {/* Main Card */}
-            <Card variant="glass" padding="lg" className="relative overflow-hidden">
-              {/* Quote Icon */}
-              <div className="absolute top-6 left-6 opacity-20">
-                <Quote className="w-16 h-16 text-accent" />
-              </div>
+            <Card variant="glass" padding="lg" className="relative overflow-hidden min-h-96">
+              {/* Decorative Quote Icon */}
+              <motion.div 
+                className="absolute top-6 left-6 opacity-10"
+                animate={{ 
+                  rotate: [0, 5, 0],
+                  scale: [1, 1.05, 1],
+                }}
+                transition={{ 
+                  duration: 4, 
+                  repeat: Infinity, 
+                  ease: "easeInOut",
+                }}
+              >
+                <Quote className="w-20 h-20 text-accent" />
+              </motion.div>
 
               {/* Testimonial Content */}
               <div className="relative z-10">
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" custom={direction}>
                   <motion.div
                     key={currentIndex}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.3 }}
-                    className="text-center px-4 md:px-12 py-8"
+                    custom={direction}
+                    variants={prefersReducedMotion ? {} : cardVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    className="text-center px-4 md:px-12 py-6 md:py-8"
                   >
-                    {/* Stars */}
+                    {/* Stars with staggered animation */}
                     <div className="flex items-center justify-center gap-1 mb-6">
-                      {[...Array(testimonials[currentIndex].rating)].map(
-                        (_, i) => (
-                          <Star
-                            key={i}
-                            className="w-5 h-5 fill-accent text-accent"
-                          />
-                        )
-                      )}
+                      {[...Array(currentTestimonial.rating)].map((_, i) => (
+                        <motion.div
+                          key={i}
+                          custom={i}
+                          variants={prefersReducedMotion ? {} : starVariants}
+                          initial="hidden"
+                          animate="visible"
+                        >
+                          <Star className="w-5 h-5 fill-accent text-accent" />
+                        </motion.div>
+                      ))}
                     </div>
 
                     {/* Quote */}
-                    <blockquote className="text-xl md:text-2xl text-foreground font-medium leading-relaxed mb-8">
-                      "{testimonials[currentIndex].content}"
-                    </blockquote>
+                    <motion.blockquote 
+                      variants={prefersReducedMotion ? {} : quoteVariants}
+                      initial="hidden"
+                      animate="visible"
+                      className="text-lg md:text-xl lg:text-2xl text-foreground font-medium leading-relaxed mb-8"
+                    >
+                      &ldquo;{currentTestimonial.content}&rdquo;
+                    </motion.blockquote>
 
                     {/* Author */}
                     <div className="flex flex-col items-center">
-                      {/* Avatar Placeholder */}
-                      <div className="w-16 h-16 rounded-full bg-accent/20 border-2 border-accent flex items-center justify-center mb-4">
+                      {/* Avatar with glow effect */}
+                      <motion.div
+                        variants={prefersReducedMotion ? {} : avatarVariants}
+                        initial="hidden"
+                        animate="visible"
+                        whileHover="hover"
+                        className="w-16 h-16 rounded-full bg-accent/20 border-2 border-accent flex items-center justify-center mb-4 cursor-pointer"
+                      >
                         <span className="text-xl font-heading font-bold text-accent">
-                          {testimonials[currentIndex].name.charAt(0)}
+                          {currentTestimonial.name.charAt(0)}
                         </span>
-                      </div>
-                      <div className="text-foreground font-semibold text-lg">
-                        {testimonials[currentIndex].name}
-                      </div>
-                      <div className="text-muted-foreground text-sm">
-                        {testimonials[currentIndex].role},{" "}
-                        {testimonials[currentIndex].company}
-                      </div>
+                      </motion.div>
+                      <motion.div 
+                        className="text-foreground font-semibold text-lg"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.3 }}
+                      >
+                        {currentTestimonial.name}
+                      </motion.div>
+                      <motion.div 
+                        className="text-muted-foreground text-sm"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ delay: 0.35 }}
+                      >
+                        {currentTestimonial.role}, {currentTestimonial.company}
+                      </motion.div>
                     </div>
                   </motion.div>
                 </AnimatePresence>
               </div>
             </Card>
 
-            {/* Navigation Buttons */}
+            {/* Navigation */}
             <div className="flex items-center justify-center gap-4 mt-8">
+              {/* Previous Button */}
               <motion.button
-                onClick={prevTestimonial}
+                onClick={() => paginate(-1)}
                 className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-muted-foreground hover:text-accent hover:border-accent/50 transition-colors"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -109,21 +237,25 @@ export function TestimonialsSection() {
               {/* Dots Indicator */}
               <div className="flex items-center gap-2">
                 {testimonials.map((_, index) => (
-                  <button
+                  <motion.button
                     key={index}
-                    onClick={() => setCurrentIndex(index)}
-                    className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                    onClick={() => goToSlide(index)}
+                    className={`h-2 rounded-full transition-all duration-300 ${
                       index === currentIndex
                         ? "w-8 bg-accent"
-                        : "bg-white/20 hover:bg-white/40"
+                        : "w-2 bg-white/20 hover:bg-white/40"
                     }`}
+                    whileHover={{ scale: 1.2 }}
+                    whileTap={{ scale: 0.9 }}
                     aria-label={`Go to testimonial ${index + 1}`}
+                    aria-current={index === currentIndex ? "true" : "false"}
                   />
                 ))}
               </div>
 
+              {/* Next Button */}
               <motion.button
-                onClick={nextTestimonial}
+                onClick={() => paginate(1)}
                 className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-muted-foreground hover:text-accent hover:border-accent/50 transition-colors"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -133,7 +265,7 @@ export function TestimonialsSection() {
               </motion.button>
             </div>
           </div>
-        </SlideIn>
+        </motion.div>
       </div>
     </Section>
   );

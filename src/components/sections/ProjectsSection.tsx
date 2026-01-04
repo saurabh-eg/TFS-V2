@@ -2,46 +2,152 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useInView, type Variants } from "framer-motion";
+import { useRef } from "react";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Card, CardImage } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { FadeIn, SlideIn, StaggerContainer } from "@/components/animations";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
-// Projects Section - Matching Tekmino Design
+// Animation Variants
+// ===========================================
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.1,
+    },
+  },
+} satisfies Variants;
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  },
+} satisfies Variants;
+
+const overlayVariants = {
+  rest: { opacity: 0 },
+  hover: { 
+    opacity: 1,
+    transition: { duration: 0.3, ease: "easeOut" as const },
+  },
+} satisfies Variants;
+
+const iconButtonVariants = {
+  rest: { scale: 0.8, opacity: 0 },
+  hover: { 
+    scale: 1, 
+    opacity: 1,
+    transition: { duration: 0.25, ease: "backOut" as const },
+  },
+} satisfies Variants;
+
+const imageVariants = {
+  rest: { scale: 1 },
+  hover: { 
+    scale: 1.08,
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
+  },
+} satisfies Variants;
+
+const tagContainerVariants = {
+  rest: { y: 10, opacity: 0.8 },
+  hover: { 
+    y: 0, 
+    opacity: 1,
+    transition: { 
+      duration: 0.3, 
+      ease: "easeOut" as const,
+      staggerChildren: 0.05,
+    },
+  },
+} satisfies Variants;
+
+const tagVariants = {
+  rest: { y: 5, opacity: 0.7 },
+  hover: { 
+    y: 0, 
+    opacity: 1,
+    transition: { duration: 0.2 },
+  },
+} satisfies Variants;
+
+// ===========================================
+// Projects Section Component
 // ===========================================
 
 export function ProjectsSection() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.2 });
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <Section id="projects" background="secondary" spacing="lg" withPattern>
-      <FadeIn>
+      {/* Section Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.5 }}
+        transition={{ duration: prefersReducedMotion ? 0.1 : 0.6 }}
+      >
         <SectionHeader
           eyebrow="Our Work"
           title="Featured Projects"
           description="Explore our portfolio of successful projects that showcase our expertise in delivering exceptional digital solutions."
         />
-      </FadeIn>
+      </motion.div>
 
       {/* Projects Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+      <motion.div
+        ref={containerRef}
+        variants={prefersReducedMotion ? {} : containerVariants}
+        initial="hidden"
+        animate={isInView ? "visible" : "hidden"}
+        className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
+      >
         {projects.map((project, index) => (
-          <ProjectCard key={project.title} project={project} index={index} />
+          <ProjectCard 
+            key={project.title} 
+            project={project} 
+            index={index}
+            prefersReducedMotion={prefersReducedMotion}
+          />
         ))}
-      </div>
+      </motion.div>
 
       {/* View All Link */}
-      <FadeIn delay={0.6}>
-        <div className="flex justify-center mt-12">
-          <Button asChild variant="outline" size="lg">
-            <Link href="/projects">
-              View All Projects
+      <motion.div 
+        className="flex justify-center mt-12 lg:mt-16"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.5, duration: 0.5 }}
+      >
+        <Button asChild variant="outline" size="lg">
+          <Link href="/projects" className="group">
+            View All Projects
+            <motion.span
+              className="inline-block ml-1"
+              whileHover={{ x: 2, y: -2 }}
+              transition={{ duration: 0.2 }}
+            >
               <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </Button>
-        </div>
-      </FadeIn>
+            </motion.span>
+          </Link>
+        </Button>
+      </motion.div>
     </Section>
   );
 }
@@ -53,68 +159,99 @@ export function ProjectsSection() {
 interface ProjectCardProps {
   project: (typeof projects)[0];
   index: number;
+  prefersReducedMotion: boolean;
 }
 
-function ProjectCard({ project, index }: ProjectCardProps) {
+function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps) {
   return (
-    <SlideIn direction="up" delay={index * 0.1}>
-      <Link href={project.href} className="group block h-full">
-        <Card variant="interactive" padding="none" className="overflow-hidden h-full flex flex-col">
-          {/* Project Image */}
-          <CardImage aspectRatio="video" className="relative">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-linear-to-t from-background/60 to-transparent" />
+    <motion.div
+      variants={prefersReducedMotion ? {} : cardVariants}
+      className="h-full"
+    >
+      <Link href={project.href} className="block h-full">
+        <motion.div
+          initial="rest"
+          whileHover="hover"
+          animate="rest"
+          className="h-full"
+        >
+          <Card 
+            variant="interactive" 
+            padding="none" 
+            className="overflow-hidden h-full flex flex-col group"
+          >
+            {/* Project Image */}
+            <CardImage aspectRatio="video" className="relative overflow-hidden">
+              {/* Image with zoom effect */}
+              <motion.div 
+                className="absolute inset-0"
+                variants={prefersReducedMotion ? {} : imageVariants}
+              >
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+                  className="object-cover"
+                />
+              </motion.div>
 
-            {/* Hover Overlay */}
-            <motion.div
-              className="absolute inset-0 bg-accent/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              initial={false}
-            >
-              <div className="w-14 h-14 rounded-full bg-background flex items-center justify-center">
-                <ExternalLink className="w-6 h-6 text-accent" />
-              </div>
-            </motion.div>
-          </CardImage>
+              {/* Gradient Overlay (always visible) */}
+              <div className="absolute inset-0 bg-linear-to-t from-background/70 via-background/20 to-transparent" />
 
-          {/* Project Info */}
-          <div className="p-6">
-            {/* Category */}
-            <span className="inline-block text-accent text-xs font-medium uppercase tracking-wider mb-2">
-              {project.category}
-            </span>
-
-            {/* Title */}
-            <h3 className="text-xl font-heading font-semibold text-foreground mb-2 group-hover:text-accent transition-colors">
-              {project.title}
-            </h3>
-
-            {/* Description */}
-            <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-              {project.description}
-            </p>
-
-            {/* Technologies */}
-            <div className="flex flex-wrap gap-2">
-              {project.technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-3 py-1 text-xs bg-white/5 border border-white/10 rounded-full text-muted-foreground"
+              {/* Hover Overlay */}
+              <motion.div
+                className="absolute inset-0 bg-accent/85 flex items-center justify-center"
+                variants={prefersReducedMotion ? {} : overlayVariants}
+              >
+                <motion.div 
+                  className="w-14 h-14 rounded-full bg-background flex items-center justify-center shadow-lg"
+                  variants={prefersReducedMotion ? {} : iconButtonVariants}
                 >
-                  {tech}
+                  <ExternalLink className="w-6 h-6 text-accent" />
+                </motion.div>
+              </motion.div>
+
+              {/* Category Badge */}
+              <div className="absolute top-4 left-4">
+                <span className="px-3 py-1.5 bg-background/80 backdrop-blur-sm rounded-full text-xs font-medium text-accent uppercase tracking-wider">
+                  {project.category}
                 </span>
-              ))}
+              </div>
+            </CardImage>
+
+            {/* Project Info */}
+            <div className="p-5 md:p-6 flex flex-col flex-1">
+              {/* Title */}
+              <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-2 group-hover:text-accent transition-colors duration-200">
+                {project.title}
+              </h3>
+
+              {/* Description */}
+              <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1">
+                {project.description}
+              </p>
+
+              {/* Technologies with slide-up animation */}
+              <motion.div 
+                className="flex flex-wrap gap-2"
+                variants={prefersReducedMotion ? {} : tagContainerVariants}
+              >
+                {project.technologies.map((tech) => (
+                  <motion.span
+                    key={tech}
+                    variants={prefersReducedMotion ? {} : tagVariants}
+                    className="px-3 py-1 text-xs bg-white/5 border border-white/10 rounded-full text-muted-foreground hover:border-accent/30 hover:text-foreground transition-colors duration-200"
+                  >
+                    {tech}
+                  </motion.span>
+                ))}
+              </motion.div>
             </div>
-          </div>
-        </Card>
+          </Card>
+        </motion.div>
       </Link>
-    </SlideIn>
+    </motion.div>
   );
 }
 
