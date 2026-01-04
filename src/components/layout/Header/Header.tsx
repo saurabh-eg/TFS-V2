@@ -124,8 +124,7 @@ export function Header() {
               <span className="absolute inset-0 bg-accent rounded-full" />
               {/* Text - turns white on hover */}
               <motion.span
-                className="relative z-30 pl-12 pr-6 py-2.5 text-background font-semibold text-sm transition-colors duration-300 group-hover:text-foreground"
-                whileHover={{ x: -10 }}
+                className="relative z-30 pl-12 pr-6 py-2.5 text-background font-semibold text-sm transition-all duration-300 group-hover:text-foreground group-hover:-translate-x-2.5"
               >
                 Get Started
               </motion.span>

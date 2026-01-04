@@ -268,8 +268,7 @@ export function HeroSection() {
                       <span className="absolute inset-0 bg-accent rounded-full" />
                       {/* Text - turns white on hover */}
                       <motion.span
-                        className="relative z-30 pl-14 md:pl-16 pr-6 md:pr-8 py-3 md:py-4 text-background font-semibold text-sm md:text-base transition-colors duration-300 group-hover:text-foreground"
-                        whileHover={{ scale: 1.02, x: -12 }}
+                        className="relative z-30 pl-14 md:pl-16 pr-6 md:pr-8 py-3 md:py-4 text-background font-semibold text-sm md:text-base transition-all duration-300 group-hover:text-foreground group-hover:scale-[1.02] group-hover:-translate-x-3"
                       >
                         Explore More
                       </motion.span>
