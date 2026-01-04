@@ -224,10 +224,7 @@ export function HeroSection() {
       {/* Main Content Container */}
       <div className="relative z-10 min-h-screen flex flex-col">
         <div className="flex-1 flex items-center">
-          <div
-            className="w-full max-w-[1320px] mx-auto"
-            style={{ paddingLeft: 'clamp(80px, 10vw, 160px)', paddingRight: 'clamp(16px, 3vw, 64px)' }}
-          >
+          <div className="w-full max-w-[1320px] mx-auto px-4 md:px-8 lg:pl-16 lg:pr-12 xl:pl-32 xl:pr-16">
             <div className="max-w-3xl pt-28 md:pt-32 pb-40 md:pb-48">
               {/* Content with staggered animations */}
               <AnimatePresence mode="wait">

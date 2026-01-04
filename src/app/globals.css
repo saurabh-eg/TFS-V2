@@ -147,9 +147,14 @@
    Base Styles
    ============================================ */
 
-* {
-  margin: 0;
-  padding: 0;
+/* 
+   Note: Tailwind v4 Preflight handles the CSS reset automatically.
+   We only add box-sizing here for elements Tailwind might miss.
+   Margin and padding resets are handled by Preflight.
+*/
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
