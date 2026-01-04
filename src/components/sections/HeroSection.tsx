@@ -190,60 +190,73 @@ export function HeroSection() {
           <div className="w-full max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16">
             <div className="max-w-3xl pt-36 md:pt-44 pb-40 md:pb-48 ml-6 lg:ml-12">
               {/* Content with staggered animations */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentSlide}
-                  variants={containerVariants}
-                  initial="hidden"
-                  animate="visible"
-                  exit="exit"
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+              >
+
+                {/* Main Heading with clip-path reveal */}
+                <div className="mb-6 md:mb-8">
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] font-heading font-bold text-foreground leading-[1.05] tracking-tight">
+                    Bridging the Gap Between <br className="hidden lg:block" />
+                    <span className="text-transparent bg-clip-text bg-linear-to-r from-white via-white to-white/70">
+                      Ideas
+                    </span>{" "}
+                    and{" "}
+                    <span className="text-accent relative inline-block">
+                      Digital Reality
+                      <svg
+                        className="absolute w-full h-3 -bottom-1 left-0 text-accent/30"
+                        viewBox="0 0 100 10"
+                        preserveAspectRatio="none"
+                      >
+                        <path
+                          d="M0 5 Q 50 10 100 5"
+                          stroke="currentColor"
+                          strokeWidth="3"
+                          fill="none"
+                        />
+                      </svg>
+                    </span>
+                    .
+                  </h1>
+                </div>
+
+                {/* Description */}
+                <motion.p
+                  variants={itemVariants}
+                  className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-lg mb-8 md:mb-10 leading-relaxed"
                 >
+                  Transform your business with cutting-edge technology solutions tailored
+                  to your unique needs, ensuring scalable growth and operational excellence.
+                </motion.p>
 
-                  {/* Main Heading with clip-path reveal */}
-                  <div className="mb-6 md:mb-8 overflow-hidden">
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] font-heading font-bold text-foreground leading-[1.05] tracking-tight">
-                      {currentHero.headline.map((line, i) => (
-                        <motion.span
-                          key={i}
-                          className="block overflow-hidden"
-                          custom={i}
-                          variants={headlineVariants}
-                        >
-                          <span className="block">{line}</span>
-                        </motion.span>
-                      ))}
-                    </h1>
-                  </div>
-
-                  {/* Description */}
-                  <motion.p
-                    variants={itemVariants}
-                    className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-lg mb-8 md:mb-10 leading-relaxed"
+                {/* CTA Button - Arrow expands from left, arrow stays right */}
+                <motion.div variants={itemVariants}>
+                  <Link
+                    href="/services"
+                    className="group inline-flex items-center relative"
+                    onMouseEnter={() => setIsAutoPlaying(false)}
+                    onMouseLeave={() => setIsAutoPlaying(true)}
                   >
-                    {currentHero.description}
-                  </motion.p>
-
-                  {/* CTA Button - Arrow expands from left, arrow stays right */}
-                  <motion.div variants={itemVariants}>
-                    <Link href="/services" className="group inline-flex items-center relative">
-                      {/* Orange Pill Background */}
-                      <span className="absolute inset-0 bg-accent rounded-full" />
-                      {/* Text - turns white on hover */}
-                      <motion.span
-                        className="relative z-30 pl-14 md:pl-16 pr-6 md:pr-8 py-3 md:py-4 text-background font-semibold text-sm md:text-base transition-all duration-300 group-hover:text-foreground group-hover:scale-[1.02] group-hover:-translate-x-3"
-                      >
-                        Explore More
-                      </motion.span>
-                      {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
-                      <span
-                        className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-[2px]"
-                      >
-                        <ArrowUpRight className="w-5 h-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </span>
-                    </Link>
-                  </motion.div>
+                    {/* Orange Pill Background */}
+                    <span className="absolute inset-0 bg-accent rounded-full" />
+                    {/* Text - turns white on hover */}
+                    <motion.span
+                      className="relative z-30 pl-14 md:pl-16 pr-6 md:pr-8 py-3 md:py-4 text-background font-semibold text-sm md:text-base transition-all duration-300 group-hover:text-foreground group-hover:scale-[1.02] group-hover:-translate-x-3"
+                    >
+                      Explore More
+                    </motion.span>
+                    {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
+                    <span
+                      className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-[2px]"
+                    >
+                      <ArrowUpRight className="w-5 h-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </Link>
                 </motion.div>
-              </AnimatePresence>
+              </motion.div>
 
               {/* Slider Navigation */}
               <motion.div
@@ -278,8 +291,8 @@ export function HeroSection() {
         </div>
 
         {/* Feature Cards - Bottom Right */}
-        <div className="absolute bottom-0 right-0 z-20 hidden lg:flex">
-          <div className="flex gap-[1px] bg-[#282926] rounded-tl-2xl overflow-hidden">
+        <div className="absolute bottom-16 right-0 z-20 hidden lg:flex pr-16 pb-8">
+          <div className="flex gap-4">
             {featureCards.map((card, index) => (
               <motion.div
                 key={card.title}
@@ -287,25 +300,22 @@ export function HeroSection() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   delay: 0.8 + index * 0.15,
-                  duration: 0.6,
+                  duration: 0.8,
                   ease: [0.16, 1, 0.3, 1] as const,
                 }}
-                whileHover={{ y: -4 }}
-                className="w-64 lg:w-72 xl:w-80 p-5 lg:p-6 bg-[#191a18] first:rounded-tl-2xl transition-all duration-300"
+                className="w-64 lg:w-72 xl:w-80 p-5 lg:p-6 bg-[#18181b] rounded-2xl transition-all duration-300 border border-white/5"
               >
                 <div className="flex items-start gap-4">
-                  <motion.div
-                    className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-accent flex items-center justify-center shrink-0"
-                    whileHover={{ scale: 1.05, rotate: 5 }}
-                    transition={{ duration: 0.2 }}
+                  <div
+                    className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-accent flex items-center justify-center shrink-0 border border-accent"
                   >
-                    <card.icon className="w-5 h-5 lg:w-6 lg:h-6 text-background" />
-                  </motion.div>
+                    <card.icon className="w-5 h-5 lg:w-6 lg:h-6 text-background" strokeWidth={2} />
+                  </div>
                   <div className="min-w-0">
-                    <h3 className="text-base lg:text-lg font-heading font-semibold text-foreground mb-1">
+                    <h3 className="text-base lg:text-lg font-heading font-semibold text-white mb-1">
                       {card.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+                    <p className="text-sm text-gray-400 leading-relaxed line-clamp-2">
                       {card.description}
                     </p>
                   </div>
