@@ -224,9 +224,9 @@ export function HeroSection() {
       {/* Main Content Container */}
       <div className="relative z-10 min-h-screen flex flex-col">
         <div className="flex-1 flex items-center">
-          {/* Using Tailwind instead of container-xl, with more left padding to clear social sidebar */}
-          <div className="w-full max-w-[1320px] mx-auto px-6 md:px-12 lg:pl-24 xl:pl-48">
-            <div className="max-w-3xl pt-28 md:pt-32 pb-40 md:pb-48">
+          {/* Aligned with header: same container padding + matching left margin for logo alignment */}
+          <div className="w-full max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16">
+            <div className="max-w-3xl pt-36 md:pt-44 pb-40 md:pb-48 ml-6 lg:ml-12">
               {/* Content with staggered animations */}
               <AnimatePresence mode="wait">
                 <motion.div
@@ -236,16 +236,6 @@ export function HeroSection() {
                   animate="visible"
                   exit="exit"
                 >
-                  {/* Eyebrow Badge */}
-                  <motion.div
-                    variants={itemVariants}
-                    className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 mb-6 md:mb-8"
-                  >
-                    <Lightbulb className="w-4 h-4 text-accent" />
-                    <span className="text-sm text-foreground/90 font-medium">
-                      {currentHero.badge}
-                    </span>
-                  </motion.div>
 
                   {/* Main Heading with clip-path reveal */}
                   <div className="mb-6 md:mb-8 overflow-hidden">
@@ -271,24 +261,24 @@ export function HeroSection() {
                     {currentHero.description}
                   </motion.p>
 
-                  {/* CTA Button - Arrow circle tucked under the orange pill */}
+                  {/* CTA Button - Arrow expands from left, arrow stays right */}
                   <motion.div variants={itemVariants}>
                     <Link href="/services" className="group inline-flex items-center relative">
-                      {/* Orange Pill - on top (z-10) */}
+                      {/* Orange Pill Background */}
+                      <span className="absolute inset-0 bg-accent rounded-full" />
+                      {/* Text - turns white on hover */}
                       <motion.span
-                        className="relative z-10 px-6 md:px-8 py-3 md:py-4 bg-accent text-background font-semibold text-sm md:text-base rounded-full transition-all duration-300 group-hover:bg-accent/90"
-                        whileHover={{ scale: 1.02 }}
+                        className="relative z-30 pl-14 md:pl-16 pr-6 md:pr-8 py-3 md:py-4 text-background font-semibold text-sm md:text-base transition-colors duration-300 group-hover:text-foreground"
+                        whileHover={{ scale: 1.02, x: -12 }}
                       >
                         Explore More
                       </motion.span>
-                      {/* Dark Arrow Circle - behind the pill */}
-                      <motion.span
-                        className="absolute right-0 translate-x-1/2 w-12 h-12 md:w-14 md:h-14 bg-background rounded-full flex items-center justify-center border-2 border-accent"
-                        whileHover={{ scale: 1.05 }}
-                        transition={{ duration: 0.2 }}
+                      {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
+                      <span
+                        className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-[2px]"
                       >
-                        <ArrowUpRight className="w-5 h-5 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </motion.span>
+                        <ArrowUpRight className="w-5 h-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
                     </Link>
                   </motion.div>
                 </motion.div>

@@ -115,18 +115,23 @@ export function Header() {
               <Search className="w-4 h-4" />
             </motion.button>
 
-            {/* Get Started Button - Arrow circle behind the pill */}
+            {/* Get Started Button - Arrow expands from left, arrow stays right */}
             <Link
               href="/contact"
               className="group inline-flex items-center relative"
             >
-              {/* Orange Pill - on top */}
-              <span className="relative z-10 px-6 py-2.5 bg-accent text-background font-semibold text-sm rounded-full transition-colors group-hover:bg-accent/90">
+              {/* Orange Pill Background */}
+              <span className="absolute inset-0 bg-accent rounded-full" />
+              {/* Text - turns white on hover */}
+              <motion.span
+                className="relative z-30 pl-12 pr-6 py-2.5 text-background font-semibold text-sm transition-colors duration-300 group-hover:text-foreground"
+                whileHover={{ x: -10 }}
+              >
                 Get Started
-              </span>
-              {/* Dark Arrow Circle - behind the pill */}
-              <span className="absolute right-0 translate-x-1/2 w-10 h-10 bg-background rounded-full flex items-center justify-center border-2 border-accent transition-transform group-hover:scale-105">
-                <ArrowUpRight className="w-4 h-4 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </motion.span>
+              {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
+              <span className="absolute left-0 top-0 bottom-0 z-20 w-10 bg-background rounded-full flex items-center justify-end pr-2.5 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-[2px]">
+                <ArrowUpRight className="w-4 h-4 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </Link>
 
