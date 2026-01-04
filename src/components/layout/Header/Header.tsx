@@ -73,25 +73,21 @@ export function Header() {
           : "bg-transparent py-5"
       )}
     >
-      <div className="container-xl">
+      {/* Using Tailwind instead of custom container-xl */}
+      <div className="w-full max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16">
         <nav className="flex items-center justify-between">
-          {/* Logo - Tekmino Style */}
+          {/* Logo - shifted right to align with navbar elements */}
           <Link
             href="/"
-            className="relative z-50 flex items-center gap-3 group"
+            className="relative z-50 flex items-center group ml-6 lg:ml-12"
           >
-            <motion.div
-              className="w-11 h-11 bg-accent rounded-xl flex items-center justify-center border-2 border-accent"
-              whileHover={{ scale: 1.05, rotate: 5 }}
+            <motion.img
+              src="/images/logo/logo-orange-transparent.png"
+              alt="Tech Field Solution"
+              className="h-16 md:h-20 lg:h-[88px] w-auto"
+              whileHover={{ scale: 1.02 }}
               transition={{ duration: 0.2 }}
-            >
-              <span className="text-background font-heading font-bold text-xl">
-                T
-              </span>
-            </motion.div>
-            <span className="text-xl font-heading font-bold text-foreground hidden sm:block group-hover:text-accent transition-colors">
-              {siteConfig.name}
-            </span>
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -118,20 +114,22 @@ export function Header() {
             >
               <Search className="w-4 h-4" />
             </motion.button>
-            
-            {/* Get Started Button - Tekmino Style */}
+
+            {/* Get Started Button - Arrow circle behind the pill */}
             <Link
               href="/contact"
-              className="group inline-flex items-center"
+              className="group inline-flex items-center relative"
             >
-              <span className="px-6 py-2.5 bg-accent text-background font-semibold text-sm rounded-l-full transition-colors group-hover:bg-accent/90">
+              {/* Orange Pill - on top */}
+              <span className="relative z-10 px-6 py-2.5 bg-accent text-background font-semibold text-sm rounded-full transition-colors group-hover:bg-accent/90">
                 Get Started
               </span>
-              <span className="w-10 h-10 bg-accent rounded-full flex items-center justify-center -ml-1 transition-transform group-hover:scale-105">
-                <ArrowUpRight className="w-4 h-4 text-background transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              {/* Dark Arrow Circle - behind the pill */}
+              <span className="absolute right-0 translate-x-1/2 w-10 h-10 bg-background rounded-full flex items-center justify-center border-2 border-accent transition-transform group-hover:scale-105">
+                <ArrowUpRight className="w-4 h-4 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </Link>
-            
+
             {/* Grid Menu Button */}
             <motion.button
               className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-foreground hover:bg-white/10 transition-colors"
@@ -291,7 +289,7 @@ interface MobileMenuProps {
 
 function MobileMenu({ isOpen, pathname, onClose }: MobileMenuProps) {
   const navItems = siteConfig.mainNav as unknown as NavItemType[];
-  
+
   return (
     <AnimatePresence>
       {isOpen && (

@@ -9,37 +9,37 @@
   /* ==========================================
      Color Palette
      ========================================== */
-  
+
   /* Primary Colors */
   --color-background: #050505;
   --color-background-secondary: #191a18;
-  --color-accent: #d3ed31;
-  --color-accent-hover: #e5f755;
-  --color-accent-rgb: 211, 237, 49;
-  
+  --color-accent: #EB7416;
+  --color-accent-hover: #FF8C2E;
+  --color-accent-rgb: 235, 116, 22;
+
   /* Text Colors */
   --color-text-primary: #f6f7f7;
   --color-text-secondary: #bcbdb9;
   --color-text-muted: #999996;
-  
+
   /* Border Colors */
   --color-border: #282926;
   --color-border-light: #494a46;
-  --color-border-accent: rgba(211, 237, 49, 0.5);
-  
+  --color-border-accent: rgba(235, 116, 22, 0.5);
+
   /* Status Colors */
   --color-success: #22c55e;
   --color-error: #ef4444;
   --color-warning: #f59e0b;
   --color-info: #3b82f6;
-  
+
   /* ==========================================
      Typography
      ========================================== */
-  
+
   --font-heading: var(--font-manrope), 'Manrope', sans-serif;
   --font-body: var(--font-inter), 'Inter', sans-serif;
-  
+
   /* Font Sizes (Desktop) */
   --text-h1: 74px;
   --text-h2: 48px;
@@ -50,22 +50,22 @@
   --text-body: 16px;
   --text-small: 14px;
   --text-xs: 12px;
-  
+
   /* Line Heights */
   --leading-tight: 1.1;
   --leading-snug: 1.25;
   --leading-normal: 1.5;
   --leading-relaxed: 1.625;
-  
+
   /* Letter Spacing */
   --tracking-tight: -0.03em;
   --tracking-normal: 0;
   --tracking-wide: 0.02em;
-  
+
   /* ==========================================
      Spacing
      ========================================== */
-  
+
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -79,49 +79,51 @@
   --space-20: 80px;
   --space-24: 96px;
   --space-32: 128px;
-  
+
   /* Section Padding */
   --section-padding-y: 120px;
   --section-padding-y-mobile: 60px;
-  
+
   /* Container */
   --container-max: 1320px;
-  --container-padding: 15px;
-  
+  --container-padding: 24px;
+  --container-padding-lg: 48px;
+  --container-padding-xl: 64px;
+
   /* ==========================================
      Borders & Radius
      ========================================== */
-  
+
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
   --radius-2xl: 24px;
   --radius-full: 9999px;
-  
+
   /* ==========================================
      Shadows
      ========================================== */
-  
+
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
   --shadow-glow: 0 0 40px rgba(211, 237, 49, 0.15);
-  
+
   /* ==========================================
      Transitions
      ========================================== */
-  
+
   --transition-fast: 150ms ease;
   --transition-normal: 300ms ease;
   --transition-slow: 500ms ease;
   --transition-bounce: 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  
+
   /* ==========================================
      Z-Index Scale
      ========================================== */
-  
+
   --z-dropdown: 100;
   --z-sticky: 200;
   --z-fixed: 300;
@@ -178,7 +180,12 @@ body {
    Typography Base
    ============================================ */
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   color: var(--color-text-primary);
   font-family: var(--font-heading);
   font-weight: 600;
@@ -187,12 +194,29 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0;
 }
 
-h1 { font-size: clamp(45px, 5vw, var(--text-h1)); }
-h2 { font-size: clamp(30px, 4vw, var(--text-h2)); }
-h3 { font-size: clamp(25px, 3vw, var(--text-h3)); }
-h4 { font-size: clamp(20px, 2.5vw, var(--text-h4)); }
-h5 { font-size: var(--text-h5); }
-h6 { font-size: var(--text-h6); }
+h1 {
+  font-size: clamp(45px, 5vw, var(--text-h1));
+}
+
+h2 {
+  font-size: clamp(30px, 4vw, var(--text-h2));
+}
+
+h3 {
+  font-size: clamp(25px, 3vw, var(--text-h3));
+}
+
+h4 {
+  font-size: clamp(20px, 2.5vw, var(--text-h4));
+}
+
+h5 {
+  font-size: var(--text-h5);
+}
+
+h6 {
+  font-size: var(--text-h6);
+}
 
 p {
   margin-bottom: 1rem;
@@ -258,6 +282,64 @@ a:hover {
   max-width: var(--container-max);
   margin: 0 auto;
   padding: 0 var(--container-padding);
+}
+
+/* Container Sizes with Responsive Padding */
+.container-xl {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+.container-lg {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+.container-md {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+.container-sm {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+/* Responsive Container Padding */
+@media (min-width: 768px) {
+
+  .container-xl,
+  .container-lg,
+  .container-md,
+  .container-sm,
+  .container-custom {
+    padding-left: var(--container-padding-lg);
+    padding-right: var(--container-padding-lg);
+  }
+}
+
+@media (min-width: 1280px) {
+
+  .container-xl,
+  .container-lg,
+  .container-md,
+  .container-sm,
+  .container-custom {
+    padding-left: var(--container-padding-xl);
+    padding-right: var(--container-padding-xl);
+  }
 }
 
 /* Section */

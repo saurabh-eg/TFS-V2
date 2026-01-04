@@ -167,9 +167,9 @@ export function HeroSection() {
               className="object-cover object-center"
               priority
             />
-            {/* Gradient Overlays */}
-            <div className="absolute inset-0 bg-background/75" />
-            <div className="absolute inset-0 bg-linear-to-r from-background via-background/85 to-background/30" />
+            {/* Gradient Overlays - Lightened for better image visibility */}
+            <div className="absolute inset-0 bg-background/50" />
+            <div className="absolute inset-0 bg-linear-to-r from-background/80 via-background/60 to-transparent" />
             {/* Subtle noise texture */}
             <div
               className="absolute inset-0 opacity-[0.015] mix-blend-overlay"
@@ -224,7 +224,8 @@ export function HeroSection() {
       {/* Main Content Container */}
       <div className="relative z-10 min-h-screen flex flex-col">
         <div className="flex-1 flex items-center">
-          <div className="w-full max-w-[1320px] mx-auto px-4 md:px-8 lg:pl-16 lg:pr-12 xl:pl-32 xl:pr-16">
+          {/* Using Tailwind instead of container-xl, with more left padding to clear social sidebar */}
+          <div className="w-full max-w-[1320px] mx-auto px-6 md:px-12 lg:pl-24 xl:pl-48">
             <div className="max-w-3xl pt-28 md:pt-32 pb-40 md:pb-48">
               {/* Content with staggered animations */}
               <AnimatePresence mode="wait">
@@ -270,28 +271,23 @@ export function HeroSection() {
                     {currentHero.description}
                   </motion.p>
 
-                  {/* CTA Button with glow effect */}
+                  {/* CTA Button - Arrow circle tucked under the orange pill */}
                   <motion.div variants={itemVariants}>
-                    <Link href="/services" className="group inline-flex items-center">
+                    <Link href="/services" className="group inline-flex items-center relative">
+                      {/* Orange Pill - on top (z-10) */}
                       <motion.span
-                        className="px-6 md:px-8 py-3 md:py-4 bg-transparent border-2 border-accent text-accent font-semibold text-sm md:text-base rounded-l-full transition-all duration-300"
-                        whileHover={{ backgroundColor: "rgba(211, 237, 49, 0.1)" }}
+                        className="relative z-10 px-6 md:px-8 py-3 md:py-4 bg-accent text-background font-semibold text-sm md:text-base rounded-full transition-all duration-300 group-hover:bg-accent/90"
+                        whileHover={{ scale: 1.02 }}
                       >
                         Explore More
                       </motion.span>
+                      {/* Dark Arrow Circle - behind the pill */}
                       <motion.span
-                        className="w-12 h-12 md:w-14 md:h-14 bg-accent rounded-full flex items-center justify-center -ml-1 relative overflow-hidden"
-                        whileHover={{ scale: 1.1 }}
+                        className="absolute right-0 translate-x-1/2 w-12 h-12 md:w-14 md:h-14 bg-background rounded-full flex items-center justify-center border-2 border-accent"
+                        whileHover={{ scale: 1.05 }}
                         transition={{ duration: 0.2 }}
                       >
-                        {/* Glow effect on hover */}
-                        <motion.span
-                          className="absolute inset-0 bg-white/20 rounded-full"
-                          initial={{ scale: 0, opacity: 0 }}
-                          whileHover={{ scale: 1.5, opacity: 0 }}
-                          transition={{ duration: 0.4 }}
-                        />
-                        <ArrowUpRight className="w-5 h-5 text-background relative z-10" />
+                        <ArrowUpRight className="w-5 h-5 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </motion.span>
                     </Link>
                   </motion.div>
