@@ -1,0 +1,122 @@
+import mongoose, { Schema, Document, Model } from "mongoose";
+
+/**
+ * Project Interface
+ */
+export interface IProject extends Document {
+  _id: mongoose.Types.ObjectId;
+  title: string;
+  slug: string;
+  client: string;
+  category: string;
+  shortDescription: string;
+  description: string;
+  challenge: string;
+  solution: string;
+  results: string;
+  coverImage: string;
+  images: string[];
+  technologies: string[];
+  liveUrl: string;
+  featured: boolean;
+  isActive: boolean;
+  seo: {
+    metaTitle: string;
+    metaDescription: string;
+    ogImage: string;
+  };
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+/**
+ * Project Schema
+ */
+const ProjectSchema = new Schema<IProject>(
+  {
+    title: {
+      type: String,
+      required: [true, "Title is required"],
+      trim: true,
+      maxlength: [100, "Title cannot exceed 100 characters"],
+    },
+    slug: {
+      type: String,
+      required: [true, "Slug is required"],
+      unique: true,
+      lowercase: true,
+      trim: true,
+    },
+    client: {
+      type: String,
+      default: "",
+    },
+    category: {
+      type: String,
+      required: [true, "Category is required"],
+    },
+    shortDescription: {
+      type: String,
+      required: [true, "Short description is required"],
+      maxlength: [200, "Short description cannot exceed 200 characters"],
+    },
+    description: {
+      type: String,
+      required: [true, "Description is required"],
+    },
+    challenge: {
+      type: String,
+      default: "",
+    },
+    solution: {
+      type: String,
+      default: "",
+    },
+    results: {
+      type: String,
+      default: "",
+    },
+    coverImage: {
+      type: String,
+      required: [true, "Cover image is required"],
+    },
+    images: {
+      type: [String],
+      default: [],
+    },
+    technologies: {
+      type: [String],
+      default: [],
+    },
+    liveUrl: {
+      type: String,
+      default: "",
+    },
+    featured: {
+      type: Boolean,
+      default: false,
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
+    seo: {
+      metaTitle: { type: String, default: "" },
+      metaDescription: { type: String, default: "" },
+      ogImage: { type: String, default: "" },
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+// Indexes
+ProjectSchema.index({ slug: 1 });
+ProjectSchema.index({ isActive: 1, featured: -1, createdAt: -1 });
+ProjectSchema.index({ category: 1, isActive: 1 });
+
+export const Project: Model<IProject> =
+  mongoose.models.Project || mongoose.model<IProject>("Project", ProjectSchema);
+
+export default Project;
