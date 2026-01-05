@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView, type Variants } from "framer-motion";
+import { motion, useInView, useScroll, useTransform, type Variants } from "framer-motion";
 import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { ArrowUpRight } from "lucide-react";
@@ -57,13 +57,58 @@ const stepVariants: Variants = {
     },
 };
 
-const lineVariants: Variants = {
-    hidden: { scaleY: 0 },
-    visible: {
-        scaleY: 1,
-        transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.3 },
-    },
-};
+// ===========================================
+// Process Step Component with Scroll Detection
+// ===========================================
+
+interface ProcessStepProps {
+    step: (typeof processSteps)[0];
+    index: number;
+    prefersReducedMotion: boolean;
+    isActive: boolean;
+}
+
+function ProcessStep({ step, index, prefersReducedMotion, isActive }: ProcessStepProps) {
+    const stepRef = useRef<HTMLDivElement>(null);
+    const isInView = useInView(stepRef, {
+        once: false,
+        amount: 0.5,
+        margin: "-100px 0px -100px 0px"
+    });
+
+    // Dot is filled when it's in view
+    const isFilled = isInView || isActive;
+
+    return (
+        <motion.div
+            ref={stepRef}
+            variants={prefersReducedMotion ? {} : stepVariants}
+            className="relative flex gap-6"
+        >
+            {/* Number Circle - fills when in view */}
+            <motion.div
+                className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm z-10 border-2 transition-all duration-500"
+                animate={{
+                    backgroundColor: isFilled ? "var(--color-accent)" : "transparent",
+                    borderColor: isFilled ? "var(--color-accent)" : "rgba(255,255,255,0.2)",
+                    color: isFilled ? "#050505" : "#f6f7f7",
+                }}
+            >
+                {step.number}.
+            </motion.div>
+
+            {/* Content Card */}
+            <div className="flex-1 bg-background/50 backdrop-blur-sm rounded-xl p-6 border border-white/5 hover:border-[var(--color-teal)]/30 transition-colors duration-300">
+                <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-2">
+                    {step.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                    {step.description}
+                </p>
+            </div>
+        </motion.div>
+    );
+}
 
 // ===========================================
 // Working Process Section Component
@@ -71,11 +116,21 @@ const lineVariants: Variants = {
 
 export function WorkingProcessSection() {
     const sectionRef = useRef<HTMLDivElement>(null);
+    const stepsContainerRef = useRef<HTMLDivElement>(null);
     const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
     const prefersReducedMotion = useReducedMotion();
 
+    // Scroll progress for the line animation
+    const { scrollYProgress } = useScroll({
+        target: stepsContainerRef,
+        offset: ["start center", "end center"]
+    });
+
+    // Transform scroll progress to line height
+    const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+
     return (
-        <Section id="process" spacing="lg" background="secondary">
+        <Section id="process" spacing="sm" background="secondary">
             <div
                 ref={sectionRef}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center"
@@ -130,44 +185,35 @@ export function WorkingProcessSection() {
                     animate={isInView ? "visible" : "hidden"}
                     className="relative lg:col-span-7"
                 >
-                    {/* Vertical Connecting Line */}
-                    <motion.div
-                        variants={prefersReducedMotion ? {} : lineVariants}
-                        className="absolute left-6 top-10 bottom-10 w-0.5 bg-[var(--color-teal)]/30 origin-top hidden md:block"
-                        style={{
-                            background:
-                                "repeating-linear-gradient(to bottom, var(--color-teal) 0, var(--color-teal) 8px, transparent 8px, transparent 16px)",
-                        }}
-                    />
+                    {/* Vertical Connecting Line - grows with scroll */}
+                    <div className="absolute left-6 top-6 bottom-6 w-0.5 hidden md:block overflow-hidden">
+                        {/* Background dashed line */}
+                        <div
+                            className="absolute inset-0 opacity-30"
+                            style={{
+                                background:
+                                    "repeating-linear-gradient(to bottom, rgba(255,255,255,0.3) 0, rgba(255,255,255,0.3) 8px, transparent 8px, transparent 16px)",
+                            }}
+                        />
+                        {/* Animated fill line */}
+                        <motion.div
+                            className="absolute top-0 left-0 w-full bg-[var(--color-accent)] origin-top"
+                            style={{
+                                height: lineHeight,
+                            }}
+                        />
+                    </div>
 
                     {/* Process Steps */}
-                    <div className="space-y-6">
+                    <div ref={stepsContainerRef} className="space-y-6">
                         {processSteps.map((step, index) => (
-                            <motion.div
+                            <ProcessStep
                                 key={step.number}
-                                variants={prefersReducedMotion ? {} : stepVariants}
-                                className="relative flex gap-6"
-                            >
-                                {/* Number Circle */}
-                                <div
-                                    className={`flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm z-10 ${index === 0
-                                        ? "bg-[var(--color-teal)] text-background"
-                                        : "bg-white/10 text-foreground border border-white/20"
-                                        }`}
-                                >
-                                    {step.number}.
-                                </div>
-
-                                {/* Content Card */}
-                                <div className="flex-1 bg-background/50 backdrop-blur-sm rounded-xl p-6 border border-white/5 hover:border-[var(--color-teal)]/30 transition-colors duration-300">
-                                    <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-2">
-                                        {step.title}
-                                    </h3>
-                                    <p className="text-muted-foreground text-sm leading-relaxed">
-                                        {step.description}
-                                    </p>
-                                </div>
-                            </motion.div>
+                                step={step}
+                                index={index}
+                                prefersReducedMotion={prefersReducedMotion}
+                                isActive={false}
+                            />
                         ))}
                     </div>
                 </motion.div>
