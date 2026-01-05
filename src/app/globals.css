@@ -17,10 +17,9 @@
   --color-accent-hover: #FF8C2E;
   --color-accent-rgb: 235, 116, 22;
 
-  /* Teal/Lime Colors */
-  --color-teal: #e5b941d8;
-  --color-teal-dark: 	#1bdbdb;
-  --color-teal-rgb: 27, 219, 219;
+  /* Gold/Yellow Accent Colors */
+  --color-gold: #e5b941;
+  --color-gold-rgb: 229, 185, 65;
 
   /* Text Colors */
   --color-text-primary: #f6f7f7;
@@ -146,7 +145,7 @@
   --color-background: var(--color-background);
   --color-foreground: var(--color-text-primary);
   --color-accent: var(--color-accent);
-  --color-teal: 	#1BDBDB;
+  --color-gold: #e5b941;
   --font-sans: var(--font-body);
   --font-heading: var(--font-heading);
 }

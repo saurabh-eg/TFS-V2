@@ -57,12 +57,12 @@ export function ServicesSection() {
           viewport={{ once: true }}
           transition={{ duration: prefersReducedMotion ? 0.1 : 0.6 }}
         >
-          <span className="text-[var(--color-teal)] text-sm font-medium tracking-wider uppercase mb-4 block">
+          <span className="text-[var(--color-gold)] text-sm font-medium tracking-wider uppercase mb-4 block">
             // Our Services
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
             Services That Drive{" "}
-            <span className="text-[var(--color-teal)]">Results</span>.
+            <span className="text-[var(--color-gold)]">Results</span>.
           </h2>
         </motion.div>
 
@@ -132,16 +132,16 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
       className="h-full"
     >
       <Link href={service.href} className="block h-full">
-        <div className="group h-full min-h-[280px] bg-[#1E2939] rounded-2xl border border-white/5 hover:border-[var(--color-teal)]/50 transition-all duration-300 relative overflow-hidden">
+        <div className="group h-full min-h-[280px] bg-[#1E2939] rounded-2xl border border-white/5 hover:border-[var(--color-gold)]/50 transition-all duration-300 relative overflow-hidden">
           {/* Card Number - stays dark on hover */}
           <div className="absolute top-0 right-0 w-16 h-16 bg-[#1E2939] rounded-bl-2xl flex items-center justify-center z-10">
-            <span className="text-[var(--color-teal)] text-sm font-medium">
+            <span className="text-[var(--color-gold)] text-sm font-medium">
               {cardIndex}.
             </span>
           </div>
 
           {/* Main Content Area - gets hover color */}
-          <div className="h-full p-6 lg:p-8 flex flex-col group-hover:bg-[var(--color-teal)] rounded-2xl transition-all duration-300">
+          <div className="h-full p-6 lg:p-8 flex flex-col group-hover:bg-[var(--color-gold)] rounded-2xl transition-all duration-300">
             {/* Title - fixed height for 2 lines */}
             <h3 className="text-xl lg:text-2xl font-heading font-semibold text-foreground mb-4 mt-6 transition-colors duration-300 group-hover:!text-black pr-12 min-h-[3.5rem] lg:min-h-[4rem]">
               {service.title}
@@ -153,7 +153,7 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
             </p>
 
             {/* Learn More Link */}
-            <div className="flex items-center gap-1 text-[var(--color-teal)] group-hover:text-background transition-colors duration-300 mt-auto">
+            <div className="flex items-center gap-1 text-[var(--color-gold)] group-hover:text-background transition-colors duration-300 mt-auto">
               <span className="text-sm font-medium">Learn more</span>
               <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </div>
