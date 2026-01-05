@@ -71,8 +71,8 @@ function ProcessStep({ step, index, prefersReducedMotion, isActive }: ProcessSte
     const stepRef = useRef<HTMLDivElement>(null);
     const isInView = useInView(stepRef, {
         once: false,
-        amount: 0.5,
-        margin: "-100px 0px -100px 0px"
+        amount: 0.3,
+        margin: "-50px 0px -50px 0px"
     });
 
     // Dot is filled when it's in view
@@ -81,30 +81,54 @@ function ProcessStep({ step, index, prefersReducedMotion, isActive }: ProcessSte
     return (
         <motion.div
             ref={stepRef}
-            variants={prefersReducedMotion ? {} : stepVariants}
+            initial={{ opacity: 0, x: 40 }}
+            animate={{
+                opacity: isInView ? 1 : 0.3,
+                x: isInView ? 0 : 40,
+            }}
+            transition={{
+                duration: prefersReducedMotion ? 0.1 : 0.6,
+                ease: [0.16, 1, 0.3, 1],
+            }}
             className="relative flex gap-6"
         >
             {/* Number Circle - fills when in view */}
             <motion.div
-                className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm z-10 border-2 transition-all duration-500"
+                className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm z-10 border-2"
                 animate={{
                     backgroundColor: isFilled ? "var(--color-accent)" : "transparent",
                     borderColor: isFilled ? "var(--color-accent)" : "rgba(255,255,255,0.2)",
                     color: isFilled ? "#050505" : "#f6f7f7",
                 }}
+                transition={{
+                    duration: 0.5,
+                    ease: [0.16, 1, 0.3, 1],
+                }}
             >
                 {step.number}.
             </motion.div>
 
-            {/* Content Card */}
-            <div className="flex-1 bg-[#1E2939] rounded-xl p-6 border border-white/5 hover:border-[var(--color-teal)]/30 transition-colors duration-300">
+            {/* Content Card - appears with scroll */}
+            <motion.div
+                className="flex-1 bg-[#1E2939] rounded-xl p-6 border border-white/5 hover:border-[var(--color-teal)]/30"
+                animate={{
+                    opacity: isInView ? 1 : 0.4,
+                    scale: isInView ? 1 : 0.95,
+                    y: isInView ? 0 : 10,
+                }}
+                transition={{
+                    duration: prefersReducedMotion ? 0.1 : 0.5,
+                    ease: [0.16, 1, 0.3, 1],
+                    delay: 0.1,
+                }}
+            >
                 <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-2">
                     {step.title}
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
                     {step.description}
                 </p>
-            </div>
+            </motion.div>
         </motion.div>
     );
 }
