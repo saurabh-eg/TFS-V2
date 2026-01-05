@@ -27,7 +27,7 @@ export function ClientsMarquee() {
     const prefersReducedMotion = useReducedMotion();
 
     return (
-        <section className="relative py-16 md:py-20 bg-background overflow-hidden">
+        <section className="relative pt-12 md:pt-14 pb-6 bg-background overflow-hidden">
             {/* Section Header */}
             <div className="text-center mb-12">
                 <p className="text-lg md:text-xl text-muted-foreground">

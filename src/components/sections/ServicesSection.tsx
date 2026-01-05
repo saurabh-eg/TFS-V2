@@ -47,7 +47,7 @@ export function ServicesSection() {
     <Section
       id="services"
       background="default"
-      spacing="lg"
+      spacing="md"
     >
       {/* Header Row */}
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-12 lg:mb-16">
@@ -124,7 +124,7 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
       className="h-full"
     >
       <Link href={service.href} className="block h-full">
-        <div className="group h-full min-h-[280px] p-6 lg:p-8 bg-secondary rounded-2xl border border-white/5 hover:border-[var(--color-teal)]/50 hover:bg-[var(--color-teal)] transition-all duration-300 flex flex-col relative overflow-hidden">
+        <div className="group h-full min-h-[280px] p-6 lg:p-8 bg-[#1E2939] rounded-2xl border border-white/5 hover:border-[var(--color-teal)]/50 hover:bg-[var(--color-teal)] transition-all duration-300 flex flex-col relative overflow-hidden">
           {/* Card Number */}
           <span className="absolute top-6 right-6 text-[var(--color-teal)] text-sm font-medium group-hover:text-background/70 transition-colors duration-300">
             {cardIndex}.
