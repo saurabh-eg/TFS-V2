@@ -7,6 +7,7 @@ import { useRef } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
+import { StatsCounter } from "@/components/sections/StatsCounter";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
@@ -49,8 +50,8 @@ const badgeVariants = {
     opacity: 1,
     scale: 1,
     rotate: 0,
-    transition: { 
-      duration: 0.6, 
+    transition: {
+      duration: 0.6,
       ease: [0.16, 1, 0.3, 1] as const,
       delay: 0.5,
     },
@@ -62,8 +63,8 @@ const featureVariants = {
   visible: (i: number) => ({
     opacity: 1,
     x: 0,
-    transition: { 
-      duration: 0.4, 
+    transition: {
+      duration: 0.4,
       ease: [0.16, 1, 0.3, 1] as const,
       delay: 0.4 + i * 0.1,
     },
@@ -72,8 +73,8 @@ const featureVariants = {
 
 const checkVariants = {
   hidden: { scale: 0, opacity: 0 },
-  visible: { 
-    scale: 1, 
+  visible: {
+    scale: 1,
     opacity: 1,
     transition: { duration: 0.3, ease: "backOut" as const },
   },
@@ -89,8 +90,8 @@ export function AboutSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <Section id="about" spacing="lg" withGradient>
-      <div 
+    <Section id="about" spacing="lg">
+      <div
         ref={sectionRef}
         className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-28 items-center"
       >
@@ -116,7 +117,7 @@ export function AboutSection() {
                 className="object-cover"
               />
               {/* Subtle overlay for depth */}
-              <div className="absolute inset-0 bg-linear-to-t from-background/20 to-transparent" />
+              <div className="absolute inset-0 bg-background/10" />
             </div>
 
             {/* Decorative Border */}
@@ -131,12 +132,12 @@ export function AboutSection() {
             className="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-accent text-background rounded-2xl p-4 md:p-6 shadow-xl shadow-accent/20"
           >
             <motion.div
-              animate={prefersReducedMotion ? {} : { 
+              animate={prefersReducedMotion ? {} : {
                 scale: [1, 1.05, 1],
               }}
-              transition={{ 
-                duration: 2, 
-                repeat: Infinity, 
+              transition={{
+                duration: 2,
+                repeat: Infinity,
                 repeatDelay: 3,
                 ease: "easeInOut",
               }}
@@ -158,7 +159,7 @@ export function AboutSection() {
           animate={isInView ? "visible" : "hidden"}
         >
           {/* Eyebrow */}
-          <motion.span 
+          <motion.span
             variants={itemVariants}
             className="inline-block text-accent text-sm font-medium tracking-wider uppercase mb-4"
           >
@@ -166,7 +167,7 @@ export function AboutSection() {
           </motion.span>
 
           {/* Title */}
-          <motion.h2 
+          <motion.h2
             variants={itemVariants}
             className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-6 leading-tight"
           >
@@ -175,13 +176,13 @@ export function AboutSection() {
           </motion.h2>
 
           {/* Description */}
-          <motion.p 
+          <motion.p
             variants={itemVariants}
             className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8"
           >
-            Tech Field Solution is a forward-thinking technology company dedicated 
-            to delivering innovative digital solutions. We combine cutting-edge 
-            technology with creative expertise to help businesses thrive in the 
+            Tech Field Solution is a forward-thinking technology company dedicated
+            to delivering innovative digital solutions. We combine cutting-edge
+            technology with creative expertise to help businesses thrive in the
             digital landscape.
           </motion.p>
 
@@ -208,7 +209,7 @@ export function AboutSection() {
           </div>
 
           {/* CTA Buttons */}
-          <motion.div 
+          <motion.div
             variants={itemVariants}
             className="flex flex-col sm:flex-row gap-4"
           >
@@ -230,6 +231,9 @@ export function AboutSection() {
           </motion.div>
         </motion.div>
       </div>
+
+      {/* Stats Counter */}
+      <StatsCounter />
     </Section>
   );
 }
