@@ -78,7 +78,7 @@ export function WorkingProcessSection() {
         <Section id="process" spacing="lg" background="secondary">
             <div
                 ref={sectionRef}
-                className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center"
             >
                 {/* Left Column - Content */}
                 <motion.div
@@ -88,6 +88,7 @@ export function WorkingProcessSection() {
                         duration: prefersReducedMotion ? 0.1 : 0.7,
                         ease: [0.16, 1, 0.3, 1],
                     }}
+                    className="lg:col-span-5"
                 >
                     {/* Eyebrow */}
                     <span className="inline-block text-[var(--color-teal)] text-sm font-medium tracking-wider uppercase mb-4">
@@ -127,7 +128,7 @@ export function WorkingProcessSection() {
                     variants={prefersReducedMotion ? {} : containerVariants}
                     initial="hidden"
                     animate={isInView ? "visible" : "hidden"}
-                    className="relative"
+                    className="relative lg:col-span-7"
                 >
                     {/* Vertical Connecting Line */}
                     <motion.div
@@ -150,8 +151,8 @@ export function WorkingProcessSection() {
                                 {/* Number Circle */}
                                 <div
                                     className={`flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm z-10 ${index === 0
-                                            ? "bg-[var(--color-teal)] text-background"
-                                            : "bg-white/10 text-foreground border border-white/20"
+                                        ? "bg-[var(--color-teal)] text-background"
+                                        : "bg-white/10 text-foreground border border-white/20"
                                         }`}
                                 >
                                     {step.number}.
