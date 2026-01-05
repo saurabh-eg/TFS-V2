@@ -97,7 +97,7 @@ function ProcessStep({ step, index, prefersReducedMotion, isActive }: ProcessSte
             </motion.div>
 
             {/* Content Card */}
-            <div className="flex-1 bg-background/50 backdrop-blur-sm rounded-xl p-6 border border-white/5 hover:border-[var(--color-teal)]/30 transition-colors duration-300">
+            <div className="flex-1 bg-[#1E2939] rounded-xl p-6 border border-white/5 hover:border-[var(--color-teal)]/30 transition-colors duration-300">
                 <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-2">
                     {step.title}
                 </h3>
@@ -185,7 +185,7 @@ export function WorkingProcessSection() {
                     variants={prefersReducedMotion ? {} : containerVariants}
                     initial="hidden"
                     animate={isInView ? "visible" : "hidden"}
-                    className="relative lg:col-span-7"
+                    className="relative lg:col-span-7 pt-8 lg:pt-16"
                 >
                     {/* Vertical Connecting Line - grows with scroll */}
                     <div className="absolute left-6 top-6 bottom-6 w-0.5 hidden md:block overflow-hidden">
