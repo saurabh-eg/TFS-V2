@@ -124,26 +124,31 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
       className="h-full"
     >
       <Link href={service.href} className="block h-full">
-        <div className="group h-full min-h-[280px] p-6 lg:p-8 bg-[#1E2939] rounded-2xl border border-white/5 hover:border-[var(--color-teal)]/50 hover:bg-[var(--color-teal)] transition-all duration-300 flex flex-col relative overflow-hidden">
-          {/* Card Number */}
-          <span className="absolute top-6 right-6 text-[var(--color-teal)] text-sm font-medium group-hover:text-background/70 transition-colors duration-300">
-            {cardIndex}.
-          </span>
+        <div className="group h-full min-h-[280px] bg-[#1E2939] rounded-2xl border border-white/5 hover:border-[var(--color-teal)]/50 transition-all duration-300 relative overflow-hidden">
+          {/* Card Number - stays dark on hover */}
+          <div className="absolute top-0 right-0 w-16 h-16 bg-[#1E2939] rounded-bl-2xl flex items-center justify-center z-10">
+            <span className="text-[var(--color-teal)] text-sm font-medium">
+              {cardIndex}.
+            </span>
+          </div>
 
-          {/* Title */}
-          <h3 className="text-xl lg:text-2xl font-heading font-semibold text-foreground mb-4 group-hover:text-background transition-colors duration-300 mt-8">
-            {service.title}
-          </h3>
+          {/* Main Content Area - gets hover color */}
+          <div className="h-full p-6 lg:p-8 flex flex-col group-hover:bg-[var(--color-teal)] rounded-2xl transition-all duration-300">
+            {/* Title */}
+            <h3 className="text-xl lg:text-2xl font-heading font-semibold text-foreground mb-4 mt-6 transition-colors duration-300 group-hover:!text-black pr-12">
+              {service.title}
+            </h3>
 
-          {/* Description */}
-          <p className="text-muted-foreground text-sm lg:text-base leading-relaxed grow mb-6 group-hover:text-background/80 transition-colors duration-300">
-            {service.description}
-          </p>
+            {/* Description */}
+            <p className="text-muted-foreground text-sm lg:text-base leading-relaxed grow mb-6 group-hover:text-background/80 transition-colors duration-300">
+              {service.description}
+            </p>
 
-          {/* Learn More Link */}
-          <div className="flex items-center gap-1 text-[var(--color-teal)] group-hover:text-background transition-colors duration-300 mt-auto">
-            <span className="text-sm font-medium">Learn more</span>
-            <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            {/* Learn More Link */}
+            <div className="flex items-center gap-1 text-[var(--color-teal)] group-hover:text-background transition-colors duration-300 mt-auto">
+              <span className="text-sm font-medium">Learn more</span>
+              <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </div>
           </div>
         </div>
       </Link>
