@@ -17,6 +17,11 @@
   --color-accent-hover: #FF8C2E;
   --color-accent-rgb: 235, 116, 22;
 
+  /* Teal/Lime Colors */
+  --color-teal: #CCFF00;
+  --color-teal-dark: #B8E600;
+  --color-teal-rgb: 204, 255, 0;
+
   /* Text Colors */
   --color-text-primary: #f6f7f7;
   --color-text-secondary: #bcbdb9;
@@ -141,6 +146,7 @@
   --color-background: var(--color-background);
   --color-foreground: var(--color-text-primary);
   --color-accent: var(--color-accent);
+  --color-teal: #CCFF00;
   --font-sans: var(--font-body);
   --font-heading: var(--font-heading);
 }
