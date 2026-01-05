@@ -110,7 +110,7 @@ function ProcessStep({ step, index, prefersReducedMotion, isActive }: ProcessSte
 
             {/* Content Card - appears with scroll */}
             <motion.div
-                className="flex-1 bg-[#1E2939] rounded-xl p-6 border border-white/5 hover:border-[var(--color-teal)]/30"
+                className="group flex-1 bg-[#1E2939] rounded-xl p-6 border border-white/5 hover:border-[var(--color-teal)]/30"
                 animate={{
                     opacity: isInView ? 1 : 0.4,
                     scale: isInView ? 1 : 0.95,
@@ -122,7 +122,7 @@ function ProcessStep({ step, index, prefersReducedMotion, isActive }: ProcessSte
                     delay: 0.1,
                 }}
             >
-                <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-2">
+                <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-4 transition-colors duration-300 group-hover:!text-[var(--color-teal)]">
                     {step.title}
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
