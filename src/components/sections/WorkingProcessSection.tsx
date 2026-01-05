@@ -5,7 +5,6 @@ import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
@@ -163,19 +162,22 @@ export function WorkingProcessSection() {
                         every stage of your project.
                     </p>
 
-                    {/* CTA Button */}
-                    <Button asChild size="lg">
-                        <Link href="/contact" className="group">
+                    {/* CTA Button - Hero style */}
+                    <Link
+                        href="/contact"
+                        className="group inline-flex items-center relative"
+                    >
+                        {/* Orange Pill Background */}
+                        <span className="absolute inset-0 bg-accent rounded-full" />
+                        {/* Text - turns white on hover */}
+                        <span className="relative z-30 pl-14 md:pl-16 pr-6 md:pr-8 py-3 md:py-4 text-background font-semibold text-sm md:text-base transition-all duration-300 group-hover:text-foreground group-hover:scale-[1.02] group-hover:-translate-x-3">
                             Get Started
-                            <motion.span
-                                className="inline-block ml-1"
-                                whileHover={{ x: 2, y: -2 }}
-                                transition={{ duration: 0.2 }}
-                            >
-                                <ArrowUpRight className="w-4 h-4" />
-                            </motion.span>
-                        </Link>
-                    </Button>
+                        </span>
+                        {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
+                        <span className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-[2px]">
+                            <ArrowUpRight className="w-5 h-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </span>
+                    </Link>
                 </motion.div>
 
                 {/* Right Column - Process Steps */}
