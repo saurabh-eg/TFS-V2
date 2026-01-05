@@ -134,8 +134,8 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
 
           {/* Main Content Area - gets hover color */}
           <div className="h-full p-6 lg:p-8 flex flex-col group-hover:bg-[var(--color-teal)] rounded-2xl transition-all duration-300">
-            {/* Title */}
-            <h3 className="text-xl lg:text-2xl font-heading font-semibold text-foreground mb-4 mt-6 transition-colors duration-300 group-hover:!text-black pr-12">
+            {/* Title - fixed height for 2 lines */}
+            <h3 className="text-xl lg:text-2xl font-heading font-semibold text-foreground mb-4 mt-6 transition-colors duration-300 group-hover:!text-black pr-12 min-h-[3.5rem] lg:min-h-[4rem]">
               {service.title}
             </h3>
 
