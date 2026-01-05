@@ -48,7 +48,7 @@ const wordVariants = {
 
 const buttonVariants = {
   rest: { scale: 1 },
-  hover: { 
+  hover: {
     scale: 1.02,
     transition: { duration: 0.2, ease: "easeOut" as const },
   },
@@ -57,8 +57,8 @@ const buttonVariants = {
 
 const arrowVariants = {
   rest: { x: 0, y: 0 },
-  hover: { 
-    x: 3, 
+  hover: {
+    x: 3,
     y: -3,
     transition: { duration: 0.2, ease: "easeOut" as const },
   },
@@ -92,59 +92,12 @@ export function CTASection() {
   return (
     <Section
       id="cta"
-      background="gradient"
+      background="secondary"
       spacing="xl"
       className="relative overflow-hidden"
     >
-      {/* Animated Background Elements */}
+      {/* Background Pattern - subtle dots only */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Gradient Orbs */}
-        <motion.div
-          className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-accent/15 blur-[120px]"
-          animate={prefersReducedMotion ? {} : {
-            scale: [1, 1.2, 1],
-            opacity: [0.15, 0.25, 0.15],
-            x: [0, 30, 0],
-            y: [0, -20, 0],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-        <motion.div
-          className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-accent/10 blur-[100px]"
-          animate={prefersReducedMotion ? {} : {
-            scale: [1.1, 1, 1.1],
-            opacity: [0.1, 0.2, 0.1],
-            x: [0, -20, 0],
-            y: [0, 30, 0],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-
-        {/* Spotlight effect */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-3xl"
-          style={{
-            background: "radial-gradient(ellipse at center, rgba(211, 237, 49, 0.05) 0%, transparent 70%)",
-          }}
-          animate={prefersReducedMotion ? {} : {
-            opacity: [0.5, 0.8, 0.5],
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-
-        {/* Dot Pattern */}
         <div
           className="absolute inset-0 opacity-[0.03]"
           style={{
@@ -167,7 +120,7 @@ export function CTASection() {
           variants={itemVariants}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-8"
         >
-          <motion.span 
+          <motion.span
             className="w-2 h-2 rounded-full bg-accent"
             variants={prefersReducedMotion ? {} : pulseVariants}
             initial="initial"
@@ -180,7 +133,7 @@ export function CTASection() {
         </motion.div>
 
         {/* Animated Heading */}
-        <motion.h2 
+        <motion.h2
           variants={itemVariants}
           className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground mb-6 leading-tight"
         >
@@ -217,16 +170,16 @@ export function CTASection() {
         </motion.h2>
 
         {/* Description */}
-        <motion.p 
+        <motion.p
           variants={itemVariants}
           className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          Have a project in mind? We'd love to hear about it. Get in touch and 
+          Have a project in mind? We'd love to hear about it. Get in touch and
           let's discuss how we can help bring your vision to life.
         </motion.p>
 
         {/* CTA Buttons */}
-        <motion.div 
+        <motion.div
           variants={itemVariants}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
         >
@@ -246,7 +199,7 @@ export function CTASection() {
                   </motion.span>
                 </span>
                 {/* Button glow on hover */}
-                <motion.span 
+                <motion.span
                   className="absolute inset-0 bg-white/10"
                   initial={{ opacity: 0 }}
                   whileHover={{ opacity: 1 }}
@@ -272,7 +225,7 @@ export function CTASection() {
         </motion.div>
 
         {/* Contact Info */}
-        <motion.div 
+        <motion.div
           variants={itemVariants}
           className="flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-8 pt-8 border-t border-white/10"
         >
@@ -281,7 +234,7 @@ export function CTASection() {
             className="flex items-center gap-3 text-muted-foreground hover:text-accent transition-colors group"
             whileHover={{ x: 2 }}
           >
-            <motion.div 
+            <motion.div
               className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-accent/50 transition-colors"
               whileHover={{ scale: 1.05 }}
             >
@@ -289,13 +242,13 @@ export function CTASection() {
             </motion.div>
             <span className="text-sm md:text-base">{siteConfig.contact.email}</span>
           </motion.a>
-          
+
           <motion.a
             href={`tel:${siteConfig.contact.phone}`}
             className="flex items-center gap-3 text-muted-foreground hover:text-accent transition-colors group"
             whileHover={{ x: 2 }}
           >
-            <motion.div 
+            <motion.div
               className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-accent/50 transition-colors"
               whileHover={{ scale: 1.05 }}
             >

@@ -37,8 +37,8 @@ const cardVariants = {
 
 const iconVariants = {
   rest: { scale: 1, rotate: 0 },
-  hover: { 
-    scale: 1.1, 
+  hover: {
+    scale: 1.1,
     rotate: 8,
     transition: { duration: 0.25, ease: "easeOut" as const },
   },
@@ -46,8 +46,8 @@ const iconVariants = {
 
 const arrowVariants = {
   rest: { x: 0, y: 0 },
-  hover: { 
-    x: 4, 
+  hover: {
+    x: 4,
     y: -4,
     transition: { duration: 0.2, ease: "easeOut" as const },
   },
@@ -92,9 +92,9 @@ export function ServicesSection() {
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
       >
         {services.map((service, index) => (
-          <ServiceCard 
-            key={service.title} 
-            service={service} 
+          <ServiceCard
+            key={service.title}
+            service={service}
             index={index}
             prefersReducedMotion={prefersReducedMotion}
           />
@@ -102,7 +102,7 @@ export function ServicesSection() {
       </motion.div>
 
       {/* View All Link */}
-      <motion.div 
+      <motion.div
         className="flex justify-center mt-12 lg:mt-16"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -157,9 +157,9 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
             padding="lg"
             className="h-full min-h-72 flex flex-col group relative overflow-hidden"
           >
-            {/* Hover gradient overlay */}
+            {/* Hover overlay - Solid color instead of gradient */}
             <motion.div
-              className="absolute inset-0 bg-linear-to-br from-accent/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+              className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
             />
 
             <CardContent className="flex flex-col h-full relative z-10">
@@ -191,7 +191,7 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
             </CardContent>
 
             {/* Bottom accent line on hover */}
-            <motion.div 
+            <motion.div
               className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent origin-left"
               initial={{ scaleX: 0 }}
               whileHover={{ scaleX: 1 }}
