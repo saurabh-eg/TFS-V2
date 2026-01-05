@@ -90,9 +90,9 @@ function ProcessStep({ step, index, prefersReducedMotion, isActive }: ProcessSte
                 duration: prefersReducedMotion ? 0.1 : 0.6,
                 ease: [0.16, 1, 0.3, 1],
             }}
-            className="relative flex gap-6"
+            className="relative flex items-center gap-6"
         >
-            {/* Number Circle - fills when in view */}
+            {/* Number Circle - fills when in view, centered with card */}
             <motion.div
                 className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm z-10 border-2"
                 animate={{
@@ -211,8 +211,8 @@ export function WorkingProcessSection() {
                     animate={isInView ? "visible" : "hidden"}
                     className="relative lg:col-span-7 pt-8 lg:pt-16"
                 >
-                    {/* Vertical Connecting Line - grows with scroll */}
-                    <div className="absolute left-6 top-6 bottom-6 w-0.5 hidden md:block overflow-hidden">
+                    {/* Vertical Connecting Line - from top of first card to bottom of last card */}
+                    <div className="absolute left-6 top-[4rem] bottom-0 w-0.5 hidden md:block overflow-hidden">
                         {/* Background dashed line */}
                         <div
                             className="absolute inset-0 opacity-30"
