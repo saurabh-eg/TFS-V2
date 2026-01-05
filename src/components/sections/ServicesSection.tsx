@@ -66,7 +66,7 @@ export function ServicesSection() {
           </h2>
         </motion.div>
 
-        {/* Explore More Button */}
+        {/* Explore More Button - Hero style */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -76,10 +76,18 @@ export function ServicesSection() {
         >
           <Link
             href="/services"
-            className="group inline-flex items-center gap-3 px-6 py-3 rounded-full border border-[var(--color-teal)] text-[var(--color-teal)] hover:bg-[var(--color-teal)] hover:text-background transition-all duration-300"
+            className="group inline-flex items-center relative"
           >
-            <span className="font-medium">Explore More</span>
-            <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            {/* Orange Pill Background */}
+            <span className="absolute inset-0 bg-accent rounded-full" />
+            {/* Text - turns white on hover */}
+            <span className="relative z-30 pl-14 md:pl-16 pr-6 md:pr-8 py-3 md:py-4 text-background font-semibold text-sm md:text-base transition-all duration-300 group-hover:text-foreground group-hover:scale-[1.02] group-hover:-translate-x-3">
+              Explore More
+            </span>
+            {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
+            <span className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-[2px]">
+              <ArrowUpRight className="w-5 h-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
           </Link>
         </motion.div>
       </div>
