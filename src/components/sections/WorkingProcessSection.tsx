@@ -279,6 +279,7 @@ export function WorkingProcessSection() {
                                 transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
                             },
                         }}
+                        className="mt-8 lg:mt-16"
                     >
                         <Link
                             href="/contact"
