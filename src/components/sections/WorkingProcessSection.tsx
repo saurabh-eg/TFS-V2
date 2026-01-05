@@ -158,50 +158,144 @@ export function WorkingProcessSection() {
                 ref={sectionRef}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center"
             >
-                {/* Left Column - Content */}
+                {/* Left Column - Content with staggered animations */}
                 <motion.div
-                    initial={{ opacity: 0, x: -40 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -40 }}
-                    transition={{
-                        duration: prefersReducedMotion ? 0.1 : 0.7,
-                        ease: [0.16, 1, 0.3, 1],
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.3 }}
+                    variants={{
+                        hidden: { opacity: 0 },
+                        visible: {
+                            opacity: 1,
+                            transition: {
+                                staggerChildren: prefersReducedMotion ? 0 : 0.15,
+                                delayChildren: 0.1,
+                            },
+                        },
                     }}
                     className="lg:col-span-5"
                 >
                     {/* Eyebrow */}
-                    <span className="inline-block text-[var(--color-teal)] text-sm font-medium tracking-wider uppercase mb-4">
-            // Our Working Process
-                    </span>
+                    <motion.span
+                        variants={{
+                            hidden: { opacity: 0, y: 20 },
+                            visible: {
+                                opacity: 1,
+                                y: 0,
+                                transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+                            },
+                        }}
+                        className="inline-block text-[var(--color-teal)] text-sm font-medium tracking-wider uppercase mb-4"
+                    >
+                        // Our Working Process
+                    </motion.span>
 
-                    {/* Title */}
-                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-6 leading-tight">
-                        Turning Your Business Goals Into Seamless Digital{" "}
-                        <span className="text-[var(--color-teal)]">IT Solutions</span>
-                    </h2>
+                    {/* Title with word-by-word wave animation */}
+                    <motion.h2
+                        variants={{
+                            hidden: {},
+                            visible: {
+                                transition: {
+                                    staggerChildren: 0.05,
+                                },
+                            },
+                        }}
+                        className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-6 leading-tight"
+                    >
+                        {["Turning", "Your", "Business", "Goals", "Into", "Seamless", "Digital"].map((word, i) => (
+                            <motion.span
+                                key={i}
+                                variants={{
+                                    hidden: {
+                                        opacity: 0,
+                                        y: 40,
+                                        rotateX: -90,
+                                    },
+                                    visible: {
+                                        opacity: 1,
+                                        y: 0,
+                                        rotateX: 0,
+                                        transition: {
+                                            duration: 0.6,
+                                            ease: [0.16, 1, 0.3, 1],
+                                        }
+                                    },
+                                }}
+                                className="inline-block mr-[0.3em]"
+                                style={{ transformOrigin: "bottom" }}
+                            >
+                                {word}
+                            </motion.span>
+                        ))}{" "}
+                        <motion.span
+                            variants={{
+                                hidden: {
+                                    opacity: 0,
+                                    y: 40,
+                                    rotateX: -90,
+                                },
+                                visible: {
+                                    opacity: 1,
+                                    y: 0,
+                                    rotateX: 0,
+                                    transition: {
+                                        duration: 0.6,
+                                        ease: [0.16, 1, 0.3, 1],
+                                        delay: 0.35,
+                                    }
+                                },
+                            }}
+                            className="inline-block text-[var(--color-teal)]"
+                            style={{ transformOrigin: "bottom" }}
+                        >
+                            IT Solutions
+                        </motion.span>
+                    </motion.h2>
 
                     {/* Description */}
-                    <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8">
+                    <motion.p
+                        variants={{
+                            hidden: { opacity: 0, y: 25 },
+                            visible: {
+                                opacity: 1,
+                                y: 0,
+                                transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+                            },
+                        }}
+                        className="text-muted-foreground text-base md:text-lg leading-relaxed mb-8"
+                    >
                         We follow a proven methodology to deliver exceptional results. Our
                         streamlined process ensures transparency, efficiency, and success at
                         every stage of your project.
-                    </p>
+                    </motion.p>
 
                     {/* CTA Button - Hero style */}
-                    <Link
-                        href="/contact"
-                        className="group inline-flex items-center relative"
+                    <motion.div
+                        variants={{
+                            hidden: { opacity: 0, y: 20 },
+                            visible: {
+                                opacity: 1,
+                                y: 0,
+                                transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+                            },
+                        }}
                     >
-                        {/* Orange Pill Background */}
-                        <span className="absolute inset-0 bg-accent rounded-full" />
-                        {/* Text - turns white on hover */}
-                        <span className="relative z-30 pl-14 md:pl-16 pr-6 md:pr-8 py-3 md:py-4 text-background font-semibold text-sm md:text-base transition-all duration-300 group-hover:text-foreground group-hover:scale-[1.02] group-hover:-translate-x-3">
-                            Get Started
-                        </span>
-                        {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
-                        <span className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-[2px]">
-                            <ArrowUpRight className="w-5 h-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </span>
-                    </Link>
+                        <Link
+                            href="/contact"
+                            className="group inline-flex items-center relative"
+                        >
+                            {/* Orange Pill Background */}
+                            <span className="absolute inset-0 bg-accent rounded-full" />
+                            {/* Text - turns white on hover */}
+                            <span className="relative z-30 pl-14 md:pl-16 pr-6 md:pr-8 py-3 md:py-4 text-background font-semibold text-sm md:text-base transition-all duration-300 group-hover:text-foreground group-hover:scale-[1.02] group-hover:-translate-x-3">
+                                Get Started
+                            </span>
+                            {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
+                            <span className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-[2px]">
+                                <ArrowUpRight className="w-5 h-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            </span>
+                        </Link>
+                    </motion.div>
                 </motion.div>
 
                 {/* Right Column - Process Steps */}
