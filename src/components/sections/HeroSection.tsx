@@ -187,7 +187,7 @@ export function HeroSection() {
       <div className="relative z-10 min-h-screen flex flex-col">
         <div className="flex-1 flex items-center">
           {/* Aligned with header: same container padding + matching left margin for logo alignment */}
-          <div className="w-full max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16">
+          <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
             <div className="max-w-5xl pt-36 md:pt-44 pb-40 md:pb-48">
               {/* Content with staggered animations */}
               <motion.div
@@ -289,7 +289,7 @@ export function HeroSection() {
 
         {/* Feature Cards - Bottom Right */}
         <div className="absolute bottom-44 left-0 right-0 z-20 hidden lg:block">
-          <div className="w-full max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16">
+          <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
             <div className="flex gap-4 justify-end">
             {featureCards.map((card, index) => (
               <motion.div

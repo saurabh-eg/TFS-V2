@@ -75,7 +75,7 @@ export function Header() {
       )}
     >
       {/* Using Tailwind instead of custom container-xl */}
-      <div className="w-full max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16">
+      <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
         <nav className="flex items-center justify-between">
           {/* Logo - shifted right to align with navbar elements */}
           <Link

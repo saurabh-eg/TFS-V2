@@ -79,7 +79,7 @@ function FAQItem({
                     {question}
                 </span>
                 <span
-                    className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 ${isOpen
+                    className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 ${isOpen
                             ? "bg-gold border-gold text-background"
                             : "border-white/20 text-foreground group-hover:border-gold group-hover:text-gold"
                         }`}

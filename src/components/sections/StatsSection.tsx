@@ -165,7 +165,7 @@ export function StatsSection() {
             />
 
             {/* Content */}
-            <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16">
+            <div className="relative z-10 w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
                 {/* Stats Grid */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
                     {stats.map((stat, index) => (
