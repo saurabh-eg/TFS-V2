@@ -39,7 +39,7 @@ const cardVariants = {
 
 const overlayVariants = {
   rest: { opacity: 0 },
-  hover: { 
+  hover: {
     opacity: 1,
     transition: { duration: 0.3, ease: "easeOut" as const },
   },
@@ -47,8 +47,8 @@ const overlayVariants = {
 
 const iconButtonVariants = {
   rest: { scale: 0.8, opacity: 0 },
-  hover: { 
-    scale: 1, 
+  hover: {
+    scale: 1,
     opacity: 1,
     transition: { duration: 0.25, ease: "backOut" as const },
   },
@@ -56,7 +56,7 @@ const iconButtonVariants = {
 
 const imageVariants = {
   rest: { scale: 1 },
-  hover: { 
+  hover: {
     scale: 1.08,
     transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
   },
@@ -64,11 +64,11 @@ const imageVariants = {
 
 const tagContainerVariants = {
   rest: { y: 10, opacity: 0.8 },
-  hover: { 
-    y: 0, 
+  hover: {
+    y: 0,
     opacity: 1,
-    transition: { 
-      duration: 0.3, 
+    transition: {
+      duration: 0.3,
       ease: "easeOut" as const,
       staggerChildren: 0.05,
     },
@@ -77,8 +77,8 @@ const tagContainerVariants = {
 
 const tagVariants = {
   rest: { y: 5, opacity: 0.7 },
-  hover: { 
-    y: 0, 
+  hover: {
+    y: 0,
     opacity: 1,
     transition: { duration: 0.2 },
   },
@@ -94,7 +94,7 @@ export function ProjectsSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <Section id="projects" background="secondary" spacing="lg" withPattern>
+    <Section id="projects" background="secondary" spacing="md" withPattern>
       {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -118,9 +118,9 @@ export function ProjectsSection() {
         className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
       >
         {projects.map((project, index) => (
-          <ProjectCard 
-            key={project.title} 
-            project={project} 
+          <ProjectCard
+            key={project.title}
+            project={project}
             index={index}
             prefersReducedMotion={prefersReducedMotion}
           />
@@ -128,7 +128,7 @@ export function ProjectsSection() {
       </motion.div>
 
       {/* View All Link */}
-      <motion.div 
+      <motion.div
         className="flex justify-center mt-12 lg:mt-16"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -175,15 +175,15 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
           animate="rest"
           className="h-full"
         >
-          <Card 
-            variant="interactive" 
-            padding="none" 
+          <Card
+            variant="interactive"
+            padding="none"
             className="overflow-hidden h-full flex flex-col group"
           >
             {/* Project Image */}
             <CardImage aspectRatio="video" className="relative overflow-hidden">
               {/* Image with zoom effect */}
-              <motion.div 
+              <motion.div
                 className="absolute inset-0"
                 variants={prefersReducedMotion ? {} : imageVariants}
               >
@@ -204,7 +204,7 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
                 className="absolute inset-0 bg-accent/85 flex items-center justify-center"
                 variants={prefersReducedMotion ? {} : overlayVariants}
               >
-                <motion.div 
+                <motion.div
                   className="w-14 h-14 rounded-full bg-background flex items-center justify-center shadow-lg"
                   variants={prefersReducedMotion ? {} : iconButtonVariants}
                 >
@@ -233,7 +233,7 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
               </p>
 
               {/* Technologies with slide-up animation */}
-              <motion.div 
+              <motion.div
                 className="flex flex-wrap gap-2"
                 variants={prefersReducedMotion ? {} : tagContainerVariants}
               >

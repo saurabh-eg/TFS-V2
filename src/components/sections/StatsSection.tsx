@@ -141,7 +141,7 @@ export function StatsSection() {
     return (
         <section
             ref={sectionRef}
-            className="relative overflow-hidden py-20 md:py-28 lg:py-36"
+            className="relative overflow-hidden py-12 md:py-16 lg:py-20"
         >
             {/* Parallax Background Image */}
             <motion.div
