@@ -95,19 +95,39 @@ export function ProjectsSection() {
 
   return (
     <Section id="projects" background="secondary" spacing="sm" withPattern>
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: prefersReducedMotion ? 0.1 : 0.6 }}
-      >
-        <SectionHeader
-          eyebrow="//Our Work"
-          title="Featured Projects"
-          description="Explore our portfolio of successful projects that showcase our expertise in delivering exceptional digital solutions."
-        />
-      </motion.div>
+      {/* Header Row */}
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-12 lg:mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: prefersReducedMotion ? 0.1 : 0.6 }}
+        >
+          <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
+            //Our Work
+          </span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
+            Featured{" "}
+            <span className="text-gold">Projects</span>.
+          </h2>
+          <p className="text-muted-foreground text-base md:text-lg mt-4 max-w-2xl">
+            Explore our portfolio of successful projects that showcase our expertise in delivering exceptional digital solutions.
+          </p>
+        </motion.div>
+
+        {/* View All Projects Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2, duration: 0.5 }}
+          className="mt-6 lg:mt-0"
+        >
+          <AnimatedButton href="/projects" size="md">
+            View All Projects
+          </AnimatedButton>
+        </motion.div>
+      </div>
 
       {/* Projects Grid */}
       <motion.div
@@ -125,19 +145,6 @@ export function ProjectsSection() {
             prefersReducedMotion={prefersReducedMotion}
           />
         ))}
-      </motion.div>
-
-      {/* View All Link */}
-      <motion.div
-        className="flex justify-center mt-12 lg:mt-16"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.5, duration: 0.5 }}
-      >
-        <AnimatedButton href="/projects" size="md">
-          View All Projects
-        </AnimatedButton>
       </motion.div>
     </Section>
   );
