@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { motion, AnimatePresence, useInView, useScroll, useTransform } from "framer-motion";
 import { Section } from "@/components/layout/Section";
 import { Plus, Minus } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -59,27 +59,39 @@ function FAQItem({
     index,
     prefersReducedMotion,
 }: FAQItemProps) {
+    const itemRef = useRef<HTMLDivElement>(null);
+    
+    // Use scroll-based animation for smooth, non-blinking effect
+    const { scrollYProgress } = useScroll({
+        target: itemRef,
+        offset: ["start end", "start 0.7"],
+    });
+    
+    const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
+    const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
+    const scale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
+
     return (
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-                duration: prefersReducedMotion ? 0.1 : 0.5,
-                delay: prefersReducedMotion ? 0 : index * 0.1,
-                ease: [0.16, 1, 0.3, 1],
-            }}
-            className="border-b border-white/10 last:border-b-0"
+            ref={itemRef}
+            style={prefersReducedMotion ? {} : { opacity, y, scale }}
+            className={`bg-background/50 backdrop-blur-sm rounded-2xl p-6 md:p-8 transition-all duration-300 ${
+                isOpen 
+                    ? "border border-gold/50" 
+                    : "border border-white/5"
+            }`}
         >
             <button
                 onClick={onToggle}
-                className="w-full py-5 md:py-6 flex items-center justify-between gap-4 text-left group"
+                className="w-full flex items-center justify-between gap-4 text-left group"
                 aria-expanded={isOpen}
             >
                 <span className="text-base md:text-lg font-medium text-foreground group-hover:text-gold transition-colors duration-300">
                     {question}
                 </span>
                 <span
-                    className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 ${isOpen
+                    className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 ${
+                        isOpen
                             ? "bg-gold border-gold text-background"
                             : "border-white/20 text-foreground group-hover:border-gold group-hover:text-gold"
                         }`}
@@ -104,7 +116,7 @@ function FAQItem({
                         }}
                         className="overflow-hidden"
                     >
-                        <p className="pb-5 md:pb-6 text-muted-foreground text-sm md:text-base leading-relaxed pr-12">
+                        <p className="pt-4 text-muted-foreground text-sm md:text-base leading-relaxed">
                             {answer}
                         </p>
                     </motion.div>
@@ -130,7 +142,7 @@ export function FAQSection() {
 
     return (
         <Section id="faq" spacing="lg">
-            <div ref={sectionRef} className="max-w-3xl mx-auto">
+            <div ref={sectionRef} className="max-w-4xl mx-auto">
                 {/* Section Header */}
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
@@ -151,7 +163,7 @@ export function FAQSection() {
                 </motion.div>
 
                 {/* FAQ Items */}
-                <div className="bg-background/50 backdrop-blur-sm rounded-2xl border border-white/5 p-6 md:p-8">
+                <div className="space-y-4 md:space-y-6">
                     {isInView &&
                         faqData.map((faq, index) => (
                             <FAQItem

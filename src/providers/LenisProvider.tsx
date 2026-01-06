@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactLenis, type LenisRef } from "lenis/react";
-import { type ReactNode, useRef, useEffect } from "react";
+import { type ReactNode, useRef, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 interface LenisProviderProps {
@@ -22,6 +22,20 @@ interface LenisProviderProps {
 export function LenisProvider({ children }: LenisProviderProps) {
   const lenisRef = useRef<LenisRef>(null);
   const pathname = usePathname();
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  // Check for reduced motion preference after mount to avoid hydration mismatch
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mediaQuery.matches);
+
+    const handleChange = (e: MediaQueryListEvent) => {
+      setPrefersReducedMotion(e.matches);
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
 
   // Scroll to top on route change
   useEffect(() => {
@@ -30,23 +44,15 @@ export function LenisProvider({ children }: LenisProviderProps) {
     }
   }, [pathname]);
 
-  // Check for reduced motion preference
-  const prefersReducedMotion =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (prefersReducedMotion) {
-    return <>{children}</>;
-  }
-
+  // Always render ReactLenis but disable smooth scroll if reduced motion is preferred
   return (
     <ReactLenis
       ref={lenisRef}
       root
       options={{
-        lerp: 0.1, // Linear interpolation (0-1), lower = smoother
-        duration: 1.2, // Duration of scroll animation
-        smoothWheel: true, // Enable smooth wheel scrolling
+        lerp: prefersReducedMotion ? 1 : 0.1, // 1 = instant, no smooth scrolling
+        duration: prefersReducedMotion ? 0 : 1.2, // 0 = no animation
+        smoothWheel: !prefersReducedMotion, // Disable smooth wheel if reduced motion
         wheelMultiplier: 1, // Wheel scroll speed multiplier
         touchMultiplier: 2, // Touch scroll speed multiplier
         infinite: false, // Infinite scrolling
