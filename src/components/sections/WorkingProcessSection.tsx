@@ -3,8 +3,8 @@
 import { motion, useInView, useScroll, useTransform, type Variants } from "framer-motion";
 import { useRef } from "react";
 import { Section } from "@/components/layout/Section";
-import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
@@ -281,21 +281,9 @@ export function WorkingProcessSection() {
                         }}
                         className="mt-8 lg:mt-16"
                     >
-                        <Link
-                            href="/contact"
-                            className="group inline-flex items-center relative"
-                        >
-                            {/* Orange Pill Background */}
-                            <span className="absolute inset-0 bg-accent rounded-full" />
-                            {/* Text - turns white on hover */}
-                            <span className="relative z-30 pl-14 md:pl-16 pr-6 md:pr-8 py-3 md:py-4 text-background font-semibold text-sm md:text-base transition-all duration-300 group-hover:text-foreground group-hover:scale-[1.02] group-hover:-translate-x-3">
-                                Get Started
-                            </span>
-                            {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
-                            <span className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-0.5">
-                                <ArrowUpRight className="w-5 h-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                            </span>
-                        </Link>
+                        <AnimatedButton href="/contact" size="md">
+                            Get Started
+                        </AnimatedButton>
                     </motion.div>
                 </motion.div>
 

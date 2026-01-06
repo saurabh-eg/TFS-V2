@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { motion, useInView, type Variants } from "framer-motion";
 import { useRef } from "react";
-import { ChevronRight, ArrowUpRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
+import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
@@ -66,7 +67,7 @@ export function ServicesSection() {
           </h2>
         </motion.div>
 
-        {/* Explore More Button - Hero style */}
+        {/* Explore More Button */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -74,21 +75,9 @@ export function ServicesSection() {
           transition={{ delay: 0.2, duration: 0.5 }}
           className="mt-6 lg:mt-0"
         >
-          <Link
-            href="/services"
-            className="group inline-flex items-center relative"
-          >
-            {/* Orange Pill Background */}
-            <span className="absolute inset-0 bg-accent rounded-full" />
-            {/* Text - turns white on hover */}
-            <span className="relative z-30 pl-14 md:pl-16 pr-6 md:pr-8 py-3 md:py-4 text-background font-semibold text-sm md:text-base transition-all duration-300 group-hover:text-foreground group-hover:scale-[1.02] group-hover:-translate-x-3">
-              Explore More
-            </span>
-            {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
-            <span className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-0.5">
-              <ArrowUpRight className="w-5 h-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
-          </Link>
+          <AnimatedButton href="/services" size="md">
+            Explore More
+          </AnimatedButton>
         </motion.div>
       </div>
 

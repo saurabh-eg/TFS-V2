@@ -4,10 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView, type Variants } from "framer-motion";
 import { useRef } from "react";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Card, CardImage } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
@@ -135,18 +135,9 @@ export function ProjectsSection() {
         viewport={{ once: true }}
         transition={{ delay: 0.5, duration: 0.5 }}
       >
-        <Button asChild variant="outline" size="lg">
-          <Link href="/projects" className="group">
-            View All Projects
-            <motion.span
-              className="inline-block ml-1"
-              whileHover={{ x: 2, y: -2 }}
-              transition={{ duration: 0.2 }}
-            >
-              <ArrowUpRight className="w-4 h-4" />
-            </motion.span>
-          </Link>
-        </Button>
+        <AnimatedButton href="/projects" size="md">
+          View All Projects
+        </AnimatedButton>
       </motion.div>
     </Section>
   );

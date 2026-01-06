@@ -5,13 +5,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform, AnimatePresence, type Variants } from "framer-motion";
 import {
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Lightbulb,
   ThumbsUp,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
@@ -229,29 +229,16 @@ export function HeroSection() {
                   to your unique needs, ensuring scalable growth and operational excellence.
                 </motion.p>
 
-                {/* CTA Button - Arrow expands from left, arrow stays right */}
+                {/* CTA Button */}
                 <motion.div variants={itemVariants}>
-                  <Link
+                  <AnimatedButton
                     href="/services"
-                    className="group inline-flex items-center relative"
+                    size="md"
                     onMouseEnter={() => setIsAutoPlaying(false)}
                     onMouseLeave={() => setIsAutoPlaying(true)}
                   >
-                    {/* Orange Pill Background */}
-                    <span className="absolute inset-0 bg-accent rounded-full" />
-                    {/* Text - turns white on hover */}
-                    <motion.span
-                      className="relative z-30 pl-14 md:pl-16 pr-6 md:pr-8 py-3 md:py-4 text-background font-semibold text-sm md:text-base transition-all duration-300 group-hover:text-foreground group-hover:scale-[1.02] group-hover:-translate-x-3"
-                    >
-                      Explore More
-                    </motion.span>
-                    {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
-                    <span
-                      className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-0.5"
-                    >
-                      <ArrowUpRight className="w-5 h-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </Link>
+                    Explore More
+                  </AnimatedButton>
                 </motion.div>
               </motion.div>
 
