@@ -288,8 +288,9 @@ export function HeroSection() {
         </div>
 
         {/* Feature Cards - Bottom Right */}
-        <div className="absolute bottom-44 right-0 z-20 hidden lg:flex pr-16">
-          <div className="flex gap-4">
+        <div className="absolute bottom-44 left-0 right-0 z-20 hidden lg:block">
+          <div className="w-full max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16">
+            <div className="flex gap-4 justify-end">
             {featureCards.map((card, index) => (
               <motion.div
                 key={card.title}
@@ -319,6 +320,7 @@ export function HeroSection() {
                 </div>
               </motion.div>
             ))}
+            </div>
           </div>
         </div>
       </div>
