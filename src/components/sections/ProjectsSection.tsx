@@ -199,6 +199,19 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
               {/* Gradient Overlay (always visible) */}
               <div className="absolute inset-0 bg-linear-to-t from-background/70 via-background/20 to-transparent" />
 
+              {/* Hover Button - Centered */}
+              <motion.div
+                className="absolute inset-0 flex items-center justify-center"
+                variants={prefersReducedMotion ? {} : overlayVariants}
+              >
+                <motion.div
+                  className="w-16 h-16 rounded-full bg-background flex items-center justify-center shadow-xl border-2 border-accent"
+                  variants={prefersReducedMotion ? {} : iconButtonVariants}
+                >
+                  <ExternalLink className="w-6 h-6 text-accent" />
+                </motion.div>
+              </motion.div>
+
               {/* Category Badge */}
               <div className="absolute top-4 left-4">
                 <span className="px-3 py-1.5 bg-background/80 backdrop-blur-sm rounded-full text-xs font-medium text-accent uppercase tracking-wider">
