@@ -94,7 +94,7 @@ export function ProjectsSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <Section id="projects" background="secondary" spacing="md" withPattern>
+    <Section id="projects" background="secondary" spacing="sm" withPattern>
       {/* Section Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}

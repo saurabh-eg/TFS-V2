@@ -106,7 +106,7 @@ export function TestimonialsSection() {
   const currentTestimonial = testimonials[currentIndex];
 
   return (
-    <Section id="testimonials" spacing="lg" withGradient>
+    <Section id="testimonials" spacing="sm">
       <div className="max-w-4xl mx-auto">
         {/* Section Header */}
         <motion.div
