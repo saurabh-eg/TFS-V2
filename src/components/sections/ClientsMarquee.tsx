@@ -40,8 +40,8 @@ export function ClientsMarquee() {
             {/* Marquee Container */}
             <div className="relative">
                 {/* Fade edges */}
-                <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-                <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+                <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
+                <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-linear-to-l from-background to-transparent z-10 pointer-events-none" />
 
                 {/* Scrolling Track */}
                 <div
@@ -74,7 +74,7 @@ interface ClientCardProps {
 
 function ClientCard({ name }: ClientCardProps) {
     return (
-        <div className="flex-shrink-0 w-40 md:w-48 h-20 md:h-24 bg-secondary rounded-2xl flex items-center justify-center border border-white/5 transition-colors duration-300 hover:border-accent/30">
+        <div className="shrink-0 w-40 md:w-48 h-20 md:h-24 bg-secondary rounded-2xl flex items-center justify-center border border-white/5 transition-colors duration-300 hover:border-accent/30">
             <span className="text-muted-foreground font-medium text-sm md:text-base tracking-wide">
                 {name}
             </span>

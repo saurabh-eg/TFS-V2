@@ -85,18 +85,18 @@ function BlogCard({ post, prefersReducedMotion }: BlogCardProps) {
     return (
         <motion.article
             variants={prefersReducedMotion ? {} : cardVariants}
-            className="group bg-background/50 backdrop-blur-sm rounded-2xl border border-white/5 overflow-hidden hover:border-[var(--color-gold)]/30 transition-colors duration-300"
+            className="group bg-background/50 backdrop-blur-sm rounded-2xl border border-white/5 overflow-hidden hover:border-gold/30 transition-colors duration-300"
         >
             {/* Image */}
-            <Link href={post.slug} className="block relative aspect-[16/10] overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent z-10" />
-                <div className="absolute inset-0 bg-[var(--color-gold)]/10 flex items-center justify-center">
-                    <span className="text-[var(--color-gold)]/50 text-sm font-medium">
+            <Link href={post.slug} className="block relative aspect-16/10 overflow-hidden">
+                <div className="absolute inset-0 bg-linear-to-t from-background/80 via-transparent to-transparent z-10" />
+                <div className="absolute inset-0 bg-gold/10 flex items-center justify-center">
+                    <span className="text-gold/50 text-sm font-medium">
                         {post.category}
                     </span>
                 </div>
                 {/* Category Badge */}
-                <span className="absolute top-4 left-4 z-20 px-3 py-1 bg-[var(--color-gold)] text-background text-xs font-medium rounded-full">
+                <span className="absolute top-4 left-4 z-20 px-3 py-1 bg-gold text-background text-xs font-medium rounded-full">
                     {post.category}
                 </span>
             </Link>
@@ -116,7 +116,7 @@ function BlogCard({ post, prefersReducedMotion }: BlogCardProps) {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-lg font-heading font-semibold text-foreground mb-2 line-clamp-2 group-hover:text-[var(--color-gold)] transition-colors duration-300">
+                <h3 className="text-lg font-heading font-semibold text-foreground mb-2 line-clamp-2 group-hover:text-gold transition-colors duration-300">
                     <Link href={post.slug}>{post.title}</Link>
                 </h3>
 
@@ -128,7 +128,7 @@ function BlogCard({ post, prefersReducedMotion }: BlogCardProps) {
                 {/* Read More Link */}
                 <Link
                     href={post.slug}
-                    className="inline-flex items-center gap-1 text-sm font-medium text-[var(--color-gold)] hover:gap-2 transition-all duration-300"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-gold hover:gap-2 transition-all duration-300"
                 >
                     Read More
                     <ArrowUpRight className="w-4 h-4" />
@@ -161,18 +161,18 @@ export function BlogSection() {
                     className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
                 >
                     <div>
-                        <span className="inline-block text-[var(--color-gold)] text-sm font-medium tracking-wider uppercase mb-4">
+                        <span className="inline-block text-gold text-sm font-medium tracking-wider uppercase mb-4">
               // Latest Insights
                         </span>
                         <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
                             News &{" "}
-                            <span className="text-[var(--color-gold)]">Articles</span>
+                            <span className="text-gold">Articles</span>
                         </h2>
                     </div>
 
                     <Link
                         href="/blog"
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[var(--color-gold)] text-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-background transition-all duration-300 font-medium text-sm"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold text-gold hover:bg-gold hover:text-background transition-all duration-300 font-medium text-sm"
                     >
                         View All Posts
                         <ArrowUpRight className="w-4 h-4" />

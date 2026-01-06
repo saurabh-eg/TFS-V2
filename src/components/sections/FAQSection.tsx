@@ -75,13 +75,13 @@ function FAQItem({
                 className="w-full py-5 md:py-6 flex items-center justify-between gap-4 text-left group"
                 aria-expanded={isOpen}
             >
-                <span className="text-base md:text-lg font-medium text-foreground group-hover:text-[var(--color-gold)] transition-colors duration-300">
+                <span className="text-base md:text-lg font-medium text-foreground group-hover:text-gold transition-colors duration-300">
                     {question}
                 </span>
                 <span
                     className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 ${isOpen
-                            ? "bg-[var(--color-gold)] border-[var(--color-gold)] text-background"
-                            : "border-white/20 text-foreground group-hover:border-[var(--color-gold)] group-hover:text-[var(--color-gold)]"
+                            ? "bg-gold border-gold text-background"
+                            : "border-white/20 text-foreground group-hover:border-gold group-hover:text-gold"
                         }`}
                 >
                     {isOpen ? (
@@ -141,12 +141,12 @@ export function FAQSection() {
                     }}
                     className="text-center mb-12"
                 >
-                    <span className="inline-block text-[var(--color-gold)] text-sm font-medium tracking-wider uppercase mb-4">
+                    <span className="inline-block text-gold text-sm font-medium tracking-wider uppercase mb-4">
             // FAQ
                     </span>
                     <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
                         Frequently Asked{" "}
-                        <span className="text-[var(--color-gold)]">Questions</span>
+                        <span className="text-gold">Questions</span>
                     </h2>
                 </motion.div>
 

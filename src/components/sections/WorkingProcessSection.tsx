@@ -94,7 +94,7 @@ function ProcessStep({ step, index, prefersReducedMotion, isActive }: ProcessSte
         >
             {/* Number Circle - fills when in view, centered with card */}
             <motion.div
-                className="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm z-10 border-2"
+                className="shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm z-10 border-2"
                 animate={{
                     backgroundColor: isFilled ? "var(--color-accent)" : "transparent",
                     borderColor: isFilled ? "var(--color-accent)" : "rgba(255,255,255,0.2)",
@@ -110,7 +110,7 @@ function ProcessStep({ step, index, prefersReducedMotion, isActive }: ProcessSte
 
             {/* Content Card - appears with scroll */}
             <motion.div
-                className="group flex-1 bg-[var(--color-card-dark)] rounded-xl p-6 border border-white/5 hover:border-[var(--color-gold)]/30"
+                className="group flex-1 bg-card-dark rounded-xl p-6 border border-white/5 hover:border-gold/30"
                 animate={{
                     opacity: isInView ? 1 : 0.4,
                     scale: isInView ? 1 : 0.95,
@@ -122,7 +122,7 @@ function ProcessStep({ step, index, prefersReducedMotion, isActive }: ProcessSte
                     delay: 0.1,
                 }}
             >
-                <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-4 transition-colors duration-300 group-hover:!text-gold">
+                <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-4 transition-colors duration-300 group-hover:text-gold!">
                     {step.title}
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
@@ -185,7 +185,7 @@ export function WorkingProcessSection() {
                                 transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
                             },
                         }}
-                        className="inline-block text-[var(--color-gold)] text-sm font-medium tracking-wider uppercase mb-4"
+                        className="inline-block text-gold text-sm font-medium tracking-wider uppercase mb-4"
                     >
                         // Our Working Process
                     </motion.span>
@@ -245,7 +245,7 @@ export function WorkingProcessSection() {
                                     }
                                 },
                             }}
-                            className="inline-block text-[var(--color-gold)]"
+                            className="inline-block text-gold"
                             style={{ transformOrigin: "bottom" }}
                         >
                             IT Solutions
@@ -292,7 +292,7 @@ export function WorkingProcessSection() {
                                 Get Started
                             </span>
                             {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
-                            <span className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-[2px]">
+                            <span className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-0.5">
                                 <ArrowUpRight className="w-5 h-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                             </span>
                         </Link>
@@ -307,7 +307,7 @@ export function WorkingProcessSection() {
                     className="relative lg:col-span-7 pt-8 lg:pt-16"
                 >
                     {/* Vertical Connecting Line - from top of first card to bottom of last card */}
-                    <div className="absolute left-6 top-[4rem] bottom-0 w-0.5 hidden md:block overflow-hidden">
+                    <div className="absolute left-6 top-16 bottom-0 w-0.5 hidden md:block overflow-hidden">
                         {/* Background dashed line */}
                         <div
                             className="absolute inset-0 opacity-30"
@@ -318,7 +318,7 @@ export function WorkingProcessSection() {
                         />
                         {/* Animated fill line */}
                         <motion.div
-                            className="absolute top-0 left-0 w-full bg-[var(--color-accent)] origin-top"
+                            className="absolute top-0 left-0 w-full bg-accent origin-top"
                             style={{
                                 height: lineHeight,
                             }}

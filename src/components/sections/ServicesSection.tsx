@@ -57,12 +57,12 @@ export function ServicesSection() {
           viewport={{ once: true }}
           transition={{ duration: prefersReducedMotion ? 0.1 : 0.6 }}
         >
-          <span className="text-[var(--color-gold)] text-sm font-medium tracking-wider uppercase mb-4 block">
+          <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
             // Our Services
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
             Services That Drive{" "}
-            <span className="text-[var(--color-gold)]">Results</span>.
+            <span className="text-gold">Results</span>.
           </h2>
         </motion.div>
 
@@ -85,7 +85,7 @@ export function ServicesSection() {
               Explore More
             </span>
             {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
-            <span className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-[2px]">
+            <span className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-0.5">
               <ArrowUpRight className="w-5 h-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </Link>
@@ -132,18 +132,18 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
       className="h-full"
     >
       <Link href={service.href} className="block h-full">
-        <div className="group h-full min-h-[280px] bg-[var(--color-card-dark)] rounded-2xl border border-white/5 hover:border-[var(--color-gold)]/50 transition-all duration-300 relative overflow-hidden">
+        <div className="group h-full min-h-70 bg-card-dark rounded-2xl border border-white/5 hover:border-gold/50 transition-all duration-300 relative overflow-hidden">
           {/* Card Number - stays dark on hover */}
-          <div className="absolute top-0 right-0 w-16 h-16 bg-[var(--color-card-dark)] rounded-bl-2xl flex items-center justify-center z-10">
-            <span className="text-[var(--color-gold)] text-sm font-medium">
+          <div className="absolute top-0 right-0 w-16 h-16 bg-card-dark rounded-bl-2xl flex items-center justify-center z-10">
+            <span className="text-gold text-sm font-medium">
               {cardIndex}.
             </span>
           </div>
 
           {/* Main Content Area - gets hover color */}
-          <div className="h-full p-6 lg:p-8 flex flex-col group-hover:bg-[var(--color-gold)] rounded-2xl transition-all duration-300">
+          <div className="h-full p-6 lg:p-8 flex flex-col group-hover:bg-gold rounded-2xl transition-all duration-300">
             {/* Title - fixed height for 2 lines */}
-            <h3 className="text-xl lg:text-2xl font-heading font-semibold text-foreground mb-4 mt-6 transition-colors duration-300 group-hover:!text-black pr-12 min-h-[3.5rem] lg:min-h-[4rem]">
+            <h3 className="text-xl lg:text-2xl font-heading font-semibold text-foreground mb-4 mt-6 transition-colors duration-300 group-hover:text-black! pr-12 min-h-14 lg:min-h-16">
               {service.title}
             </h3>
 
@@ -153,7 +153,7 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
             </p>
 
             {/* Learn More Link */}
-            <div className="flex items-center gap-1 text-[var(--color-gold)] group-hover:text-background transition-colors duration-300 mt-auto">
+            <div className="flex items-center gap-1 text-gold group-hover:text-background transition-colors duration-300 mt-auto">
               <span className="text-sm font-medium">Learn more</span>
               <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </div>

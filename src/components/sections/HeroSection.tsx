@@ -188,7 +188,7 @@ export function HeroSection() {
         <div className="flex-1 flex items-center">
           {/* Aligned with header: same container padding + matching left margin for logo alignment */}
           <div className="w-full max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16">
-            <div className="max-w-3xl pt-36 md:pt-44 pb-40 md:pb-48 ml-6 lg:ml-12">
+            <div className="max-w-5xl pt-36 md:pt-44 pb-40 md:pb-48">
               {/* Content with staggered animations */}
               <motion.div
                 variants={containerVariants}
@@ -198,12 +198,9 @@ export function HeroSection() {
 
                 {/* Main Heading with clip-path reveal */}
                 <div className="mb-6 md:mb-8">
-                  <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] font-heading font-bold text-foreground leading-[1.05] tracking-tight">
-                    Bridging the Gap Between <br className="hidden lg:block" />
-                    <span className="text-transparent bg-clip-text bg-linear-to-r from-white via-white to-white/70">
-                      Ideas
-                    </span>{" "}
-                    and{" "}
+                  <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold text-foreground leading-[1.05] tracking-tight">
+                    Bridging the Gap Between <br />
+                    Ideas and{" "}
                     <span className="text-accent relative inline-block">
                       Digital Reality
                       <svg
@@ -250,7 +247,7 @@ export function HeroSection() {
                     </motion.span>
                     {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
                     <span
-                      className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-[2px]"
+                      className="absolute left-0 top-0 bottom-0 z-20 w-12 md:w-14 bg-background rounded-full flex items-center justify-end pr-3 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-0.5"
                     >
                       <ArrowUpRight className="w-5 h-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
@@ -291,7 +288,7 @@ export function HeroSection() {
         </div>
 
         {/* Feature Cards - Bottom Right */}
-        <div className="absolute bottom-16 right-0 z-20 hidden lg:flex pr-16 pb-8">
+        <div className="absolute bottom-44 right-0 z-20 hidden lg:flex pr-16">
           <div className="flex gap-4">
             {featureCards.map((card, index) => (
               <motion.div
@@ -303,7 +300,7 @@ export function HeroSection() {
                   duration: 0.8,
                   ease: [0.16, 1, 0.3, 1] as const,
                 }}
-                className="w-64 lg:w-72 xl:w-80 p-5 lg:p-6 bg-[var(--color-background-darker)] rounded-2xl transition-all duration-300 border border-white/5"
+                className="w-64 lg:w-72 xl:w-80 p-5 lg:p-6 bg-background-darker rounded-2xl transition-all duration-300 border border-white/5"
               >
                 <div className="flex items-start gap-4">
                   <div

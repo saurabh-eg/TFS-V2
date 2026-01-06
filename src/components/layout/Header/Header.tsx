@@ -85,7 +85,7 @@ export function Header() {
             <motion.img
               src="/images/logo/logo-orange-transparent.png"
               alt="Tech Field Solution"
-              className="h-16 md:h-20 lg:h-[88px] w-auto"
+              className="h-16 md:h-20 lg:h-22 w-auto"
               whileHover={{ scale: 1.02 }}
               transition={{ duration: 0.2 }}
             />
@@ -130,7 +130,7 @@ export function Header() {
                 Get Started
               </motion.span>
               {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
-              <span className="absolute left-0 top-0 bottom-0 z-20 w-10 bg-background rounded-full flex items-center justify-end pr-2.5 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-[2px]">
+              <span className="absolute left-0 top-0 bottom-0 z-20 w-10 bg-background rounded-full flex items-center justify-end pr-2.5 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-0.5">
                 <ArrowUpRight className="w-4 h-4 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </Link>
