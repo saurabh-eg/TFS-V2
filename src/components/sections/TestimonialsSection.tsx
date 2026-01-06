@@ -107,21 +107,28 @@ export function TestimonialsSection() {
 
   return (
     <Section id="testimonials" spacing="sm">
-      <div className="max-w-4xl mx-auto">
-        {/* Section Header */}
+      {/* Header Row */}
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-12 lg:mb-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
+          viewport={{ once: true }}
           transition={{ duration: prefersReducedMotion ? 0.1 : 0.6 }}
         >
-          <SectionHeader
-            eyebrow="Testimonials"
-            title="What Our Clients Say"
-            description="Don't just take our word for it. Here's what our clients have to say about working with us."
-          />
+          <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
+            Testimonials
+          </span>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
+            What Our{" "}
+            <span className="text-gold">Clients</span> Say.
+          </h2>
+          <p className="text-muted-foreground text-base md:text-lg mt-4 max-w-2xl">
+            Don't just take our word for it. Here's what our clients have to say about working with us.
+          </p>
         </motion.div>
+      </div>
 
+      <div className="max-w-4xl mx-auto">
         {/* Testimonial Slider */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
