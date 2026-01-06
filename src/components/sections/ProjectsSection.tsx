@@ -103,7 +103,7 @@ export function ProjectsSection() {
         transition={{ duration: prefersReducedMotion ? 0.1 : 0.6 }}
       >
         <SectionHeader
-          eyebrow="Our Work"
+          eyebrow="//Our Work"
           title="Featured Projects"
           description="Explore our portfolio of successful projects that showcase our expertise in delivering exceptional digital solutions."
         />
@@ -199,19 +199,6 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
               {/* Gradient Overlay (always visible) */}
               <div className="absolute inset-0 bg-linear-to-t from-background/70 via-background/20 to-transparent" />
 
-              {/* Hover Overlay */}
-              <motion.div
-                className="absolute inset-0 bg-accent/85 flex items-center justify-center"
-                variants={prefersReducedMotion ? {} : overlayVariants}
-              >
-                <motion.div
-                  className="w-14 h-14 rounded-full bg-background flex items-center justify-center shadow-lg"
-                  variants={prefersReducedMotion ? {} : iconButtonVariants}
-                >
-                  <ExternalLink className="w-6 h-6 text-accent" />
-                </motion.div>
-              </motion.div>
-
               {/* Category Badge */}
               <div className="absolute top-4 left-4">
                 <span className="px-3 py-1.5 bg-background/80 backdrop-blur-sm rounded-full text-xs font-medium text-accent uppercase tracking-wider">
@@ -223,7 +210,7 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
             {/* Project Info */}
             <div className="p-5 md:p-6 flex flex-col flex-1">
               {/* Title */}
-              <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-2 group-hover:text-accent transition-colors duration-200">
+              <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-2 group-hover:text-gold transition-colors duration-300">
                 {project.title}
               </h3>
 
