@@ -30,11 +30,11 @@ const sectionVariants = cva(
       },
       container: {
         none: "",
-        sm: "container-sm",
-        md: "container-md",
-        lg: "container-lg",
-        xl: "container-xl",
-        full: "w-full px-4 md:px-8",
+        sm: "w-full max-w-[720px] mx-auto px-6 md:px-12 xl:px-16",
+        md: "w-full max-w-[960px] mx-auto px-6 md:px-12 xl:px-16",
+        lg: "w-full max-w-[1140px] mx-auto px-6 md:px-12 xl:px-16",
+        xl: "w-full max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16",
+        full: "w-full px-6 md:px-12 xl:px-16",
       },
     },
     defaultVariants: {

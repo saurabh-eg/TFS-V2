@@ -53,7 +53,7 @@ export function Footer() {
       {/* Gradient Accent */}
       <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-accent/50 to-transparent" />
 
-      <div className="container-xl relative">
+      <div className="w-full max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16 relative">
         {/* Main Footer */}
         <div className="py-16 lg:py-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           {/* Brand Column */}

@@ -158,7 +158,7 @@ export function TestimonialsSection() {
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className="text-center px-4 md:px-12 py-6 md:py-8"
+                    className="text-center px-6 md:px-12 py-6 md:py-8"
                   >
                     {/* Stars with staggered animation */}
                     <div className="flex items-center justify-center gap-1 mb-6">
