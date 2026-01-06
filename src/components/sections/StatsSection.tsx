@@ -166,26 +166,6 @@ export function StatsSection() {
 
             {/* Content */}
             <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
-                {/* Header */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.5 }}
-                    transition={{
-                        duration: prefersReducedMotion ? 0.1 : 0.6,
-                        ease: [0.16, 1, 0.3, 1],
-                    }}
-                    className="text-center mb-16"
-                >
-                    <span className="inline-block text-[var(--color-gold)] text-sm font-medium tracking-wider uppercase mb-4">
-                        // Our Achievements
-                    </span>
-                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
-                        Numbers That{" "}
-                        <span className="text-[var(--color-gold)]">Speak</span>
-                    </h2>
-                </motion.div>
-
                 {/* Stats Grid */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
                     {stats.map((stat, index) => (
