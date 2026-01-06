@@ -110,7 +110,7 @@ function ProcessStep({ step, index, prefersReducedMotion, isActive }: ProcessSte
 
             {/* Content Card - appears with scroll */}
             <motion.div
-                className="group flex-1 bg-[#1E2939] rounded-xl p-6 border border-white/5 hover:border-[var(--color-gold)]/30"
+                className="group flex-1 bg-[var(--color-card-dark)] rounded-xl p-6 border border-white/5 hover:border-[var(--color-gold)]/30"
                 animate={{
                     opacity: isInView ? 1 : 0.4,
                     scale: isInView ? 1 : 0.95,

@@ -303,7 +303,7 @@ export function HeroSection() {
                   duration: 0.8,
                   ease: [0.16, 1, 0.3, 1] as const,
                 }}
-                className="w-64 lg:w-72 xl:w-80 p-5 lg:p-6 bg-[#18181b] rounded-2xl transition-all duration-300 border border-white/5"
+                className="w-64 lg:w-72 xl:w-80 p-5 lg:p-6 bg-[var(--color-background-darker)] rounded-2xl transition-all duration-300 border border-white/5"
               >
                 <div className="flex items-start gap-4">
                   <div

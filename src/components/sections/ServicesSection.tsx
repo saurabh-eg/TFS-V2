@@ -132,9 +132,9 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
       className="h-full"
     >
       <Link href={service.href} className="block h-full">
-        <div className="group h-full min-h-[280px] bg-[#1E2939] rounded-2xl border border-white/5 hover:border-[var(--color-gold)]/50 transition-all duration-300 relative overflow-hidden">
+        <div className="group h-full min-h-[280px] bg-[var(--color-card-dark)] rounded-2xl border border-white/5 hover:border-[var(--color-gold)]/50 transition-all duration-300 relative overflow-hidden">
           {/* Card Number - stays dark on hover */}
-          <div className="absolute top-0 right-0 w-16 h-16 bg-[#1E2939] rounded-bl-2xl flex items-center justify-center z-10">
+          <div className="absolute top-0 right-0 w-16 h-16 bg-[var(--color-card-dark)] rounded-bl-2xl flex items-center justify-center z-10">
             <span className="text-[var(--color-gold)] text-sm font-medium">
               {cardIndex}.
             </span>
