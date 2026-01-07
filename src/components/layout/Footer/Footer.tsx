@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { FadeIn, SlideIn } from "@/components/animations";
+import { AnimatedButton } from "@/components/ui/animated-button";
 
 // ===========================================
 // Types
@@ -66,7 +67,7 @@ export function Footer() {
         <div className="py-16 lg:py-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           {/* Brand Column */}
           <FadeIn className="lg:col-span-1">
-            <Link href="/" className="inline-block mb-6 ml-6 lg:ml-12">
+            <Link href="/" className="inline-block mb-3 ml-6 lg:ml-12">
               <motion.img
                 src="/images/logo/logo-orange-transparent.png"
                 alt="Tech Field Solution Logo"
@@ -75,7 +76,7 @@ export function Footer() {
                 transition={{ duration: 0.2 }}
               />
             </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-sm ml-6 lg:ml-12">
+            <p className="text-muted-foreground text-sm leading-relaxed mb-3 max-w-sm ml-6 lg:ml-12">
               {siteConfig.description}
             </p>
 
@@ -175,13 +176,11 @@ export function Footer() {
             </ul>
 
             {/* CTA Button */}
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 bg-accent/10 border border-accent/30 text-accent rounded-lg hover:bg-accent hover:text-background transition-all duration-300 text-sm font-medium group"
-            >
-              Get in Touch
-              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
+            <div className="mt-6">
+              <AnimatedButton href="/contact" size="md">
+                Get in Touch
+              </AnimatedButton>
+            </div>
           </SlideIn>
         </div>
 

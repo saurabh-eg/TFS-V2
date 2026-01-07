@@ -22,10 +22,12 @@ interface LenisProviderProps {
 export function LenisProvider({ children }: LenisProviderProps) {
   const lenisRef = useRef<LenisRef>(null);
   const pathname = usePathname();
+  const [mounted, setMounted] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   // Check for reduced motion preference after mount to avoid hydration mismatch
   useEffect(() => {
+    setMounted(true);
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     setPrefersReducedMotion(mediaQuery.matches);
 
@@ -43,6 +45,11 @@ export function LenisProvider({ children }: LenisProviderProps) {
       lenisRef.current.lenis.scrollTo(0, { immediate: true });
     }
   }, [pathname]);
+
+  // Don't render Lenis until mounted to avoid hydration mismatch
+  if (!mounted) {
+    return <>{children}</>;
+  }
 
   // Always render ReactLenis but disable smooth scroll if reduced motion is preferred
   return (
