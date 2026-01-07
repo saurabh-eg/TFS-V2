@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView, type Variants } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -61,30 +61,6 @@ const blogPosts = [
 ];
 
 // ===========================================
-// Animation Variants
-// ===========================================
-
-const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-        opacity: 1,
-        transition: {
-            staggerChildren: 0.15,
-            delayChildren: 0.1,
-        },
-    },
-};
-
-const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-        opacity: 1,
-        y: 0,
-        transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-    },
-};
-
-// ===========================================
 // Featured Blog Card Component (Large - Left Side)
 // ===========================================
 
@@ -94,9 +70,20 @@ interface BlogCardProps {
 }
 
 function FeaturedBlogCard({ post, prefersReducedMotion }: BlogCardProps) {
+    const cardRef = useRef<HTMLElement>(null);
+    
+    const { scrollYProgress } = useScroll({
+        target: cardRef,
+        offset: ["start end", "start 0.6"],
+    });
+    
+    const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
+    const y = useTransform(scrollYProgress, [0, 1], [80, 0]);
+
     return (
         <motion.article
-            variants={prefersReducedMotion ? {} : cardVariants}
+            ref={cardRef}
+            style={prefersReducedMotion ? {} : { opacity, y }}
             className="group bg-card-dark rounded-2xl overflow-hidden flex flex-col"
         >
             {/* Image */}
@@ -141,10 +128,25 @@ function FeaturedBlogCard({ post, prefersReducedMotion }: BlogCardProps) {
 // Small Blog Card Component (Right Side)
 // ===========================================
 
-function SmallBlogCard({ post, prefersReducedMotion }: BlogCardProps) {
+interface SmallBlogCardProps extends BlogCardProps {
+    index: number;
+}
+
+function SmallBlogCard({ post, prefersReducedMotion, index }: SmallBlogCardProps) {
+    const cardRef = useRef<HTMLElement>(null);
+    
+    const { scrollYProgress } = useScroll({
+        target: cardRef,
+        offset: ["start end", "start 0.7"],
+    });
+    
+    const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
+    const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
+
     return (
         <motion.article
-            variants={prefersReducedMotion ? {} : cardVariants}
+            ref={cardRef}
+            style={prefersReducedMotion ? {} : { opacity, y }}
             className="group flex gap-5 bg-card-dark rounded-2xl p-5 hover:bg-card-dark/80 transition-colors duration-300"
         >
             {/* Image */}
@@ -220,12 +222,7 @@ export function BlogSection() {
                 </motion.div>
 
                 {/* Blog Grid - Featured Left, 3 Small Right */}
-                <motion.div
-                    variants={prefersReducedMotion ? {} : containerVariants}
-                    initial="hidden"
-                    animate={isInView ? "visible" : "hidden"}
-                    className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8"
-                >
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
                     {/* Featured Post - Left */}
                     <FeaturedBlogCard
                         post={featuredPost}
@@ -234,15 +231,16 @@ export function BlogSection() {
 
                     {/* Small Posts - Right */}
                     <div className="flex flex-col gap-4">
-                        {smallPosts.map((post) => (
+                        {smallPosts.map((post, index) => (
                             <SmallBlogCard
                                 key={post.id}
                                 post={post}
                                 prefersReducedMotion={prefersReducedMotion}
+                                index={index}
                             />
                         ))}
                     </div>
-                </motion.div>
+                </div>
             </div>
         </Section>
     );
