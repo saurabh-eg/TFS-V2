@@ -90,7 +90,7 @@ function AboutHero() {
         >
           <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
             <Image
-              src="/images/about/about-hero.webp"
+              src="/images/about/about-img-1.webp"
               alt="Tech Field Solution Team"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
