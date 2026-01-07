@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import {
   Mail,
   Phone,
@@ -31,6 +32,16 @@ interface FooterLink {
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const footerRef = useRef<HTMLElement>(null);
+  
+  // Scroll animation for big text
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ["start end", "end end"],
+  });
+  
+  const bigTextY = useTransform(scrollYProgress, [0.5, 1], [200, 0]);
+  const bigTextOpacity = useTransform(scrollYProgress, [0.5, 0.8], [0, 1]);
   
   // Cast footer nav items
   const companyLinks = siteConfig.footerNav.company as unknown as FooterLink[];
@@ -38,7 +49,7 @@ export function Footer() {
   const legalLinks = siteConfig.footerNav.legal as unknown as FooterLink[];
 
   return (
-    <footer className="relative bg-secondary overflow-hidden">
+    <footer ref={footerRef} className="relative bg-secondary overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div
@@ -201,6 +212,18 @@ export function Footer() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Big Brand Text with Scroll Animation */}
+      <div className="relative overflow-hidden">
+        <motion.div
+          style={{ y: bigTextY, opacity: bigTextOpacity }}
+          className="w-full flex justify-center pb-8"
+        >
+          <h2 className="text-[12vw] md:text-[10vw] lg:text-[9vw] font-heading font-bold text-white/[0.07] leading-none tracking-tighter whitespace-nowrap select-none">
+            TechFieldSolution
+          </h2>
+        </motion.div>
       </div>
     </footer>
   );

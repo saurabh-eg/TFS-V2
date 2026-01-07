@@ -7,7 +7,6 @@ import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { BlogSection } from "@/components/sections/BlogSection";
-import { CTASection } from "@/components/sections/CTASection";
 
 export default function HomePage() {
   return (
@@ -21,7 +20,6 @@ export default function HomePage() {
       <TestimonialsSection />
       <FAQSection />
       <BlogSection />
-      <CTASection />
     </>
   );
 }
