@@ -215,12 +215,12 @@ export function Footer() {
       </div>
 
       {/* Big Brand Text with Scroll Animation */}
-      <div className="relative overflow-hidden">
+      <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16 overflow-hidden">
         <motion.div
           style={{ y: bigTextY, opacity: bigTextOpacity }}
-          className="w-full flex justify-center pb-8"
+          className="w-full pb-8 md:pb-12"
         >
-          <h2 className="text-[12vw] md:text-[10vw] lg:text-[9vw] font-heading font-bold text-white/[0.07] leading-none tracking-tighter whitespace-nowrap select-none">
+          <h2 className="text-[15vw] md:text-[12vw] lg:text-[10vw] font-heading font-bold text-white/[0.07] leading-none tracking-tighter text-center select-none">
             TechFieldSolution
           </h2>
         </motion.div>
