@@ -8,6 +8,9 @@ export interface AnimatedButtonProps {
   children: React.ReactNode;
   className?: string;
   size?: "sm" | "md" | "lg";
+  variant?: "primary" | "outline";
+  icon?: React.ReactNode;
+  iconPosition?: "left" | "right";
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
 }
@@ -48,10 +51,34 @@ export function AnimatedButton({
   children,
   className,
   size = "md",
+  variant = "primary",
+  icon,
+  iconPosition = "right",
   onMouseEnter,
   onMouseLeave,
 }: AnimatedButtonProps) {
   const sizes = sizeClasses[size];
+
+  // Outline variant - simpler style with border
+  if (variant === "outline") {
+    return (
+      <Link
+        href={href}
+        className={cn(
+          "group inline-flex items-center gap-2 px-6 py-3 border-2 border-accent text-accent rounded-full font-semibold transition-all duration-300 hover:bg-accent hover:text-background",
+          size === "sm" && "px-4 py-2 text-sm",
+          size === "lg" && "px-8 py-4 text-lg",
+          className
+        )}
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+      >
+        {iconPosition === "left" && icon}
+        {children}
+        {iconPosition === "right" && (icon || <ArrowUpRight className={sizes.icon} />)}
+      </Link>
+    );
+  }
 
   return (
     <Link
