@@ -212,13 +212,20 @@ export function BlogSection() {
                     }}
                     className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12"
                 >
-                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
-                        Read Latest Blog & News.
-                    </h2>
+                    <div>
+                        <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
+                            // Latest Insights
+                        </span>
+                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
+                            Read Latest Blog & News.
+                        </h2>
+                    </div>
 
-                    <AnimatedButton href="/blog" size="md">
-                        Explore More
-                    </AnimatedButton>
+                    <div className="hidden md:block">
+                        <AnimatedButton href="/blog" size="md">
+                            Explore More
+                        </AnimatedButton>
+                    </div>
                 </motion.div>
 
                 {/* Blog Grid - Featured Left, 3 Small Right */}
@@ -240,6 +247,13 @@ export function BlogSection() {
                             />
                         ))}
                     </div>
+                </div>
+
+                {/* Mobile Button - Shows after content */}
+                <div className="md:hidden flex justify-center mt-8">
+                    <AnimatedButton href="/blog" size="md">
+                        Explore More
+                    </AnimatedButton>
                 </div>
             </div>
         </Section>
