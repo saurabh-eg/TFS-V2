@@ -141,7 +141,7 @@ export function FAQSection() {
     };
 
     return (
-        <Section id="faq" spacing="lg">
+        <Section id="faq" spacing="md">
             <div ref={sectionRef} className="max-w-4xl mx-auto">
                 {/* Section Header */}
                 <motion.div

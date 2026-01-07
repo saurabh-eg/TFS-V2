@@ -5,7 +5,8 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/layout/Section";
-import { ArrowUpRight, Calendar, User } from "lucide-react";
+import { AnimatedButton } from "@/components/ui/animated-button";
+import { ArrowRight, Calendar, User } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
@@ -15,36 +16,47 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 const blogPosts = [
     {
         id: 1,
-        title: "The Future of AI in Business: Trends to Watch in 2025",
+        title: "How to Successfully Migrate Your Business to the Cloud",
         excerpt:
-            "Discover how artificial intelligence is reshaping industries and what your business needs to know to stay competitive.",
-        image: "/images/blog/ai-business.jpg",
-        category: "Technology",
-        author: "Tech Field Team",
+            "Managed IT Services provide businesses with proactive technology support, ensuring seamless operations and enhanced security.",
+        image: "/images/hero/hero-bg-1.webp",
+        category: "Solutions",
+        author: "Ellinien Loma",
         date: "Jan 5, 2025",
-        slug: "/blog/ai-business-trends-2025",
+        slug: "/blog/cloud-migration",
     },
     {
         id: 2,
-        title: "Building Scalable Web Applications with Next.js",
+        title: "Building a Stronger Workforce with IT Training",
         excerpt:
-            "Learn best practices for creating high-performance, scalable web applications using the latest Next.js features.",
-        image: "/images/blog/nextjs-apps.jpg",
-        category: "Development",
-        author: "Tech Field Team",
+            "Learn best practices for creating high-performance, scalable web applications using the latest technologies.",
+        image: "/images/projects/project-1.webp",
+        category: "Solutions",
+        author: "Ellinien Loma",
         date: "Dec 28, 2024",
-        slug: "/blog/scalable-nextjs-applications",
+        slug: "/blog/it-training",
     },
     {
         id: 3,
-        title: "Cybersecurity Essentials for Modern Businesses",
+        title: "Optimizing Your IT Budget: Tips and Strategies",
         excerpt:
             "Protect your organization with these essential security practices and stay ahead of emerging threats.",
-        image: "/images/blog/cybersecurity.jpg",
-        category: "Security",
-        author: "Tech Field Team",
+        image: "/images/projects/project-2.webp",
+        category: "Solutions",
+        author: "Ellinien Loma",
         date: "Dec 20, 2024",
-        slug: "/blog/cybersecurity-essentials",
+        slug: "/blog/it-budget-optimization",
+    },
+    {
+        id: 4,
+        title: "The Top 5 IT Challenges Faced by Growing Businesses",
+        excerpt:
+            "Discover the common IT obstacles businesses face and how to overcome them effectively.",
+        image: "/images/projects/project-3.webp",
+        category: "Solutions",
+        author: "Ellinien Loma",
+        date: "Dec 15, 2024",
+        slug: "/blog/it-challenges",
     },
 ];
 
@@ -73,7 +85,7 @@ const cardVariants: Variants = {
 };
 
 // ===========================================
-// Blog Card Component
+// Featured Blog Card Component (Large - Left Side)
 // ===========================================
 
 interface BlogCardProps {
@@ -81,20 +93,20 @@ interface BlogCardProps {
     prefersReducedMotion: boolean;
 }
 
-function BlogCard({ post, prefersReducedMotion }: BlogCardProps) {
+function FeaturedBlogCard({ post, prefersReducedMotion }: BlogCardProps) {
     return (
         <motion.article
             variants={prefersReducedMotion ? {} : cardVariants}
-            className="group bg-background/50 backdrop-blur-sm rounded-2xl border border-white/5 overflow-hidden hover:border-gold/30 transition-colors duration-300"
+            className="group bg-card-dark rounded-2xl overflow-hidden flex flex-col"
         >
             {/* Image */}
-            <Link href={post.slug} className="block relative aspect-16/10 overflow-hidden">
-                <div className="absolute inset-0 bg-linear-to-t from-background/80 via-transparent to-transparent z-10" />
-                <div className="absolute inset-0 bg-gold/10 flex items-center justify-center">
-                    <span className="text-gold/50 text-sm font-medium">
-                        {post.category}
-                    </span>
-                </div>
+            <Link href={post.slug} className="block relative h-70 overflow-hidden">
+                <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
                 {/* Category Badge */}
                 <span className="absolute top-4 left-4 z-20 px-3 py-1 bg-gold text-background text-xs font-medium rounded-full">
                     {post.category}
@@ -102,36 +114,71 @@ function BlogCard({ post, prefersReducedMotion }: BlogCardProps) {
             </Link>
 
             {/* Content */}
-            <div className="p-6">
+            <div className="p-6 flex flex-col flex-1">
                 {/* Meta */}
-                <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
-                    <span className="flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5" />
-                        {post.date}
+                <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
+                    <span className="px-3 py-1 bg-gold text-background text-xs font-medium rounded-full">
+                        {post.category}
                     </span>
-                    <span className="flex items-center gap-1.5">
-                        <User className="w-3.5 h-3.5" />
-                        {post.author}
-                    </span>
+                    <span>By {post.author}</span>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-lg font-heading font-semibold text-foreground mb-2 line-clamp-2 group-hover:text-gold transition-colors duration-300">
+                <h3 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-3 group-hover:text-gold transition-colors duration-300">
                     <Link href={post.slug}>{post.title}</Link>
                 </h3>
 
                 {/* Excerpt */}
-                <p className="text-sm text-muted-foreground line-clamp-2 mb-4">
+                <p className="text-sm text-muted-foreground line-clamp-2">
                     {post.excerpt}
                 </p>
+            </div>
+        </motion.article>
+    );
+}
+
+// ===========================================
+// Small Blog Card Component (Right Side)
+// ===========================================
+
+function SmallBlogCard({ post, prefersReducedMotion }: BlogCardProps) {
+    return (
+        <motion.article
+            variants={prefersReducedMotion ? {} : cardVariants}
+            className="group flex gap-5 bg-card-dark rounded-2xl p-5 hover:bg-card-dark/80 transition-colors duration-300"
+        >
+            {/* Image */}
+            <Link href={post.slug} className="block relative w-32 h-28 shrink-0 rounded-xl overflow-hidden">
+                <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+            </Link>
+
+            {/* Content */}
+            <div className="flex flex-col justify-center">
+                {/* Meta */}
+                <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
+                    <span className="px-2 py-0.5 bg-gold text-background text-xs font-medium rounded-full">
+                        {post.category}
+                    </span>
+                    <span>By {post.author}</span>
+                </div>
+
+                {/* Title */}
+                <h3 className="text-base font-heading font-semibold text-foreground mb-2 line-clamp-2 group-hover:text-gold transition-colors duration-300">
+                    <Link href={post.slug}>{post.title}</Link>
+                </h3>
 
                 {/* Read More Link */}
                 <Link
                     href={post.slug}
-                    className="inline-flex items-center gap-1 text-sm font-medium text-gold hover:gap-2 transition-all duration-300"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:text-gold transition-colors duration-300"
                 >
                     Read More
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4" />
                 </Link>
             </div>
         </motion.article>
@@ -147,8 +194,11 @@ export function BlogSection() {
     const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
     const prefersReducedMotion = useReducedMotion();
 
+    const featuredPost = blogPosts[0];
+    const smallPosts = blogPosts.slice(1);
+
     return (
-        <Section id="blog" spacing="lg" background="secondary">
+        <Section id="blog" spacing="md" background="secondary">
             <div ref={sectionRef}>
                 {/* Section Header */}
                 <motion.div
@@ -158,41 +208,40 @@ export function BlogSection() {
                         duration: prefersReducedMotion ? 0.1 : 0.6,
                         ease: [0.16, 1, 0.3, 1],
                     }}
-                    className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+                    className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12"
                 >
-                    <div>
-                        <span className="inline-block text-gold text-sm font-medium tracking-wider uppercase mb-4">
-              // Latest Insights
-                        </span>
-                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
-                            News &{" "}
-                            <span className="text-gold">Articles</span>
-                        </h2>
-                    </div>
+                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
+                        Read Latest Blog & News.
+                    </h2>
 
-                    <Link
-                        href="/blog"
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gold text-gold hover:bg-gold hover:text-background transition-all duration-300 font-medium text-sm"
-                    >
-                        View All Posts
-                        <ArrowUpRight className="w-4 h-4" />
-                    </Link>
+                    <AnimatedButton href="/blog" size="md">
+                        Explore More
+                    </AnimatedButton>
                 </motion.div>
 
-                {/* Blog Grid */}
+                {/* Blog Grid - Featured Left, 3 Small Right */}
                 <motion.div
                     variants={prefersReducedMotion ? {} : containerVariants}
                     initial="hidden"
                     animate={isInView ? "visible" : "hidden"}
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+                    className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8"
                 >
-                    {blogPosts.map((post) => (
-                        <BlogCard
-                            key={post.id}
-                            post={post}
-                            prefersReducedMotion={prefersReducedMotion}
-                        />
-                    ))}
+                    {/* Featured Post - Left */}
+                    <FeaturedBlogCard
+                        post={featuredPost}
+                        prefersReducedMotion={prefersReducedMotion}
+                    />
+
+                    {/* Small Posts - Right */}
+                    <div className="flex flex-col gap-4">
+                        {smallPosts.map((post) => (
+                            <SmallBlogCard
+                                key={post.id}
+                                post={post}
+                                prefersReducedMotion={prefersReducedMotion}
+                            />
+                        ))}
+                    </div>
                 </motion.div>
             </div>
         </Section>
