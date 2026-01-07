@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useInView, type Variants } from "framer-motion";
+import { motion, useInView, useScroll, useTransform, type Variants } from "framer-motion";
 import { useRef } from "react";
 import { ExternalLink } from "lucide-react";
 import { Section, SectionHeader } from "@/components/layout/Section";
@@ -11,32 +11,8 @@ import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
-// Animation Variants
+// Hover Animation Variants
 // ===========================================
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.1,
-    },
-  },
-} satisfies Variants;
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.16, 1, 0.3, 1] as const,
-    },
-  },
-} satisfies Variants;
-
 const overlayVariants = {
   rest: { opacity: 0 },
   hover: {
@@ -130,11 +106,8 @@ export function ProjectsSection() {
       </div>
 
       {/* Projects Grid */}
-      <motion.div
+      <div
         ref={containerRef}
-        variants={prefersReducedMotion ? {} : containerVariants}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
         className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
       >
         {projects.map((project, index) => (
@@ -145,7 +118,7 @@ export function ProjectsSection() {
             prefersReducedMotion={prefersReducedMotion}
           />
         ))}
-      </motion.div>
+      </div>
     </Section>
   );
 }
@@ -161,9 +134,20 @@ interface ProjectCardProps {
 }
 
 function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "start 0.7"],
+  });
+  
+  const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
+
   return (
     <motion.div
-      variants={prefersReducedMotion ? {} : cardVariants}
+      ref={cardRef}
+      style={prefersReducedMotion ? {} : { opacity, y }}
       className="h-full"
     >
       <Link href={project.href} className="block h-full">
