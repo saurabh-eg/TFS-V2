@@ -61,34 +61,26 @@ export function Footer() {
         />
       </div>
 
-      {/* Gradient Accent */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-accent/50 to-transparent" />
-
       <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16 relative">
         {/* Main Footer */}
         <div className="py-16 lg:py-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
           {/* Brand Column */}
           <FadeIn className="lg:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-2 group mb-6">
-              <motion.div
-                className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center"
-                whileHover={{ scale: 1.05, rotate: 5 }}
+            <Link href="/" className="inline-block mb-6 ml-6 lg:ml-12">
+              <motion.img
+                src="/images/logo/logo-orange-transparent.png"
+                alt="Tech Field Solution Logo"
+                className="h-16 md:h-20 lg:h-22 w-auto"
+                whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.2 }}
-              >
-                <span className="text-background font-heading font-bold text-xl">
-                  T
-                </span>
-              </motion.div>
-              <span className="text-xl font-heading font-bold text-foreground">
-                {siteConfig.name}
-              </span>
+              />
             </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-sm">
+            <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-sm ml-6 lg:ml-12">
               {siteConfig.description}
             </p>
 
             {/* Social Links */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 ml-6 lg:ml-12">
               {Object.entries(siteConfig.social).map(([platform, url]) => {
                 if (!url) return null;
                 const Icon = getSocialIcon(platform);

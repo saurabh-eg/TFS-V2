@@ -14,8 +14,8 @@ export const siteConfig = {
   // Contact Information
   contact: {
     email: "info@techfieldsolution.com",
-    phone: "+1 (555) 123-4567",
-    address: "123 Tech Street, Silicon Valley, CA 94025",
+    phone: "+91 6290218436",
+    address: "Techno city, Garia, Kolkata 700152",
   },
   
   // Social Links
