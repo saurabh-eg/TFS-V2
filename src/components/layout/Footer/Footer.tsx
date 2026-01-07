@@ -64,7 +64,7 @@ export function Footer() {
 
       <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16 relative">
         {/* Main Footer */}
-        <div className="py-16 lg:py-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+        <div className="py-16 lg:py-20 flex flex-col lg:grid lg:grid-cols-4 gap-10 lg:gap-8">
           {/* Brand Column */}
           <FadeIn className="lg:col-span-1">
             <Link href="/" className="inline-block mb-3 ml-6 lg:ml-12">
@@ -76,12 +76,12 @@ export function Footer() {
                 transition={{ duration: 0.2 }}
               />
             </Link>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-3 max-w-sm ml-6 lg:ml-12">
+            <p className="text-muted-foreground text-sm leading-relaxed mb-3 max-w-sm">
               {siteConfig.description}
             </p>
 
             {/* Social Links */}
-            <div className="flex items-center gap-3 ml-6 lg:ml-12">
+            <div className="flex items-center gap-3">
               {Object.entries(siteConfig.social).map(([platform, url]) => {
                 if (!url) return null;
                 const Icon = getSocialIcon(platform);
@@ -103,12 +103,14 @@ export function Footer() {
             </div>
           </FadeIn>
 
-          {/* Quick Links */}
-          <SlideIn direction="up" delay={0.1}>
-            <h4 className="text-foreground font-heading font-semibold text-lg mb-6">
-              Quick Links
-            </h4>
-            <ul className="space-y-3">
+          {/* Quick Links & Services - Side by Side on Mobile */}
+          <div className="flex gap-10 lg:contents">
+            {/* Quick Links */}
+            <SlideIn direction="up" delay={0.1} className="flex-1">
+              <h4 className="text-foreground font-heading font-semibold text-lg mb-6">
+                Quick Links
+              </h4>
+              <ul className="space-y-3">
               {companyLinks.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -124,7 +126,7 @@ export function Footer() {
           </SlideIn>
 
           {/* Services */}
-          <SlideIn direction="up" delay={0.2}>
+          <SlideIn direction="up" delay={0.2} className="flex-1">
             <h4 className="text-foreground font-heading font-semibold text-lg mb-6">
               Services
             </h4>
@@ -142,6 +144,7 @@ export function Footer() {
               ))}
             </ul>
           </SlideIn>
+          </div>
 
           {/* Contact Info */}
           <SlideIn direction="up" delay={0.3}>
