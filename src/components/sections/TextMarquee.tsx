@@ -69,6 +69,12 @@ export function TextMarquee({ items, speed = 80, className = "" }: TextMarqueePr
                 {marqueeContent}
             </div>
 
+            {/* Left Fade Overlay */}
+            <div className="pointer-events-none absolute left-0 top-0 h-full w-24 bg-linear-to-r from-background to-transparent z-10" />
+
+            {/* Right Fade Overlay */}
+            <div className="pointer-events-none absolute right-0 top-0 h-full w-24 bg-linear-to-l from-background to-transparent z-10" />
+
             <style jsx>{`
         @keyframes marquee {
           from {
