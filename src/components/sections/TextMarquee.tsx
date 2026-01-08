@@ -6,67 +6,85 @@ interface TextMarqueeProps {
     className?: string;
 }
 
-export function TextMarquee({ items, speed = 30, className = "" }: TextMarqueeProps) {
+export function TextMarquee({ items, speed = 80, className = "" }: TextMarqueeProps) {
     const prefersReducedMotion = useReducedMotion();
 
-    // Double the items for seamless loop
-    const displayItems = [...items, ...items];
+    // Use single set of items, rendered twice for seamless loop structure
+    const marqueeContent = (
+        <div
+            className="flex shrink-0 min-w-full items-center gap-16 whitespace-nowrap pr-16"
+            style={{
+                animation: prefersReducedMotion ? "none" : `marquee ${speed}s linear infinite`,
+            }}
+        >
+            {items.map((item, index) => (
+                <div
+                    key={`${item}-${index}`}
+                    className="flex items-center gap-16"
+                >
+                    <span className="text-5xl md:text-7xl font-heading font-black text-white/50 uppercase tracking-tight">
+                        {item}
+                    </span>
+                    <div className="w-24 h-24 flex items-center justify-center shrink-0">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            className="w-16 h-16 text-accent"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            {/* Outer Halo - 8 points (Two squares) - Counter Clockwise */}
+                            <g style={{
+                                transformOrigin: "12px 12px",
+                                animation: prefersReducedMotion ? "none" : "spin-reverse 12s linear infinite"
+                            }}>
+                                <rect x="11.5" y="2" width="1" height="20" rx="0.5" fill="currentColor" opacity="0.5" />
+                                <rect x="11.5" y="2" width="1" height="20" rx="0.5" transform="rotate(45 12 12)" fill="currentColor" opacity="0.5" />
+                                <rect x="11.5" y="2" width="1" height="20" rx="0.5" transform="rotate(90 12 12)" fill="currentColor" opacity="0.5" />
+                                <rect x="11.5" y="2" width="1" height="20" rx="0.5" transform="rotate(135 12 12)" fill="currentColor" opacity="0.5" />
+                            </g>
+
+                            {/* Inner North Star - 4 points - Clockwise */}
+                            <path
+                                d="M12 4L14 10H20L15 14L17 20L12 16L7 20L9 14L4 10H10L12 4Z"
+                                fill="currentColor"
+                                style={{
+                                    transformOrigin: "12px 12px",
+                                    animation: prefersReducedMotion ? "none" : "spin 6s linear infinite"
+                                }}
+                            />
+
+                            {/* Core Center Dot */}
+                            <circle cx="12" cy="12" r="1" fill="white" />
+                        </svg>
+                    </div>
+                </div>
+            ))}
+        </div>
+    );
 
     return (
         <section className={`relative py-16 bg-background overflow-hidden border-y border-white/5 ${className}`}>
-            <div className="relative">
-                {/* Scrolling Track */}
-                <div
-                    className="flex whitespace-nowrap gap-16"
-                    style={{
-                        animation: prefersReducedMotion ? "none" : `marquee ${speed}s linear infinite`,
-                    }}
-                >
-                    {displayItems.map((item, index) => (
-                        <div
-                            key={`${item}-${index}`}
-                            className="flex items-center gap-16"
-                        >
-                            <span className="text-5xl md:text-7xl font-heading font-black text-white/50 uppercase tracking-tight">
-                                {item}
-                            </span>
-                            <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center border border-white/10 shrink-0">
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="currentColor"
-                                    className="w-10 h-10 text-accent"
-                                    style={{
-                                        animation: prefersReducedMotion ? "none" : "spin-reverse 4s linear infinite"
-                                    }}
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    {/* Custom 6-arm thick asterisk */}
-                                    <rect x="11" y="2" width="2" height="20" rx="1" />
-                                    <rect x="11" y="2" width="2" height="20" rx="1" transform="rotate(60 12 12)" />
-                                    <rect x="11" y="2" width="2" height="20" rx="1" transform="rotate(120 12 12)" />
-                                </svg>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+            <div className="flex">
+                {marqueeContent}
+                {marqueeContent}
             </div>
 
             <style jsx>{`
         @keyframes marquee {
-          0% {
+          from {
             transform: translateX(0);
           }
-          100% {
-            transform: translateX(-50%);
+          to {
+            transform: translateX(-100%);
           }
         }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
         @keyframes spin-reverse {
-          from {
-            transform: rotate(360deg);
-          }
-          to {
-            transform: rotate(0deg);
-          }
+          from { transform: rotate(360deg); }
+          to { transform: rotate(0deg); }
         }
       `}</style>
         </section>
