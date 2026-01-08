@@ -7,7 +7,6 @@ import { useRef, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
-import { StatsCounter } from "@/components/sections/StatsCounter";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
@@ -199,9 +198,6 @@ export function AboutSection() {
           </div>
         </motion.div>
       </div>
-
-      {/* Stats Counter */}
-      <StatsCounter />
     </Section>
   );
 }
