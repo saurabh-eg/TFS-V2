@@ -1,200 +1,183 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useInView, type Variants } from "framer-motion";
-import { useRef } from "react";
-import { ArrowUpRight, Mail, Phone, Sparkles } from "lucide-react";
+import { motion, useInView } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Calendar,
+  Code2,
+  FileText,
+  Clock,
+} from "lucide-react";
 import { Section } from "@/components/layout/Section";
-import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
-// Animation Variants
+// Orbiting Data
 // ===========================================
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.1,
-    },
-  },
-} satisfies Variants;
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
-  },
-} satisfies Variants;
-
-const wordVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      delay: 0.1 + i * 0.08,
-      ease: [0.16, 1, 0.3, 1] as const,
-    },
-  }),
-} satisfies Variants;
-
-const buttonVariants = {
-  rest: { scale: 1 },
-  hover: {
-    scale: 1.02,
-    transition: { duration: 0.2, ease: "easeOut" as const },
-  },
-  tap: { scale: 0.98 },
-} satisfies Variants;
-
-const arrowVariants = {
-  rest: { x: 0, y: 0 },
-  hover: {
-    x: 3,
-    y: -3,
-    transition: { duration: 0.2, ease: "easeOut" as const },
-  },
-} satisfies Variants;
-
-const pulseVariants = {
-  initial: { scale: 1, opacity: 0.5 },
-  animate: {
-    scale: [1, 1.2, 1],
-    opacity: [0.5, 0.8, 0.5],
-    transition: {
-      duration: 2,
-      repeat: Infinity,
-      ease: "easeInOut" as const,
-    },
-  },
-} satisfies Variants;
-
-// ===========================================
-// CTA Section Component
-// ===========================================
+// Unified styling for "expert" look
+const orbitItems = [
+  { id: "planning", label: "Planning", icon: Calendar, href: "/services" },
+  { id: "design", label: "Design", icon: FileText, href: "/services" },
+  { id: "dev", label: "Development", icon: Code2, href: "/services" },
+  { id: "projects", label: "Our Projects", icon: Briefcase, href: "/projects" }, // Link to Projects/Demo
+  { id: "release", label: "Release", icon: Clock, href: "/services" },
+];
 
 export function CTASection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
   const prefersReducedMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(false);
 
-  const headingWords = ["Let's", "Build", "Something"];
-  const accentWords = ["Amazing", "Together"];
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 1024);
+    };
+
+    // Initial check
+    checkMobile();
+
+    // Listener
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  // Calculate coordinates for orbiting items
+  // Radius: 105px for mobile (optimized for no overlap), 240px for desktop
+  const getCoordinates = (index: number, total: number, radius: number) => {
+    const angle = (index / total) * 2 * Math.PI - Math.PI / 2; // Start from top
+    return {
+      x: Math.cos(angle) * radius,
+      y: Math.sin(angle) * radius,
+    };
+  };
 
   return (
     <Section
       id="cta"
-      background="secondary"
+      background="default"
       spacing="xl"
-      className="relative overflow-hidden"
+      className="relative overflow-hidden bg-background"
     >
-      {/* Background Pattern */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.03] bg-white/5"
-        />
-      </div>
+      <div className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between min-h-[600px] py-16 lg:py-0 gap-16 lg:gap-20">
 
-      <div className="relative z-10 max-w-6xl mx-auto">
-        {/* Main Banner */}
+        {/* Title Group - Left on Desktop */}
         <motion.div
-          ref={sectionRef}
-          className="bg-accent rounded-4xl md:rounded-[3rem] p-8 md:p-16 lg:p-20 shadow-2xl overflow-hidden relative group mb-16"
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center lg:text-left max-w-2xl relative z-20 flex-1 order-1"
         >
-          {/* Background Pattern */}
-          <div className="absolute inset-0 opacity-10 pointer-events-none">
-            <div
-              className="absolute inset-0 bg-black/5"
-            />
-          </div>
-
-          <div className="absolute -top-24 -right-24 w-64 h-64 bg-background/10 rounded-full blur-3xl group-hover:bg-background/20 transition-colors duration-500" />
-
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
-            <div className="text-left lg:max-w-2xl">
-              <motion.div
-                variants={itemVariants}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                className="flex items-center gap-2 mb-6"
-              >
-                <div className="w-10 h-px bg-background" />
-                <span className="text-background text-sm font-bold tracking-widest uppercase">
-                  Work With Us
-                </span>
-              </motion.div>
-
-              <motion.h2
-                variants={itemVariants}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-background mb-8 leading-[1.1] tracking-tighter"
-              >
-                Don&apos;t Miss Out <br />
-                the <span className="opacity-60 italic">Future!</span>
-              </motion.h2>
-            </div>
-
-            <div className="w-full lg:w-auto">
-              <motion.div
-                variants={itemVariants}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                className="flex flex-col sm:flex-row gap-4"
-              >
-                <Button asChild size="xl" variant="primary" className="bg-background text-foreground hover:bg-background/90 rounded-full px-10 h-16 text-lg border-none shadow-xl">
-                  <Link href="/contact" className="group">
-                    START A PROJECT
-                    <ArrowUpRight className="ml-2 w-6 h-6 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                  </Link>
-                </Button>
-              </motion.div>
-            </div>
-          </div>
+          <span className="text-accent text-sm font-bold tracking-widest uppercase mb-4 block">
+            Work With Us
+          </span>
+          <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-foreground leading-[1.1] tracking-tighter mb-8">
+            Don&apos;t Miss Out <br />
+            the <span className="opacity-60 italic">Future!</span>
+          </h2>
+          <p className="text-muted-foreground text-md md:text-lg italic hidden lg:block">
+            First client? Get a <span className="text-gold font-bold">FREE HOMEPAGE DEMO</span> to see our magic!
+          </p>
         </motion.div>
 
-        {/* Contact Info Footer */}
-        <motion.div
-          variants={itemVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-8 pt-8 border-t border-white/10"
-        >
-          <motion.a
-            href={`mailto:${siteConfig.contact.email}`}
-            className="flex items-center gap-3 text-muted-foreground hover:text-accent transition-colors group"
-            whileHover={{ x: 2 }}
-          >
-            <motion.div
-              className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-accent/50 transition-colors"
-              whileHover={{ scale: 1.05 }}
-            >
-              <Mail className="w-4 h-4" />
-            </motion.div>
-            <span className="text-sm md:text-base">{siteConfig.contact.email}</span>
-          </motion.a>
+        {/* Orbit Container - Right on Desktop */}
+        <div ref={sectionRef} className="relative w-full max-w-[320px] lg:max-w-[500px] aspect-square flex items-center justify-center order-2 my-8 lg:my-0">
 
-          <motion.a
-            href={`tel:${siteConfig.contact.phone}`}
-            className="flex items-center gap-3 text-muted-foreground hover:text-accent transition-colors group"
-            whileHover={{ x: 2 }}
-          >
+          <div className="relative w-full h-full flex items-center justify-center">
+            {/* Main Orbit Circle (Visual Guide) */}
+            <div className="absolute inset-0 rounded-full border border-white/5 pointer-events-none" />
+
+            {/* Center Button */}
             <motion.div
-              className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-accent/50 transition-colors"
-              whileHover={{ scale: 1.05 }}
+              className="z-30 w-28 h-28 lg:w-48 lg:h-48 rounded-full bg-background border border-white/10 flex items-center justify-center shadow-2xl relative group"
+              whileHover={prefersReducedMotion ? {} : { scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
-              <Phone className="w-4 h-4" />
+              <div className="absolute inset-0 rounded-full border border-accent/20 animate-ping opacity-20" />
+
+              <Link
+                href="/contact"
+                className="flex flex-col items-center justify-center text-center p-4 w-full h-full"
+              >
+                <div className="bg-foreground text-background w-8 h-8 lg:w-14 lg:h-14 rounded-full flex items-center justify-center mb-1 lg:mb-3 group-hover:bg-accent group-hover:text-background transition-colors duration-300">
+                  <ArrowUpRight className="w-4 h-4 lg:w-7 lg:h-7" />
+                </div>
+                <span className="text-[10px] lg:text-base font-heading font-bold group-hover:text-accent transition-colors duration-300">
+                  START A <br /> PROJECT
+                </span>
+              </Link>
             </motion.div>
-            <span className="text-sm md:text-base">{siteConfig.contact.phone}</span>
-          </motion.a>
+
+            {/* Orbiting Items Container - Rotates */}
+            <motion.div
+              className="absolute inset-0 z-20 pointer-events-none"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+            >
+              {orbitItems.map((item, index) => {
+                // Defined radius for responsive sizes
+                const radiusLg = 240;
+                const radiusSm = 105;
+
+                const coordsLg = getCoordinates(index, orbitItems.length, radiusLg);
+                const coordsSm = getCoordinates(index, orbitItems.length, radiusSm);
+
+                return (
+                  <motion.div
+                    key={item.id}
+                    className="absolute left-1/2 top-1/2 -ml-5 -mt-5 lg:-ml-8 lg:-mt-8 pointer-events-auto"
+                    initial={false}
+                    animate={{
+                      x: isMobile ? coordsSm.x : coordsLg.x,
+                      y: isMobile ? coordsSm.y : coordsLg.y,
+                    }}
+                    transition={{
+                      // Smooth transition when resizing
+                      duration: 0.5
+                    }}
+                  >
+                    {/* Counter-rotate the icon container to keep it upright */}
+                    <motion.div
+                      className="group relative flex flex-col items-center"
+                      animate={{ rotate: -360 }}
+                      transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                    >
+                      <Link href={item.href}>
+                        <motion.div
+                          className="w-10 h-10 lg:w-16 lg:h-16 rounded-full bg-card border border-white/10 flex items-center justify-center shadow-lg hover:border-accent hover:bg-card/80 transition-all duration-300 cursor-pointer"
+                          whileHover={{ scale: 1.1 }}
+                        >
+                          <item.icon className="w-4 h-4 lg:w-6 lg:h-6 text-foreground group-hover:text-accent transition-colors" />
+
+                          <div className="absolute -bottom-8 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap bg-background/90 px-2 py-1 rounded-full border border-white/10 backdrop-blur-sm shadow-xl pointer-events-none lg:pointer-events-auto">
+                            <span className="text-[10px] lg:text-xs font-medium text-muted-foreground">{item.label}</span>
+                          </div>
+                        </motion.div>
+                      </Link>
+                    </motion.div>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Mobile Support Text - visible only on mobile/tablet */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 1 }}
+          className="text-center px-4 relative z-20 order-3 lg:hidden mt-8"
+        >
+          <p className="text-muted-foreground text-md italic">
+            First client? Get a <span className="text-gold font-bold">FREE HOMEPAGE DEMO</span> to see our magic!
+          </p>
         </motion.div>
       </div>
     </Section>

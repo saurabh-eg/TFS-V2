@@ -115,7 +115,7 @@ function TeamMemberCard({ member, index }: { member: typeof teamMembers[0]; inde
                 className="overflow-hidden h-full group bg-card border border-border/50 hover:border-accent/50 transition-colors duration-300"
             >
                 {/* Image Area */}
-                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                <div className="relative aspect-4/3 overflow-hidden bg-muted">
                     <Image
                         src={member.image}
                         alt={member.name}
