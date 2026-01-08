@@ -128,27 +128,36 @@ export function TestimonialsSection() {
         </motion.div>
       </div>
 
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-4xl mx-auto relative">
+        {/* Background Marquee Text */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] pointer-events-none select-none overflow-hidden z-0 opacity-[0.03]">
+          <div className="flex whitespace-nowrap gap-20 animate-marquee-slow">
+            <span className="text-[200px] font-heading font-black border-text-accent uppercase">Clients Feedback</span>
+            <span className="text-[200px] font-heading font-black border-text-accent uppercase">Clients Feedback</span>
+          </div>
+        </div>
+
         {/* Testimonial Slider */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2, duration: 0.6 }}
+          className="relative z-10"
         >
           <div className="relative">
             {/* Main Card */}
-            <Card variant="glass" padding="lg" className="relative overflow-hidden min-h-96">
+            <Card variant="glass" padding="lg" className="relative overflow-hidden min-h-96 bg-card-dark/40 border border-white/5 backdrop-blur-md">
               {/* Decorative Quote Icon */}
-              <motion.div 
+              <motion.div
                 className="absolute top-6 left-6 opacity-10"
-                animate={{ 
+                animate={{
                   rotate: [0, 5, 0],
                   scale: [1, 1.05, 1],
                 }}
-                transition={{ 
-                  duration: 4, 
-                  repeat: Infinity, 
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
                   ease: "easeInOut",
                 }}
               >
@@ -183,7 +192,7 @@ export function TestimonialsSection() {
                     </div>
 
                     {/* Quote */}
-                    <motion.blockquote 
+                    <motion.blockquote
                       variants={prefersReducedMotion ? {} : quoteVariants}
                       initial="hidden"
                       animate="visible"
@@ -206,7 +215,7 @@ export function TestimonialsSection() {
                           {currentTestimonial.name.charAt(0)}
                         </span>
                       </motion.div>
-                      <motion.div 
+                      <motion.div
                         className="text-foreground font-semibold text-lg"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -214,7 +223,7 @@ export function TestimonialsSection() {
                       >
                         {currentTestimonial.name}
                       </motion.div>
-                      <motion.div 
+                      <motion.div
                         className="text-muted-foreground text-sm"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -247,11 +256,10 @@ export function TestimonialsSection() {
                   <motion.button
                     key={index}
                     onClick={() => goToSlide(index)}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      index === currentIndex
-                        ? "w-8 bg-accent"
-                        : "w-2 bg-white/20 hover:bg-white/40"
-                    }`}
+                    className={`h-2 rounded-full transition-all duration-300 ${index === currentIndex
+                      ? "w-8 bg-accent"
+                      : "w-2 bg-white/20 hover:bg-white/40"
+                      }`}
                     whileHover={{ scale: 1.2 }}
                     whileTap={{ scale: 0.9 }}
                     aria-label={`Go to testimonial ${index + 1}`}
@@ -274,6 +282,19 @@ export function TestimonialsSection() {
           </div>
         </motion.div>
       </div>
+      <style jsx>{`
+        .border-text-accent {
+          -webkit-text-stroke: 2px var(--color-accent, #d3ed31);
+          color: transparent;
+        }
+        @keyframes marquee-slow {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .animate-marquee-slow {
+          animation: marquee-slow 40s linear infinite;
+        }
+      `}</style>
     </Section>
   );
 }

@@ -158,11 +158,6 @@ export function StatsSection() {
                 <div className="absolute inset-0 bg-background/70" />
             </motion.div>
 
-            {/* Gradient fade at bottom for smooth transition */}
-            <motion.div
-                className="absolute bottom-0 left-0 right-0 h-32 bg-linear-to-t from-background to-transparent pointer-events-none"
-                style={{ opacity: prefersReducedMotion ? 1 : fadeOut }}
-            />
 
             {/* Content */}
             <div className="relative z-10 w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
