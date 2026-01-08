@@ -22,7 +22,7 @@ export function TextMarquee({ items, speed = 80, className = "" }: TextMarqueePr
                     key={`${item}-${index}`}
                     className="flex items-center gap-16"
                 >
-                    <span className="text-5xl md:text-7xl font-heading font-black text-white/50 uppercase tracking-tight">
+                    <span className="text-5xl md:text-7xl font-heading font-black text-white/50 uppercase tracking-tight hover:text-gold transition-colors duration-300 cursor-default">
                         {item}
                     </span>
                     <div className="w-24 h-24 flex items-center justify-center shrink-0">
