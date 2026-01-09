@@ -18,13 +18,13 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 // Orbiting Data
 // ===========================================
 
-// Unified styling for "expert" look
+// Unified styling for "expert" look - now featuring Previous Client Projects
 const orbitItems = [
-  { id: "planning", label: "Planning", icon: Calendar, href: "/services" },
-  { id: "design", label: "Design", icon: FileText, href: "/services" },
-  { id: "dev", label: "Development", icon: Code2, href: "/services" },
-  { id: "projects", label: "Our Projects", icon: Briefcase, href: "/projects" }, // Link to Projects/Demo
-  { id: "release", label: "Release", icon: Clock, href: "/services" },
+  { id: "ecommerce", label: "E-Commerce", icon: Briefcase, href: "/projects" },
+  { id: "health", label: "Healthcare", icon: Briefcase, href: "/projects" },
+  { id: "fintech", label: "Fintech", icon: Briefcase, href: "/projects" },
+  { id: "social", label: "Social App", icon: Briefcase, href: "/projects" },
+  { id: "realestate", label: "Real Estate", icon: Briefcase, href: "/projects" },
 ];
 
 export function CTASection() {
@@ -89,12 +89,18 @@ export function CTASection() {
         <div ref={sectionRef} className="relative w-full max-w-[320px] lg:max-w-[500px] aspect-square flex items-center justify-center order-2 my-8 lg:my-0">
 
           <div className="relative w-full h-full flex items-center justify-center">
-            {/* Main Orbit Circle (Visual Guide) */}
-            <div className="absolute inset-0 rounded-full border border-white/5 pointer-events-none" />
+            {/* Ambient Glow */}
+            <div className="absolute inset-0 bg-accent/5 rounded-full blur-3xl" />
+
+            {/* Main Orbit Circle (Visual Guide) - Transparent as requested */}
+            <div className="absolute inset-0 rounded-full border border-dashed border-transparent pointer-events-none" />
+
+            {/* Inner Decorative Circle - Transparent */}
+            <div className="absolute inset-[15%] rounded-full border border-transparent pointer-events-none" />
 
             {/* Center Button */}
             <motion.div
-              className="z-30 w-28 h-28 lg:w-48 lg:h-48 rounded-full bg-background border border-white/10 flex items-center justify-center shadow-2xl relative group"
+              className="z-30 w-28 h-28 lg:w-48 lg:h-48 rounded-full bg-background/80 backdrop-blur-md border border-white/10 flex items-center justify-center shadow-2xl relative group"
               whileHover={prefersReducedMotion ? {} : { scale: 1.05 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
@@ -104,11 +110,11 @@ export function CTASection() {
                 href="/contact"
                 className="flex flex-col items-center justify-center text-center p-4 w-full h-full"
               >
-                <div className="bg-foreground text-background w-8 h-8 lg:w-14 lg:h-14 rounded-full flex items-center justify-center mb-1 lg:mb-3 group-hover:bg-accent group-hover:text-background transition-colors duration-300">
+                <div className="bg-foreground text-background w-8 h-8 lg:w-14 lg:h-14 rounded-full flex items-center justify-center group-hover:bg-accent group-hover:text-background transition-colors duration-300 relative z-10">
                   <ArrowUpRight className="w-4 h-4 lg:w-7 lg:h-7" />
                 </div>
-                <span className="text-[10px] lg:text-base font-heading font-bold group-hover:text-accent transition-colors duration-300">
-                  START A <br /> PROJECT
+                <span className="text-[10px] lg:text-base font-heading font-bold text-foreground group-hover:text-accent transition-all duration-300 opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-[60px] overflow-hidden leading-tight mt-0 group-hover:mt-2">
+                  Free <br /> Demo <br />
                 </span>
               </Link>
             </motion.div>
@@ -122,7 +128,7 @@ export function CTASection() {
               {orbitItems.map((item, index) => {
                 // Defined radius for responsive sizes
                 const radiusLg = 240;
-                const radiusSm = 105;
+                const radiusSm = 114; // Tuned by user
 
                 const coordsLg = getCoordinates(index, orbitItems.length, radiusLg);
                 const coordsSm = getCoordinates(index, orbitItems.length, radiusSm);
@@ -137,7 +143,6 @@ export function CTASection() {
                       y: isMobile ? coordsSm.y : coordsLg.y,
                     }}
                     transition={{
-                      // Smooth transition when resizing
                       duration: 0.5
                     }}
                   >
@@ -149,10 +154,10 @@ export function CTASection() {
                     >
                       <Link href={item.href}>
                         <motion.div
-                          className="w-10 h-10 lg:w-16 lg:h-16 rounded-full bg-card border border-white/10 flex items-center justify-center shadow-lg hover:border-accent hover:bg-card/80 transition-all duration-300 cursor-pointer"
-                          whileHover={{ scale: 1.1 }}
+                          className="w-10 h-10 lg:w-16 lg:h-16 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer"
+                          whileHover={{ scale: 1.2 }}
                         >
-                          <item.icon className="w-4 h-4 lg:w-6 lg:h-6 text-foreground group-hover:text-accent transition-colors" />
+                          <item.icon className="w-5 h-5 lg:w-8 lg:h-8 text-muted-foreground group-hover:text-accent transition-colors duration-300" />
 
                           <div className="absolute -bottom-8 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap bg-background/90 px-2 py-1 rounded-full border border-white/10 backdrop-blur-sm shadow-xl pointer-events-none lg:pointer-events-auto">
                             <span className="text-[10px] lg:text-xs font-medium text-muted-foreground">{item.label}</span>
