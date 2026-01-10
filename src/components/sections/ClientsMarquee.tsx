@@ -1,5 +1,19 @@
 "use client";
 
+import { motion } from "framer-motion";
+import {
+    Compass,
+    GraduationCap,
+    Briefcase,
+    Home,
+    Stethoscope,
+    Atom,
+    MapPin,
+    Repeat,
+    UtensilsCrossed,
+    Globe
+} from "lucide-react";
+import Image from "next/image";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
@@ -7,16 +21,19 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 // ===========================================
 
 const clients = [
-    { name: "DayTourGuides", logo: "DayTourGuides" },
-    { name: "SemesterExam.com", logo: "SemesterExam.com" },
-    { name: "EruditeEducare LLC", logo: "EruditeEducare LLC" },
-    { name: "WorkSani", logo: "WorkSani" },
-    { name: "FlatMate", logo: "FlatMate" },
-    { name: "Doctor Help", logo: "Doctor Help" },
-    { name: "Chemistry JEE Classes", logo: "Chemistry JEE Classes" },
-    { name: "Tour Hub", logo: "Tour Hub" },
-    { name: "TaskSync", logo: "TaskSync" },
-    { name: "Go Food", logo: "Go Food" },
+    { name: "DayTourGuides", icon: Compass },
+    {
+        name: "SemesterExam.com",
+        imageLogo: "/images/clients/semester-exam-logo.png"
+    },
+    { name: "EruditeEducare", icon: Globe },
+    { name: "WorkSani", icon: Briefcase },
+    { name: "FlatMate", icon: Home },
+    { name: "Doctor Help", icon: Stethoscope },
+    { name: "Chemistry JEE", icon: Atom },
+    { name: "Tour Hub", icon: MapPin },
+    { name: "TaskSync", icon: Repeat },
+    { name: "Go Food", icon: UtensilsCrossed },
 ];
 
 // ===========================================
@@ -27,58 +44,94 @@ export function ClientsMarquee() {
     const prefersReducedMotion = useReducedMotion();
 
     return (
-        <section className="relative pt-12 md:pt-14 pb-6 bg-background overflow-hidden">
+        <section className="relative pt-16 pb-8 bg-background overflow-hidden border-t border-white/5">
             {/* Section Header */}
-            <div className="text-center mb-12">
-                <p className="text-lg md:text-xl text-muted-foreground">
+            <div className="text-center mb-16 relative z-10">
+                <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="text-lg md:text-xl text-muted-foreground/80 font-medium tracking-tight"
+                >
                     Trusted by{" "}
-                    <span className="text-accent font-semibold">20+</span>{" "}
-                    Companies We've Proudly Served
-                </p>
+                    <span className="text-foreground font-heading font-black italic tracking-tighter">20+</span>{" "}
+                    Companies We&apos;ve Proudly Served
+                </motion.p>
+                <div className="h-px w-24 bg-accent/20 mx-auto mt-4" />
             </div>
 
             {/* Marquee Container */}
             <div className="relative">
                 {/* Fade edges */}
-                <div className="absolute left-0 top-0 bottom-0 w-24 md:w-40 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
-                <div className="absolute right-0 top-0 bottom-0 w-24 md:w-40 bg-linear-to-l from-background to-transparent z-10 pointer-events-none" />
+                <div className="absolute left-0 top-0 bottom-0 w-32 md:w-64 bg-linear-to-r from-background via-background/80 to-transparent z-10 pointer-events-none" />
+                <div className="absolute right-0 top-0 bottom-0 w-32 md:w-64 bg-linear-to-l from-background via-background/80 to-transparent z-10 pointer-events-none" />
 
                 {/* Scrolling Track */}
                 <div
-                    className="flex gap-6"
+                    className="flex gap-12 md:gap-24 items-center"
                     style={{
-                        animation: prefersReducedMotion ? "none" : "marquee 30s linear infinite",
+                        animation: prefersReducedMotion ? "none" : "marquee 20s linear infinite",
                     }}
                 >
                     {/* First set of logos */}
                     {clients.map((client, index) => (
-                        <ClientCard key={`first-${index}`} name={client.name} />
+                        <ClientLogo key={`first-${index}`} client={client} />
                     ))}
                     {/* Duplicate for seamless loop */}
                     {clients.map((client, index) => (
-                        <ClientCard key={`second-${index}`} name={client.name} />
+                        <ClientLogo key={`second-${index}`} client={client} />
                     ))}
                 </div>
             </div>
+
+            <style jsx global>{`
+                @keyframes marquee {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(-50%); }
+                }
+            `}</style>
         </section>
     );
 }
 
 // ===========================================
-// Client Card Component
+// Client Logo Component
 // ===========================================
 
-interface ClientCardProps {
-    name: string;
+interface ClientLogoProps {
+    client: {
+        name: string;
+        icon?: any;
+        imageLogo?: string;
+    };
 }
 
-function ClientCard({ name }: ClientCardProps) {
+function ClientLogo({ client }: ClientLogoProps) {
+    const Icon = client.icon;
+
     return (
-        <div className="shrink-0 w-40 md:w-48 h-20 md:h-24 bg-secondary rounded-2xl flex items-center justify-center border border-white/5 transition-colors duration-300 hover:border-accent/30">
-            <span className="text-muted-foreground font-medium text-sm md:text-base tracking-wide">
-                {name}
+        <motion.div
+            className="shrink-0 flex items-center gap-3 group px-4 py-2 cursor-pointer grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
+            whileHover={{ scale: 1.05 }}
+        >
+            <div className="p-2 rounded-lg bg-white/5 group-hover:bg-white/10 transition-colors text-muted-foreground group-hover:text-gold flex items-center justify-center">
+                {client.imageLogo ? (
+                    <div className="relative w-8 h-8 md:w-10 md:h-10">
+                        <Image
+                            src={client.imageLogo}
+                            alt={client.name}
+                            fill
+                            className="object-contain"
+                        />
+                    </div>
+                ) : (
+                    <Icon size={24} className="md:w-7 md:h-7" />
+                )}
+            </div>
+            <span className="text-foreground font-heading font-bold text-lg md:text-xl tracking-tighter whitespace-nowrap group-hover:text-gold transition-colors duration-300">
+                {client.name}
             </span>
-        </div>
+        </motion.div>
     );
 }
 

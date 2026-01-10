@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useInView, useMotionValue, useTransform, useAnimationFrame } from "framer-motion";
+import { motion, useInView, useMotionValue, useTransform, useAnimationFrame, useScroll } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import {
   ArrowUpRight,
@@ -20,7 +20,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // Unified styling for "expert" look - now featuring Previous Client Projects
 const orbitItems = [
-  { id: "ecommerce", label: "E-Commerce", icon: ArrowUpRight, href: "/projects" },
+  { id: "ecommerce", label: "E-Commerce", icon: ArrowUpRight, href: "SemesterExam.com" },
   { id: "health", label: "Healthcare", icon: ArrowUpRight, href: "/projects" },
   { id: "fintech", label: "Fintech", icon: ArrowUpRight, href: "/projects" },
   { id: "social", label: "Social App", icon: ArrowUpRight, href: "/projects" },
@@ -28,10 +28,25 @@ const orbitItems = [
 ];
 
 export function CTASection() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
   const prefersReducedMotion = useReducedMotion();
   const [isMobile, setIsMobile] = useState(false);
+
+  // Scroll Progress for Parallax
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"]
+  });
+
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  const orbitY = useTransform(scrollYProgress, [0, 1], [0, 50]);
+  const bgColor = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    ["rgba(var(--background), 0)", "rgba(var(--accent), 0.03)", "rgba(var(--background), 0)"]
+  );
 
   // Animation State
   const [isPaused, setIsPaused] = useState(false);
@@ -48,10 +63,7 @@ export function CTASection() {
       rotation.set(newRotation);
 
       // Calculate active index (Item at Top)
-      // Top is when (Rotation + ItemAngle) % 360 is close to 0
-      // Since items are distributed evenly: 360 / count
       const step = 360 / orbitItems.length;
-
       const currentRot = newRotation;
       let closestIndex = 0;
       let minDist = 360;
@@ -59,7 +71,6 @@ export function CTASection() {
       orbitItems.forEach((_, idx) => {
         const itemAngle = idx * step;
         const totalAngle = (currentRot + itemAngle) % 360;
-        // Check distance to 0 (or 360)
         let dist = Math.min(Math.abs(totalAngle), Math.abs(totalAngle - 360));
         if (dist < minDist) {
           minDist = dist;
@@ -77,25 +88,22 @@ export function CTASection() {
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 1024);
     };
-
-    // Initial check
     checkMobile();
-
-    // Listener
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
   }, [activeIndex]);
 
-  // Calculate coordinates for orbiting items
-  // Radius: 105px for mobile (optimized for no overlap), 240px for desktop
   const getCoordinates = (index: number, total: number, radius: number) => {
-    const angle = (index / total) * 2 * Math.PI - Math.PI / 2; // Start from top
+    const angle = (index / total) * 2 * Math.PI - Math.PI / 2;
     return {
       x: Math.cos(angle) * radius,
       y: Math.sin(angle) * radius,
-      initialAngle: (index / total) * 360 // Degrees
+      initialAngle: (index / total) * 360
     };
   };
+
+  const text = "Don't Miss Out the Future!";
+  const words = text.split(" ");
 
   return (
     <Section
@@ -104,31 +112,79 @@ export function CTASection() {
       spacing="xl"
       className="relative overflow-hidden bg-background pt-0 lg:pt-24"
     >
-      <div className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between min-h-[600px] pb-16 pt-0 lg:py-0 gap-16 lg:gap-20">
+      {/* Background Ambient Glow Controlled by Scroll */}
+      <motion.div
+        style={{ backgroundColor: bgColor }}
+        className="absolute inset-0 z-0 pointer-events-none blur-3xl rounded-full scale-150"
+      />
+
+      {/* Pulsating Premium Glow */}
+      <motion.div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl z-0 pointer-events-none"
+        animate={{
+          scale: [1, 1.2, 1],
+          opacity: [0.3, 0.6, 0.3],
+        }}
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          ease: "easeInOut"
+        }}
+      />
+
+      <div ref={containerRef} className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between min-h-[600px] pb-16 pt-0 lg:py-0 gap-16 lg:gap-20">
 
         {/* Title Group - Left on Desktop */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          style={{ y: titleY }}
           className="text-center lg:text-left max-w-2xl relative z-20 flex-1 order-1"
         >
-          <span className="text-accent text-sm font-bold tracking-widest uppercase mb-4 block">
+          <motion.span
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="text-accent text-sm font-bold tracking-widest uppercase mb-4 block"
+          >
             Work With Us
-          </span>
-          <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-foreground leading-[1.1] tracking-tighter mb-8">
-            Don&apos;t Miss Out <br />
-            the <span className="text-gold">Future!</span>
+          </motion.span>
+          <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-foreground leading-[1.1] tracking-tighter mb-8 overflow-hidden">
+            {words.map((word, i) => (
+              <motion.span
+                key={i}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.8,
+                  delay: i * 0.1,
+                  ease: [0.16, 1, 0.3, 1]
+                }}
+                className={`inline-block mr-2 ${word === "Future!" ? "text-gold" : ""}`}
+              >
+                {word}{" "}
+                {i === 2 && <br className="hidden md:inline" />}
+              </motion.span>
+            ))}
           </h2>
-          <p className="text-muted-foreground text-md md:text-lg italic hidden lg:block">
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.8 }}
+            className="text-muted-foreground text-md md:text-lg italic hidden lg:block"
+          >
             First client? Get a <span className="text-gold font-bold">FREE HOMEPAGE DEMO</span> to see our magic!
-          </p>
+          </motion.p>
         </motion.div>
 
         {/* Orbit Container - Right on Desktop */}
-        <div
+        <motion.div
           ref={sectionRef}
+          style={{ y: orbitY }}
+          initial={{ opacity: 0, scale: 0.7, rotate: -15, y: 100 }}
+          whileInView={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           className="relative w-full max-w-[320px] lg:max-w-[500px] aspect-square flex items-center justify-center order-2 my-8 lg:my-0"
         >
 
@@ -227,14 +283,14 @@ export function CTASection() {
               })}
             </motion.div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Mobile Support Text - visible only on mobile/tablet */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 1 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
           className="text-center px-4 relative z-20 order-3 lg:hidden mt-8"
         >
           <p className="text-muted-foreground text-md italic">
