@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useMotionValue, useTransform, useAnimationFrame, useScroll } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import {
   ArrowUpRight,
@@ -20,77 +20,160 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // Unified styling for "expert" look - now featuring Previous Client Projects
 const orbitItems = [
-  { id: "ecommerce", label: "E-Commerce", icon: Briefcase, href: "/projects" },
-  { id: "health", label: "Healthcare", icon: Briefcase, href: "/projects" },
-  { id: "fintech", label: "Fintech", icon: Briefcase, href: "/projects" },
-  { id: "social", label: "Social App", icon: Briefcase, href: "/projects" },
-  { id: "realestate", label: "Real Estate", icon: Briefcase, href: "/projects" },
+  { id: "ecommerce", label: "E-Commerce", icon: ArrowUpRight, href: "SemesterExam.com" },
+  { id: "health", label: "Healthcare", icon: ArrowUpRight, href: "/projects" },
+  { id: "fintech", label: "Fintech", icon: ArrowUpRight, href: "/projects" },
+  { id: "social", label: "Social App", icon: ArrowUpRight, href: "/projects" },
+  { id: "realestate", label: "Real Estate", icon: ArrowUpRight, href: "/projects" },
 ];
 
 export function CTASection() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
   const prefersReducedMotion = useReducedMotion();
   const [isMobile, setIsMobile] = useState(false);
 
+  // Scroll Progress for Parallax
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"]
+  });
+
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  const orbitY = useTransform(scrollYProgress, [0, 1], [0, 50]);
+  const bgColor = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    ["rgba(var(--background), 0)", "rgba(var(--accent), 0.03)", "rgba(var(--background), 0)"]
+  );
+
+  // Animation State
+  const [isPaused, setIsPaused] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const rotation = useMotionValue(0);
+  const inverseRotation = useTransform(rotation, (v) => -v);
+
+  // Animation Loop
+  useAnimationFrame((time, delta) => {
+    if (!isPaused && !prefersReducedMotion) {
+      const speed = 0.01; // Speed factor
+      const newRotation = (rotation.get() + speed * delta) % 360;
+      rotation.set(newRotation);
+
+      // Calculate active index (Item at Top)
+      const step = 360 / orbitItems.length;
+      const currentRot = newRotation;
+      let closestIndex = 0;
+      let minDist = 360;
+
+      orbitItems.forEach((_, idx) => {
+        const itemAngle = idx * step;
+        const totalAngle = (currentRot + itemAngle) % 360;
+        let dist = Math.min(Math.abs(totalAngle), Math.abs(totalAngle - 360));
+        if (dist < minDist) {
+          minDist = dist;
+          closestIndex = idx;
+        }
+      });
+
+      if (closestIndex !== activeIndex) {
+        setActiveIndex(closestIndex);
+      }
+    }
+  });
+
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 1024);
     };
-
-    // Initial check
     checkMobile();
-
-    // Listener
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+  }, [activeIndex]);
 
-  // Calculate coordinates for orbiting items
-  // Radius: 105px for mobile (optimized for no overlap), 240px for desktop
   const getCoordinates = (index: number, total: number, radius: number) => {
-    const angle = (index / total) * 2 * Math.PI - Math.PI / 2; // Start from top
+    const angle = (index / total) * 2 * Math.PI - Math.PI / 2;
     return {
       x: Math.cos(angle) * radius,
       y: Math.sin(angle) * radius,
+      initialAngle: (index / total) * 360
     };
   };
+
+  const text = "Don't Miss Out the Future!";
+  const words = text.split(" ");
 
   return (
     <Section
       id="cta"
       background="default"
       spacing="xl"
-      className="relative overflow-hidden bg-background"
+      className="relative overflow-hidden bg-background pt-0 lg:pt-24"
     >
-      <div className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between min-h-[600px] py-16 lg:py-0 gap-16 lg:gap-20">
+      <div ref={containerRef} className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between min-h-[600px] pb-16 pt-0 lg:py-0 gap-16 lg:gap-20">
 
         {/* Title Group - Left on Desktop */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          style={{ y: titleY }}
           className="text-center lg:text-left max-w-2xl relative z-20 flex-1 order-1"
         >
-          <span className="text-accent text-sm font-bold tracking-widest uppercase mb-4 block">
+          <motion.span
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="text-accent text-sm font-bold tracking-widest uppercase mb-4 block"
+          >
             Work With Us
-          </span>
-          <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-foreground leading-[1.1] tracking-tighter mb-8">
-            Don&apos;t Miss Out <br />
-            the <span className="opacity-60 italic">Future!</span>
+          </motion.span>
+          <h2 className="text-4xl md:text-5xl lg:text-7xl font-heading font-bold text-foreground leading-[1.1] tracking-tighter mb-8 overflow-hidden">
+            {words.map((word, i) => (
+              <motion.span
+                key={i}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.8,
+                  delay: i * 0.1,
+                  ease: [0.16, 1, 0.3, 1]
+                }}
+                className={`inline-block mr-2 ${word === "Future!" ? "text-gold" : ""}`}
+              >
+                {word}{" "}
+                {i === 2 && <br className="hidden md:inline" />}
+              </motion.span>
+            ))}
           </h2>
-          <p className="text-muted-foreground text-md md:text-lg italic hidden lg:block">
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.8 }}
+            className="text-muted-foreground text-md md:text-lg italic hidden lg:block"
+          >
             First client? Get a <span className="text-gold font-bold">FREE HOMEPAGE DEMO</span> to see our magic!
-          </p>
+          </motion.p>
         </motion.div>
 
         {/* Orbit Container - Right on Desktop */}
-        <div ref={sectionRef} className="relative w-full max-w-[320px] lg:max-w-[500px] aspect-square flex items-center justify-center order-2 my-8 lg:my-0">
+        <motion.div
+          ref={sectionRef}
+          style={{ y: orbitY }}
+          initial={{ opacity: 0, scale: 0.7, rotate: -15, y: 100 }}
+          whileInView={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+          className="relative w-full max-w-[320px] lg:max-w-[500px] aspect-square flex items-center justify-center order-2 my-8 lg:my-0"
+        >
 
-          <div className="relative w-full h-full flex items-center justify-center">
-            {/* Ambient Glow */}
-            <div className="absolute inset-0 bg-accent/5 rounded-full blur-3xl" />
+          <div
+            className="relative w-full h-full flex items-center justify-center group/orbit"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            {/* Ambient Glow - Removed */}
 
             {/* Main Orbit Circle (Visual Guide) - Transparent as requested */}
             <div className="absolute inset-0 rounded-full border border-dashed border-transparent pointer-events-none" />
@@ -100,8 +183,10 @@ export function CTASection() {
 
             {/* Center Button */}
             <motion.div
-              className="z-30 w-28 h-28 lg:w-48 lg:h-48 rounded-full bg-background/80 backdrop-blur-md border border-white/10 flex items-center justify-center shadow-2xl relative group"
+              className="cta-center-btn z-30 w-28 h-28 lg:w-48 lg:h-48 rounded-full bg-background/80 backdrop-blur-md flex items-center justify-center shadow-2xl relative group peer/center"
               whileHover={prefersReducedMotion ? {} : { scale: 1.05 }}
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
               <div className="absolute inset-0 rounded-full border border-accent/20 animate-ping opacity-20" />
@@ -110,10 +195,10 @@ export function CTASection() {
                 href="/contact"
                 className="flex flex-col items-center justify-center text-center p-4 w-full h-full"
               >
-                <div className="bg-foreground text-background w-8 h-8 lg:w-14 lg:h-14 rounded-full flex items-center justify-center group-hover:bg-accent group-hover:text-background transition-colors duration-300 relative z-10">
+                <div className="bg-gold text-background w-8 h-8 lg:w-14 lg:h-14 rounded-full flex items-center justify-center transition-all duration-300 relative z-10 group-hover:scale-110 group-hover:bg-accent">
                   <ArrowUpRight className="w-4 h-4 lg:w-7 lg:h-7" />
                 </div>
-                <span className="text-[10px] lg:text-base font-heading font-bold text-foreground group-hover:text-accent transition-all duration-300 opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-[60px] overflow-hidden leading-tight mt-0 group-hover:mt-2">
+                <span className="absolute top-[70%] text-[10px] lg:text-base font-heading font-bold text-foreground group-hover:text-accent transition-opacity duration-200 opacity-0 group-hover:opacity-100 leading-tight">
                   Free <br /> Demo <br />
                 </span>
               </Link>
@@ -122,16 +207,17 @@ export function CTASection() {
             {/* Orbiting Items Container - Rotates */}
             <motion.div
               className="absolute inset-0 z-20 pointer-events-none"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+              style={{ rotate: rotation }}
             >
               {orbitItems.map((item, index) => {
                 // Defined radius for responsive sizes
                 const radiusLg = 240;
-                const radiusSm = 114; // Tuned by user
+                const radiusSm = 114;
 
                 const coordsLg = getCoordinates(index, orbitItems.length, radiusLg);
                 const coordsSm = getCoordinates(index, orbitItems.length, radiusSm);
+
+                const isActive = index === activeIndex;
 
                 return (
                   <motion.div
@@ -146,21 +232,28 @@ export function CTASection() {
                       duration: 0.5
                     }}
                   >
-                    {/* Counter-rotate the icon container to keep it upright */}
+                    {/* Counter-rotate to keep upright */}
                     <motion.div
                       className="group relative flex flex-col items-center"
-                      animate={{ rotate: -360 }}
-                      transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+                      style={{ rotate: inverseRotation }}
                     >
                       <Link href={item.href}>
                         <motion.div
-                          className="w-10 h-10 lg:w-16 lg:h-16 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer"
-                          whileHover={{ scale: 1.2 }}
+                          className={`w-10 h-10 lg:w-16 lg:h-16 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer ${isActive ? 'scale-110 border-accent' : 'scale-100'}`}
                         >
-                          <item.icon className="w-5 h-5 lg:w-8 lg:h-8 text-muted-foreground group-hover:text-accent transition-colors duration-300" />
+                          <item.icon className={`w-5 h-5 lg:w-8 lg:h-8 transition-colors duration-300 ${isActive ? 'text-accent' : 'text-muted-foreground group-hover:text-accent'}`} />
 
-                          <div className="absolute -bottom-8 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap bg-background/90 px-2 py-1 rounded-full border border-white/10 backdrop-blur-sm shadow-xl pointer-events-none lg:pointer-events-auto">
-                            <span className="text-[10px] lg:text-xs font-medium text-muted-foreground">{item.label}</span>
+                          {/* Card - Show if Active OR Hovered */}
+                          <div
+                            className={`absolute left-1/2 -translate-x-1/2 w-32 transition-all duration-300 bg-card-dark/95 p-3 rounded-xl border border-white/10 backdrop-blur-md shadow-2xl pointer-events-none lg:pointer-events-auto flex flex-col items-center gap-1 text-center z-50
+                              bottom-[calc(100%+1rem)] lg:bottom-auto lg:top-[calc(100%+1rem)]
+                              ${isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 lg:-translate-y-2 group-hover:opacity-100 group-hover:translate-y-0'}
+                            `}
+                          >
+                            <span className="text-xs font-bold text-foreground text-center leading-tight">{item.label}</span>
+                            <span className="text-[10px] text-accent font-medium flex items-center gap-1">
+                              View Project <ArrowUpRight className="w-2.5 h-2.5" />
+                            </span>
                           </div>
                         </motion.div>
                       </Link>
@@ -170,14 +263,14 @@ export function CTASection() {
               })}
             </motion.div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Mobile Support Text - visible only on mobile/tablet */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 1 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
           className="text-center px-4 relative z-20 order-3 lg:hidden mt-8"
         >
           <p className="text-muted-foreground text-md italic">

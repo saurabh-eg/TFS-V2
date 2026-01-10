@@ -13,12 +13,12 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const cardVariants = {
   enter: (direction: number) => ({
-    x: direction > 0 ? 100 : -100,
+    y: direction > 0 ? 60 : -60,
     opacity: 0,
     scale: 0.95,
   }),
   center: {
-    x: 0,
+    y: 0,
     opacity: 1,
     scale: 1,
     transition: {
@@ -27,7 +27,7 @@ const cardVariants = {
     },
   },
   exit: (direction: number) => ({
-    x: direction < 0 ? 100 : -100,
+    y: direction < 0 ? 60 : -60,
     opacity: 0,
     scale: 0.95,
     transition: {
@@ -59,7 +59,6 @@ const avatarVariants = {
   },
   hover: {
     scale: 1.05,
-    boxShadow: "0 0 20px rgba(211, 237, 49, 0.3)",
     transition: { duration: 0.2 },
   },
 } satisfies Variants;

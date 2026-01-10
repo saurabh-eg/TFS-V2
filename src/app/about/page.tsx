@@ -79,10 +79,10 @@ function AboutHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="absolute -bottom-6 -left-6 bg-card-dark border border-white/10 rounded-xl p-6 shadow-xl backdrop-blur-sm"
+            className="absolute -bottom-6 -left-6 bg-background-darker border border-white/10 rounded-xl p-6 shadow-2xl"
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-lg bg-secondary border border-white/10 flex items-center justify-center">
                 <TrendingUp className="w-6 h-6 text-accent" />
               </div>
               <div>

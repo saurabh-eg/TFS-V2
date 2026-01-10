@@ -189,7 +189,7 @@ export function AboutSection() {
                 animate={isInView ? "visible" : "hidden"}
                 className="flex items-center gap-2"
               >
-                <div className="w-5 h-5 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
+                <div className="w-5 h-5 rounded-full bg-secondary flex items-center justify-center shrink-0 border border-white/5">
                   <CheckCircle2 className="w-3 h-3 text-accent" />
                 </div>
                 <span className="text-foreground text-sm font-medium">{feature}</span>
