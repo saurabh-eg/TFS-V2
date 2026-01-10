@@ -167,9 +167,9 @@ export function HeroSection() {
               className="object-cover object-center"
               priority
             />
-            {/* Gradient Overlays - Lightened for better image visibility */}
-            <div className="absolute inset-0 bg-background/50" />
-            <div className="absolute inset-0 bg-linear-to-r from-background/80 via-background/60 to-transparent" />
+            {/* Solid Overlays - Removing gradients as requested */}
+            <div className="absolute inset-0 bg-background/60" />
+            <div className="absolute inset-0 bg-background/40" />
             {/* Subtle noise texture */}
             <div
               className="absolute inset-0 opacity-[0.015] mix-blend-overlay"
@@ -278,35 +278,35 @@ export function HeroSection() {
         <div className="absolute bottom-44 left-0 right-0 z-20 hidden lg:block">
           <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
             <div className="flex gap-4 justify-end">
-            {featureCards.map((card, index) => (
-              <motion.div
-                key={card.title}
-                initial={{ opacity: 0, y: 60 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  delay: 0.8 + index * 0.15,
-                  duration: 0.8,
-                  ease: [0.16, 1, 0.3, 1] as const,
-                }}
-                className="w-64 lg:w-72 xl:w-80 p-5 lg:p-6 bg-background-darker rounded-2xl transition-all duration-300 border border-white/5"
-              >
-                <div className="flex items-start gap-4">
-                  <div
-                    className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-accent flex items-center justify-center shrink-0 border border-accent"
-                  >
-                    <card.icon className="w-5 h-5 lg:w-6 lg:h-6 text-background" strokeWidth={2} />
+              {featureCards.map((card, index) => (
+                <motion.div
+                  key={card.title}
+                  initial={{ opacity: 0, y: 60 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    delay: 0.8 + index * 0.15,
+                    duration: 0.8,
+                    ease: [0.16, 1, 0.3, 1] as const,
+                  }}
+                  className="w-64 lg:w-72 xl:w-80 p-5 lg:p-6 bg-background-darker rounded-2xl transition-all duration-300 border border-white/5"
+                >
+                  <div className="flex items-start gap-4">
+                    <div
+                      className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-accent flex items-center justify-center shrink-0 border border-accent"
+                    >
+                      <card.icon className="w-5 h-5 lg:w-6 lg:h-6 text-background" strokeWidth={2} />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-base lg:text-lg font-heading font-semibold text-white mb-1">
+                        {card.title}
+                      </h3>
+                      <p className="text-sm text-gray-400 leading-relaxed line-clamp-2">
+                        {card.description}
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <h3 className="text-base lg:text-lg font-heading font-semibold text-white mb-1">
-                      {card.title}
-                    </h3>
-                    <p className="text-sm text-gray-400 leading-relaxed line-clamp-2">
-                      {card.description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>

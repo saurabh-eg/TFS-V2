@@ -112,26 +112,6 @@ export function CTASection() {
       spacing="xl"
       className="relative overflow-hidden bg-background pt-0 lg:pt-24"
     >
-      {/* Background Ambient Glow Controlled by Scroll */}
-      <motion.div
-        style={{ backgroundColor: bgColor }}
-        className="absolute inset-0 z-0 pointer-events-none blur-3xl rounded-full scale-150"
-      />
-
-      {/* Pulsating Premium Glow */}
-      <motion.div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl z-0 pointer-events-none"
-        animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.3, 0.6, 0.3],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
       <div ref={containerRef} className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between min-h-[600px] pb-16 pt-0 lg:py-0 gap-16 lg:gap-20">
 
         {/* Title Group - Left on Desktop */}
@@ -215,7 +195,7 @@ export function CTASection() {
                 href="/contact"
                 className="flex flex-col items-center justify-center text-center p-4 w-full h-full"
               >
-                <div className="bg-foreground text-background w-8 h-8 lg:w-14 lg:h-14 rounded-full flex items-center justify-center group-hover:bg-accent group-hover:text-background transition-colors duration-300 relative z-10">
+                <div className="bg-gold text-background w-8 h-8 lg:w-14 lg:h-14 rounded-full flex items-center justify-center transition-all duration-300 relative z-10 group-hover:scale-110 group-hover:bg-accent">
                   <ArrowUpRight className="w-4 h-4 lg:w-7 lg:h-7" />
                 </div>
                 <span className="absolute top-[70%] text-[10px] lg:text-base font-heading font-bold text-foreground group-hover:text-accent transition-opacity duration-200 opacity-0 group-hover:opacity-100 leading-tight">
