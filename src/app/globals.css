@@ -153,7 +153,7 @@
   --color-gold: var(--color-gold);
   --color-card-dark: var(--color-card-dark);
   --color-background-darker: var(--color-background-darker);
-  
+
   /* Typography */
   --font-sans: var(--font-body);
   --font-heading: var(--font-heading);
@@ -186,6 +186,15 @@ body {
   font-family: var(--font-body);
   min-height: 100vh;
   overflow-x: hidden;
+}
+
+/* Make all buttons have pointer cursor */
+button,
+[type="button"],
+[type="submit"],
+[type="reset"],
+[role="button"] {
+  cursor: pointer;
 }
 
 /* ============================================
@@ -243,12 +252,9 @@ body {
    Only keep special utilities that need CSS variables.
    ============================================ */
 
-/* Text Gradient - Useful for accent text effects */
+/* Text Gradient - Now solid gold accent color */
 .text-gradient {
-  background: linear-gradient(135deg, var(--color-accent) 0%, #fff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--color-gold);
 }
 
 /* ============================================
@@ -288,4 +294,50 @@ html.lenis body {
   100% {
     transform: translateX(-50%);
   }
+}
+
+/* ============================================
+   Form Input Autofill Fix
+   ============================================ */
+
+/* Remove browser autofill background and double border */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #0a0a0a inset !important;
+  -webkit-text-fill-color: #fff !important;
+  caret-color: #fff !important;
+  border-color: #282926 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+input:-webkit-autofill:focus {
+  border-color: #EB7416 !important;
+}
+
+/* Remove ALL default focus outlines and rings */
+input,
+textarea,
+select {
+  outline: none !important;
+  outline-width: 0 !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: none !important;
+  --tw-ring-offset-shadow: none !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none !important;
+  outline-width: 0 !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: none !important;
+  --tw-ring-offset-shadow: none !important;
+  --tw-ring-color: transparent !important;
 }

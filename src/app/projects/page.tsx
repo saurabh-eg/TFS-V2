@@ -129,15 +129,15 @@ const projects = [
 function useScrollAnimation() {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
-  
+
   return { ref, opacity, y, prefersReducedMotion };
 }
 
@@ -147,7 +147,7 @@ function useScrollAnimation() {
 
 function ProjectsHero() {
   const prefersReducedMotion = useReducedMotion();
-  
+
   return (
     <Section background="default" spacing="lg" className="pt-32 md:pt-40">
       <motion.div
@@ -164,7 +164,7 @@ function ProjectsHero() {
           <span className="text-accent">Projects</span>
         </h1>
         <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
-          Explore our portfolio of successful projects that showcase our expertise 
+          Explore our portfolio of successful projects that showcase our expertise
           in delivering exceptional digital solutions across various industries.
         </p>
       </motion.div>
@@ -176,15 +176,15 @@ function ProjectsHero() {
 // Filter Section
 // ===========================================
 
-function FilterSection({ 
-  activeFilter, 
-  onFilterChange 
-}: { 
-  activeFilter: string; 
+function FilterSection({
+  activeFilter,
+  onFilterChange
+}: {
+  activeFilter: string;
   onFilterChange: (filter: string) => void;
 }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  
+
   return (
     <Section background="secondary" spacing="sm" className="py-6 md:py-8">
       <motion.div
@@ -196,11 +196,10 @@ function FilterSection({
           <button
             key={category.value}
             onClick={() => onFilterChange(category.value)}
-            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-              activeFilter === category.value
+            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${activeFilter === category.value
                 ? "bg-accent text-background"
                 : "bg-card-dark border border-white/10 text-muted-foreground hover:border-accent/50 hover:text-foreground"
-            }`}
+              }`}
           >
             {category.label}
           </button>
@@ -222,12 +221,12 @@ interface ProjectCardProps {
 function ProjectCard({ project, index }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: cardRef,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
 
@@ -267,8 +266,8 @@ function ProjectCard({ project, index }: ProjectCardProps) {
                 />
               </motion.div>
 
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/20 to-transparent" />
+              {/* Solid Overlay */}
+              <div className="absolute inset-0 bg-background/60" />
 
               {/* Hover Button */}
               <motion.div
@@ -351,8 +350,8 @@ function ProjectCard({ project, index }: ProjectCardProps) {
 // ===========================================
 
 function ProjectsGrid({ filter }: { filter: string }) {
-  const filteredProjects = filter === "all" 
-    ? projects 
+  const filteredProjects = filter === "all"
+    ? projects
     : projects.filter(p => p.category === filter);
 
   return (
@@ -387,7 +386,7 @@ function ProjectsGrid({ filter }: { filter: string }) {
 
 function ProjectsCTA() {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  
+
   return (
     <Section background="default" spacing="lg">
       <motion.div
@@ -396,7 +395,7 @@ function ProjectsCTA() {
         className="relative bg-card-dark border border-white/5 rounded-3xl p-10 md:p-16 text-center overflow-hidden"
       >
         <div className="absolute inset-0 opacity-5">
-          <div 
+          <div
             className="absolute inset-0"
             style={{
               backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
@@ -404,13 +403,13 @@ function ProjectsCTA() {
             }}
           />
         </div>
-        
+
         <div className="relative z-10">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-6">
             Have a Project in <span className="text-accent">Mind</span>?
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-10">
-            Let&apos;s discuss how we can bring your vision to life. 
+            Let&apos;s discuss how we can bring your vision to life.
             Our team is ready to create something amazing together.
           </p>
           <div className="flex flex-wrap justify-center gap-4">

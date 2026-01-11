@@ -4,10 +4,10 @@ import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { 
-  Linkedin, 
-  Twitter, 
-  Github, 
+import {
+  Linkedin,
+  Twitter,
+  Github,
   Mail,
   ArrowRight,
   Users
@@ -144,15 +144,15 @@ const departments = [
 function useScrollAnimation() {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
-  
+
   return { ref, opacity, y, prefersReducedMotion };
 }
 
@@ -162,7 +162,7 @@ function useScrollAnimation() {
 
 function TeamHero() {
   const prefersReducedMotion = useReducedMotion();
-  
+
   return (
     <Section background="default" spacing="lg" className="pt-32 md:pt-40">
       <motion.div
@@ -178,7 +178,7 @@ function TeamHero() {
           Meet the <span className="text-accent">Experts</span>
         </h1>
         <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
-          A diverse team of passionate technologists, designers, and strategists 
+          A diverse team of passionate technologists, designers, and strategists
           dedicated to delivering exceptional digital solutions.
         </p>
       </motion.div>
@@ -232,12 +232,12 @@ interface TeamMemberCardProps {
 function TeamMemberCard({ member, index }: TeamMemberCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: cardRef,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
 
@@ -253,11 +253,11 @@ function TeamMemberCard({ member, index }: TeamMemberCardProps) {
       >
         {/* Image */}
         <div className="relative aspect-[4/5] overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/90 z-10" />
+          <div className="absolute inset-0 bg-background/80 z-10" />
           <div className="absolute inset-0 bg-accent/20 flex items-center justify-center">
             <Users className="w-24 h-24 text-accent/40" />
           </div>
-          
+
           {/* Overlay with Social Links */}
           <div className="absolute inset-0 bg-background/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 flex items-center justify-center">
             <div className="flex gap-3">
@@ -316,7 +316,7 @@ function TeamMemberCard({ member, index }: TeamMemberCardProps) {
           <p className="text-muted-foreground text-sm leading-relaxed mb-4">
             {member.bio}
           </p>
-          
+
           {/* Specialties */}
           <div className="flex flex-wrap gap-2">
             {member.specialties.slice(0, 3).map((specialty) => (
@@ -420,7 +420,7 @@ function JoinTeamCTA() {
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}
-        className="bg-gradient-to-br from-accent/10 to-gold/10 border border-white/10 rounded-2xl p-8 md:p-12 text-center"
+        className="bg-[#0a0a0a] border border-[#282926] rounded-2xl p-8 md:p-12 text-center"
       >
         <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
           // Join Our Team
@@ -429,7 +429,7 @@ function JoinTeamCTA() {
           Want to Work With <span className="text-accent">Us</span>?
         </h2>
         <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
-          We're always looking for talented individuals who are passionate about 
+          We're always looking for talented individuals who are passionate about
           technology and want to make a difference. Check out our open positions.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">

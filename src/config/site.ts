@@ -10,14 +10,14 @@ export const siteConfig = {
     "Digital Technology & Software Services company enabling businesses to succeed in the digital age with scalable, performance-driven solutions.",
   url: process.env.NEXT_PUBLIC_APP_URL || "https://techfieldsolution.com",
   ogImage: "/images/og/og-default.jpg",
-  
+
   // Contact Information
   contact: {
     email: "info@techfieldsolution.com",
     phone: "+91 6290218436",
     address: "Techno city, Garia, Kolkata 700152",
   },
-  
+
   // Social Links
   social: {
     twitter: "https://twitter.com/techfieldsolution",
@@ -26,7 +26,7 @@ export const siteConfig = {
     facebook: "https://facebook.com/techfieldsolution",
     instagram: "https://instagram.com/techfieldsolution",
   },
-  
+
   // Business Information
   business: {
     foundedYear: 2020,
@@ -35,7 +35,7 @@ export const siteConfig = {
     projects: "500+",
     satisfaction: "95%",
   },
-  
+
   // SEO Defaults
   seo: {
     titleTemplate: "%s | Tech Field Solution",
@@ -53,7 +53,7 @@ export const siteConfig = {
       "tech solutions",
     ],
   },
-  
+
   // Theme Colors
   colors: {
     primary: "#d3ed31", // Lime green accent
@@ -62,13 +62,13 @@ export const siteConfig = {
     textPrimary: "#f6f7f7",
     textSecondary: "#bcbdb9",
   },
-  
+
   // Navigation
   mainNav: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
-    { 
-      label: "Services", 
+    {
+      label: "Services",
       href: "/services",
       children: [
         { label: "All Services", href: "/services" },
@@ -78,8 +78,8 @@ export const siteConfig = {
         { label: "Cloud Services", href: "/services/cloud-services" },
       ]
     },
-    { 
-      label: "Projects", 
+    {
+      label: "Projects",
       href: "/projects",
       children: [
         { label: "All Projects", href: "/projects" },
@@ -90,7 +90,7 @@ export const siteConfig = {
     { label: "Team", href: "/team" },
     { label: "Contact", href: "/contact" },
   ],
-  
+
   // Footer Navigation
   footerNav: {
     services: [
@@ -108,9 +108,9 @@ export const siteConfig = {
       { label: "Contact", href: "/contact" },
     ],
     legal: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
-      { label: "Cookie Policy", href: "/cookies" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Terms of Service", href: "/terms-and-conditions" },
+      { label: "Login", href: "/login" },
     ],
   },
 } as const;

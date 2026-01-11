@@ -4,9 +4,9 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { 
-  CheckCircle2, 
-  ArrowRight, 
+import {
+  CheckCircle2,
+  ArrowRight,
   ArrowLeft,
   Plus,
   Minus,
@@ -77,15 +77,15 @@ const iconMap: Record<string, typeof Code2> = {
 function useScrollAnimation() {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
-  
+
   return { ref, opacity, y, prefersReducedMotion };
 }
 
@@ -96,7 +96,7 @@ function useScrollAnimation() {
 function ServiceHero({ service }: { service: ServiceData }) {
   const prefersReducedMotion = useReducedMotion();
   const IconComponent = iconMap[service.slug] || Code2;
-  
+
   return (
     <Section background="default" spacing="lg" className="pt-32 md:pt-40">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -107,8 +107,8 @@ function ServiceHero({ service }: { service: ServiceData }) {
           transition={{ duration: prefersReducedMotion ? 0.1 : 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
           {/* Back Link */}
-          <Link 
-            href="/services" 
+          <Link
+            href="/services"
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -155,7 +155,7 @@ function ServiceHero({ service }: { service: ServiceData }) {
               className="object-cover"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent" />
+            <div className="absolute inset-0 bg-background/60" />
           </div>
         </motion.div>
       </div>
@@ -169,7 +169,7 @@ function ServiceHero({ service }: { service: ServiceData }) {
 
 function FeaturesSection({ features }: { features: ServiceFeature[] }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  
+
   return (
     <Section background="secondary" spacing="lg">
       <motion.div
@@ -197,12 +197,12 @@ function FeaturesSection({ features }: { features: ServiceFeature[] }) {
 function FeatureCard({ feature, index }: { feature: ServiceFeature; index: number }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: cardRef,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
 
@@ -229,7 +229,7 @@ function FeatureCard({ feature, index }: { feature: ServiceFeature; index: numbe
 
 function TechnologiesSection({ technologies }: { technologies: string[] }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  
+
   return (
     <Section background="default" spacing="md">
       <motion.div
@@ -243,7 +243,7 @@ function TechnologiesSection({ technologies }: { technologies: string[] }) {
         <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-10">
           Built With Modern <span className="text-accent">Tech Stack</span>
         </h2>
-        
+
         <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
           {technologies.map((tech, index) => (
             <motion.span
@@ -269,7 +269,7 @@ function TechnologiesSection({ technologies }: { technologies: string[] }) {
 
 function ProcessSection({ process }: { process: ProcessStep[] }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  
+
   return (
     <Section id="process" background="secondary" spacing="lg">
       <motion.div
@@ -297,12 +297,12 @@ function ProcessSection({ process }: { process: ProcessStep[] }) {
 function ProcessCard({ step, index }: { step: ProcessStep; index: number }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: cardRef,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
 
@@ -333,7 +333,7 @@ function ProcessCard({ step, index }: { step: ProcessStep; index: number }) {
 function FAQSection({ faqs }: { faqs: FAQ[] }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  
+
   return (
     <Section background="default" spacing="lg">
       <motion.div
@@ -352,9 +352,9 @@ function FAQSection({ faqs }: { faqs: FAQ[] }) {
 
         <div className="space-y-4">
           {faqs.map((faq, index) => (
-            <FAQItem 
-              key={index} 
-              faq={faq} 
+            <FAQItem
+              key={index}
+              faq={faq}
               isOpen={openIndex === index}
               onToggle={() => setOpenIndex(openIndex === index ? null : index)}
             />
@@ -365,17 +365,17 @@ function FAQSection({ faqs }: { faqs: FAQ[] }) {
   );
 }
 
-function FAQItem({ 
-  faq, 
-  isOpen, 
-  onToggle 
-}: { 
-  faq: FAQ; 
-  isOpen: boolean; 
+function FAQItem({
+  faq,
+  isOpen,
+  onToggle
+}: {
+  faq: FAQ;
+  isOpen: boolean;
   onToggle: () => void;
 }) {
   const prefersReducedMotion = useReducedMotion();
-  
+
   return (
     <div className="bg-card-dark border border-white/5 rounded-xl overflow-hidden">
       <button
@@ -393,7 +393,7 @@ function FAQItem({
           )}
         </span>
       </button>
-      
+
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -418,7 +418,7 @@ function FAQItem({
 
 function ServiceCTA({ title }: { title: string }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  
+
   return (
     <Section background="secondary" spacing="lg">
       <motion.div
@@ -427,7 +427,7 @@ function ServiceCTA({ title }: { title: string }) {
         className="relative bg-card-dark border border-white/5 rounded-3xl p-10 md:p-16 text-center overflow-hidden"
       >
         <div className="absolute inset-0 opacity-5">
-          <div 
+          <div
             className="absolute inset-0"
             style={{
               backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
@@ -435,13 +435,13 @@ function ServiceCTA({ title }: { title: string }) {
             }}
           />
         </div>
-        
+
         <div className="relative z-10">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-6">
             Ready to Get Started with <span className="text-accent">{title}</span>?
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-10">
-            Let&apos;s discuss how we can help transform your business with our expertise. 
+            Let&apos;s discuss how we can help transform your business with our expertise.
             Schedule a free consultation today.
           </p>
           <div className="flex flex-wrap justify-center gap-4">

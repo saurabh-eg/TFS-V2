@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Inter } from "next/font/google";
 import { LenisProvider } from "@/providers/LenisProvider";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
+import { LayoutWrapper } from "@/components/layout/LayoutWrapper";
 
 /**
  * Font Configuration
@@ -107,11 +106,10 @@ export default function RootLayout({
     <html lang="en" className={`${manrope.variable} ${inter.variable}`} suppressHydrationWarning>
       <body className="antialiased" suppressHydrationWarning>
         <LenisProvider>
-          <Header />
-          <main className="min-h-screen">{children}</main>
-          <Footer />
+          <LayoutWrapper>{children}</LayoutWrapper>
         </LenisProvider>
       </body>
     </html>
   );
 }
+

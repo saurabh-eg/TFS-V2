@@ -57,126 +57,131 @@ export function Header() {
   useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     }
     return () => {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     };
   }, [isMobileMenuOpen]);
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-white/5 py-3"
-          : "bg-transparent py-5"
-      )}
-    >
-      {/* Using Tailwind instead of custom container-xl */}
-      <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
-        <nav className="flex items-center justify-between">
-          {/* Logo - shifted right to align with navbar elements */}
-          <Link
-            href="/"
-            className="relative z-50 flex items-center group ml-6 lg:ml-12"
-          >
-            <motion.img
-              src="/images/logo/logo-orange-transparent.png"
-              alt="Tech Field Solution"
-              className="h-16 md:h-20 lg:h-22 w-auto"
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.2 }}
-            />
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
-            {navItems.map((item) => (
-              <NavItem
-                key={item.href}
-                item={item}
-                isActive={pathname === item.href}
-                activeDropdown={activeDropdown}
-                setActiveDropdown={setActiveDropdown}
-              />
-            ))}
-          </div>
-
-          {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-3">
-            {/* Search Button */}
-            <motion.button
-              className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-white/20 transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label="Search"
-            >
-              <Search className="w-4 h-4" />
-            </motion.button>
-
-            {/* Get Started Button - Arrow expands from left, arrow stays right */}
+    <>
+      <header
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+          isScrolled
+            ? "bg-background/80 backdrop-blur-xl border-b border-white/5 py-3"
+            : "bg-transparent py-5"
+        )}
+      >
+        {/* Using Tailwind instead of custom container-xl */}
+        <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
+          <nav className="flex items-center justify-between">
+            {/* Logo - shifted right to align with navbar elements */}
             <Link
-              href="/contact"
-              className="group inline-flex items-center relative"
+              href="/"
+              className="relative z-50 flex items-center group ml-6 lg:ml-12"
             >
-              {/* Orange Pill Background */}
-              <span className="absolute inset-0 bg-accent rounded-full" />
-              {/* Text - turns white on hover */}
-              <motion.span
-                className="relative z-30 pl-12 pr-6 py-2.5 text-background font-semibold text-sm transition-all duration-300 group-hover:text-foreground group-hover:-translate-x-2.5"
-              >
-                Get Started
-              </motion.span>
-              {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
-              <span className="absolute left-0 top-0 bottom-0 z-20 w-10 bg-background rounded-full flex items-center justify-end pr-2.5 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-0.5">
-                <ArrowUpRight className="w-4 h-4 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
+              <motion.img
+                src="/images/logo/logo-orange-transparent.png"
+                alt="Tech Field Solution"
+                className="h-16 md:h-20 lg:h-22 w-auto"
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.2 }}
+              />
             </Link>
 
-          </div>
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center gap-1">
+              {navItems.map((item) => (
+                <NavItem
+                  key={item.href}
+                  item={item}
+                  isActive={pathname === item.href}
+                  activeDropdown={activeDropdown}
+                  setActiveDropdown={setActiveDropdown}
+                />
+              ))}
+            </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden relative z-50 w-10 h-10 flex items-center justify-center"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-          >
-            <AnimatePresence mode="wait">
-              {isMobileMenuOpen ? (
-                <motion.div
-                  key="close"
-                  initial={{ opacity: 0, rotate: -90 }}
-                  animate={{ opacity: 1, rotate: 0 }}
-                  exit={{ opacity: 0, rotate: 90 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <X className="w-6 h-6 text-foreground" />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="menu"
-                  initial={{ opacity: 0, rotate: 90 }}
-                  animate={{ opacity: 1, rotate: 0 }}
-                  exit={{ opacity: 0, rotate: -90 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Menu className="w-6 h-6 text-foreground" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </button>
-        </nav>
-      </div>
+            {/* Desktop CTA */}
+            <div className="hidden lg:flex items-center gap-3">
+              {/* Search Button */}
+              <motion.button
+                className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-white/20 transition-colors"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                aria-label="Search"
+              >
+                <Search className="w-4 h-4" />
+              </motion.button>
 
-      {/* Mobile Menu */}
+              {/* Get Started Button - Arrow expands from left, arrow stays right */}
+              <Link
+                href="/contact"
+                className="group inline-flex items-center relative"
+              >
+                {/* Orange Pill Background */}
+                <span className="absolute inset-0 bg-accent rounded-full" />
+                {/* Text - turns white on hover */}
+                <motion.span
+                  className="relative z-30 pl-12 pr-6 py-2.5 text-background font-semibold text-sm transition-all duration-300 group-hover:text-foreground group-hover:-translate-x-2.5"
+                >
+                  Get Started
+                </motion.span>
+                {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
+                <span className="absolute left-0 top-0 bottom-0 z-20 w-10 bg-background rounded-full flex items-center justify-end pr-2.5 border-2 border-accent transition-all duration-500 ease-out group-hover:w-[calc(100%-4px)] group-hover:right-0.5">
+                  <ArrowUpRight className="w-4 h-4 text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </Link>
+
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              className="lg:hidden relative z-50 w-10 h-10 flex items-center justify-center"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            >
+              <AnimatePresence mode="wait">
+                {isMobileMenuOpen ? (
+                  <motion.div
+                    key="close"
+                    initial={{ opacity: 0, rotate: -90 }}
+                    animate={{ opacity: 1, rotate: 0 }}
+                    exit={{ opacity: 0, rotate: 90 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <X className="w-6 h-6 text-foreground" />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="menu"
+                    initial={{ opacity: 0, rotate: 90 }}
+                    animate={{ opacity: 1, rotate: 0 }}
+                    exit={{ opacity: 0, rotate: -90 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <Menu className="w-6 h-6 text-foreground" />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      {/* Mobile Menu - Outside header to prevent clipping */}
       <MobileMenu
         isOpen={isMobileMenuOpen}
         pathname={pathname}
         onClose={() => setIsMobileMenuOpen(false)}
       />
-    </header>
+    </>
   );
 }
 
@@ -296,7 +301,7 @@ function MobileMenu({ isOpen, pathname, onClose }: MobileMenuProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 bg-background/80 backdrop-blur-sm lg:hidden z-40"
+            className="fixed inset-0 bg-background/80 backdrop-blur-sm lg:hidden z-[100]"
             onClick={onClose}
           />
 
@@ -306,9 +311,20 @@ function MobileMenu({ isOpen, pathname, onClose }: MobileMenuProps) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed top-0 right-0 bottom-0 w-75 bg-secondary border-l border-white/10 lg:hidden z-40 overflow-y-auto"
+            className="fixed inset-y-0 right-0 w-75 bg-[#0a0a0a] border-l border-white/10 lg:hidden z-[101] flex flex-col"
           >
-            <div className="pt-24 pb-8 px-6">
+            {/* Close Button */}
+            <div className="absolute top-6 right-6 z-10">
+              <button
+                onClick={onClose}
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 transition-colors"
+                aria-label="Close menu"
+              >
+                <X className="w-5 h-5 text-white" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto pt-24 pb-8 px-6">
               {/* Nav Links */}
               <nav className="space-y-1">
                 {navItems.map((item, index) => (
@@ -331,15 +347,22 @@ function MobileMenu({ isOpen, pathname, onClose }: MobileMenuProps) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="mt-8"
+                className="mt-8 space-y-3"
               >
                 <Link
                   href="/contact"
-                  className="btn-primary w-full justify-center"
+                  className="flex items-center justify-center gap-2 w-full py-3.5 bg-[#e5b941] text-black font-semibold rounded-xl hover:bg-[#f0c94e] transition-colors"
                   onClick={onClose}
                 >
                   <span>Get Started</span>
                   <ArrowUpRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/login"
+                  className="flex items-center justify-center gap-2 w-full py-3 border border-white/20 text-white font-medium rounded-xl hover:bg-white/5 transition-colors"
+                  onClick={onClose}
+                >
+                  <span>Login</span>
                 </Link>
               </motion.div>
 
@@ -355,9 +378,15 @@ function MobileMenu({ isOpen, pathname, onClose }: MobileMenuProps) {
                 </p>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="text-foreground hover:text-accent transition-colors"
+                  className="block text-foreground hover:text-[#e5b941] transition-colors mb-2"
                 >
                   {siteConfig.contact.email}
+                </a>
+                <a
+                  href={`tel:${siteConfig.contact.phone}`}
+                  className="block text-foreground hover:text-[#e5b941] transition-colors"
+                >
+                  {siteConfig.contact.phone}
                 </a>
               </motion.div>
             </div>
@@ -389,7 +418,7 @@ function MobileNavItem({ item, isActive }: MobileNavItemProps) {
           className={cn(
             "w-full flex items-center justify-between px-4 py-3 rounded-lg text-base font-medium transition-colors",
             isActive
-              ? "text-accent bg-accent/10"
+              ? "text-[#e5b941] bg-[#e5b941]/10"
               : "text-muted-foreground hover:text-foreground hover:bg-white/5"
           )}
         >
@@ -435,7 +464,7 @@ function MobileNavItem({ item, isActive }: MobileNavItemProps) {
       className={cn(
         "block px-4 py-3 rounded-lg text-base font-medium transition-colors",
         isActive
-          ? "text-accent bg-accent/10"
+          ? "text-[#e5b941] bg-[#e5b941]/10"
           : "text-muted-foreground hover:text-foreground hover:bg-white/5"
       )}
     >
