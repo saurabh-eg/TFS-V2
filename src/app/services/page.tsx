@@ -3,12 +3,12 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { 
-  Code2, 
-  Smartphone, 
-  Brain, 
-  Cloud, 
-  Palette, 
+import {
+  Code2,
+  Smartphone,
+  Brain,
+  Cloud,
+  Palette,
   Shield,
   ArrowRight,
   CheckCircle2
@@ -126,7 +126,7 @@ const services = [
 
 function ServicesHero() {
   const prefersReducedMotion = useReducedMotion();
-  
+
   return (
     <Section background="default" spacing="lg" className="pt-32 md:pt-40">
       <motion.div
@@ -143,7 +143,7 @@ function ServicesHero() {
           <span className="text-accent">Results</span>
         </h1>
         <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
-          From strategy to execution, we provide comprehensive digital solutions 
+          From strategy to execution, we provide comprehensive digital solutions
           that help businesses innovate, grow, and succeed in the digital age.
         </p>
       </motion.div>
@@ -163,54 +163,62 @@ interface ServiceCardProps {
 function ServiceCard({ service, index }: ServiceCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: cardRef,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
 
-  const IconComponent = service.icon;
-  const isGold = service.color === "gold";
+  const cardIndex = String(index + 1).padStart(2, "0");
 
   return (
     <motion.div
       ref={cardRef}
       style={prefersReducedMotion ? {} : { opacity, y }}
+      className="h-full"
     >
       <Link href={`/services/${service.slug}`} className="block h-full">
-        <div className="group h-full bg-card-dark border border-white/5 rounded-2xl p-8 hover:border-accent/30 transition-all duration-300">
-          {/* Icon */}
-          <div className={`w-16 h-16 rounded-xl ${isGold ? "bg-gold/10" : "bg-accent/10"} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-            <IconComponent className={`w-8 h-8 ${isGold ? "text-gold" : "text-accent"}`} />
+        <div className="group relative overflow-hidden h-full min-h-[400px] bg-card-dark rounded-2xl border border-white/5 transition-all duration-300">
+          {/* Animated Background Overlay (Center Sweep) */}
+          <div className="absolute inset-0 bg-gold z-0 transform scale-0 group-hover:scale-100 transition-transform duration-500 ease-out origin-center rounded-2xl" />
+
+          {/* Card Number - Dark Square Box */}
+          <div className="absolute top-0 right-0 w-16 h-16 bg-card-dark flex items-center justify-center z-10">
+            <span className="text-gold text-sm font-medium">
+              {cardIndex}.
+            </span>
           </div>
 
-          {/* Title */}
-          <h3 className="text-xl lg:text-2xl font-heading font-semibold text-foreground mb-3 group-hover:text-accent transition-colors duration-300">
-            {service.title}
-          </h3>
+          {/* Main Content Area */}
+          <div className="relative z-10 h-full p-8 flex flex-col">
+            {/* Title */}
+            <h3 className="text-xl lg:text-2xl font-heading font-semibold text-foreground mb-3 mt-6 transition-colors duration-300 group-hover:text-black pr-12">
+              {service.title}
+            </h3>
 
-          {/* Description */}
-          <p className="text-muted-foreground leading-relaxed mb-6">
-            {service.shortDesc}
-          </p>
+            {/* Description */}
+            <p className="text-muted-foreground leading-relaxed mb-6 group-hover:text-black/80 transition-colors duration-300">
+              {service.shortDesc}
+            </p>
 
-          {/* Features Preview */}
-          <ul className="space-y-2 mb-6">
-            {service.features.slice(0, 3).map((feature) => (
-              <li key={feature} className="flex items-center gap-2 text-sm text-muted-foreground">
-                <CheckCircle2 className={`w-4 h-4 ${isGold ? "text-gold" : "text-accent"} shrink-0`} />
-                {feature}
-              </li>
-            ))}
-          </ul>
+            {/* Features Preview */}
+            <ul className="space-y-2 mb-6 flex-grow">
+              {service.features.slice(0, 3).map((feature) => (
+                <li key={feature} className="flex items-center gap-2 text-sm text-muted-foreground group-hover:text-black/70 transition-colors duration-300">
+                  <CheckCircle2 className="w-4 h-4 text-gold shrink-0 group-hover:text-black transition-colors duration-300" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
 
-          {/* Link */}
-          <div className="flex items-center gap-2 text-accent font-medium group-hover:gap-3 transition-all duration-300">
-            Learn More
-            <ArrowRight className="w-4 h-4" />
+            {/* Learn More Link */}
+            <div className="flex items-center gap-1 text-gold group-hover:text-black transition-colors duration-300 mt-auto">
+              <span className="text-sm font-medium">Learn more</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </div>
           </div>
         </div>
       </Link>
@@ -260,12 +268,12 @@ const whyChooseUs = [
 function WhyChooseUs() {
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
 
@@ -321,7 +329,7 @@ function WhyChooseUs() {
 
 function ServicesCTA() {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  
+
   return (
     <Section background="secondary" spacing="lg">
       <motion.div
@@ -331,7 +339,7 @@ function ServicesCTA() {
       >
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-5">
-          <div 
+          <div
             className="absolute inset-0"
             style={{
               backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
@@ -339,13 +347,13 @@ function ServicesCTA() {
             }}
           />
         </div>
-        
+
         <div className="relative z-10">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-6">
             Ready to Get <span className="text-accent">Started</span>?
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-10">
-            Let&apos;s discuss how our services can help transform your business. 
+            Let&apos;s discuss how our services can help transform your business.
             Schedule a free consultation today.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
@@ -369,15 +377,15 @@ function ServicesCTA() {
 function useScrollAnimation() {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
-  
+
   return { ref, opacity, y, prefersReducedMotion };
 }
 
