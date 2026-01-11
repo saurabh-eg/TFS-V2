@@ -146,14 +146,14 @@ export function HeroSection() {
       aria-label="Hero section"
     >
       {/* Background Image with Parallax */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence>
         <motion.div
           key={currentSlide}
           className="absolute inset-0"
-          initial={{ opacity: 0, scale: 1.1 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0.3 : 0.8, ease: [0.16, 1, 0.3, 1] as const }}
+          transition={{ duration: 1.5, ease: "easeInOut" }}
         >
           <motion.div
             className="absolute inset-0 will-change-transform"
@@ -222,8 +222,6 @@ export function HeroSection() {
                   <AnimatedButton
                     href="/services"
                     size="md"
-                    onMouseEnter={() => setIsAutoPlaying(false)}
-                    onMouseLeave={() => setIsAutoPlaying(true)}
                   >
                     Explore More
                   </AnimatedButton>
@@ -276,19 +274,22 @@ export function HeroSection() {
                     duration: 0.8,
                     ease: [0.16, 1, 0.3, 1] as const,
                   }}
-                  className="w-64 lg:w-72 xl:w-80 p-5 lg:p-6 bg-background-darker rounded-2xl transition-all duration-300 border border-white/5"
+                  className="group relative overflow-hidden w-64 lg:w-72 xl:w-80 p-5 lg:p-6 bg-background-darker rounded-2xl transition-all duration-300 border border-white/5"
                 >
-                  <div className="flex items-start gap-4">
+                  {/* Animated Background Overlay (Center Sweep) */}
+                  <div className="absolute inset-0 bg-gold z-0 transform scale-0 group-hover:scale-100 transition-transform duration-500 ease-out origin-center rounded-2xl" />
+
+                  <div className="relative z-10 flex items-start gap-4">
                     <div
-                      className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-accent flex items-center justify-center shrink-0 border border-accent"
+                      className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-gold group-hover:bg-black flex items-center justify-center shrink-0 border border-gold group-hover:border-black transition-colors duration-300"
                     >
-                      <card.icon className="w-5 h-5 lg:w-6 lg:h-6 text-background" strokeWidth={2} />
+                      <card.icon className="w-5 h-5 lg:w-6 lg:h-6 text-black group-hover:text-gold transition-colors duration-300" strokeWidth={2} />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-base lg:text-lg font-heading font-semibold text-white mb-1">
+                      <h3 className="text-base lg:text-lg font-heading font-semibold text-white group-hover:text-black mb-1 transition-colors duration-300">
                         {card.title}
                       </h3>
-                      <p className="text-sm text-gray-400 leading-relaxed line-clamp-2">
+                      <p className="text-sm text-gray-400 group-hover:text-black/80 leading-relaxed line-clamp-2 transition-colors duration-300">
                         {card.description}
                       </p>
                     </div>
