@@ -201,20 +201,8 @@ export function HeroSection() {
                   <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold text-foreground leading-[1.05] tracking-tight">
                     Bridging the Gap Between <br />
                     Ideas and{" "}
-                    <span className="text-accent relative inline-block">
+                    <span className="text-accent">
                       Digital Reality
-                      <svg
-                        className="absolute w-full h-3 -bottom-1 left-0 text-accent/30"
-                        viewBox="0 0 100 10"
-                        preserveAspectRatio="none"
-                      >
-                        <path
-                          d="M0 5 Q 50 10 100 5"
-                          stroke="currentColor"
-                          strokeWidth="3"
-                          fill="none"
-                        />
-                      </svg>
                     </span>
                     .
                   </h1>

@@ -238,12 +238,12 @@ function NavItem({
               transition={{ duration: 0.2 }}
               className="absolute top-full left-0 pt-2"
             >
-              <div className="bg-secondary/95 backdrop-blur-xl border border-white/10 rounded-xl p-2 min-w-50 shadow-2xl">
+              <div className="bg-[#0a0a0a] rounded-xl p-2 min-w-[260px] shadow-2xl">
                 {item.children?.map((child) => (
                   <Link
                     key={child.href}
                     href={child.href}
-                    className="flex items-center gap-2 px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-white/5 rounded-lg transition-colors"
+                    className="block px-4 py-3 text-base text-[#999996] hover:text-white hover:bg-white/5 rounded-lg transition-all duration-300 hover:pl-6"
                   >
                     {child.label}
                   </Link>

@@ -1,8 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Briefcase, MapPin, Clock, ArrowUpRight, Sparkles, TrendingUp, Shield, Laptop } from "lucide-react";
 import Link from "next/link";
+import { AnimatedButton } from "@/components/ui/animated-button";
 
 const jobOpenings = [
     {
@@ -47,12 +49,24 @@ const perks = [
 ];
 
 export default function CareersPage() {
+    const containerRef = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({
+        target: containerRef,
+        offset: ["start start", "end start"],
+    });
+
+    const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+    const scale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
+
     return (
-        <div className="min-h-screen bg-[#050505]">
+        <div className="min-h-screen bg-[#050505]" ref={containerRef}>
             {/* Hero */}
             <section className="relative pt-32 pb-24 px-6 overflow-hidden">
                 {/* Background Image */}
-                <div className="absolute inset-0 z-0">
+                <motion.div
+                    style={{ y, scale }}
+                    className="absolute inset-0 z-0 will-change-transform"
+                >
                     <img
                         src="/images/careers-hero.png"
                         alt="Tech Field Solution Team"
@@ -62,7 +76,7 @@ export default function CareersPage() {
                     <div className="absolute inset-0 bg-[#050505]/85" />
                     {/* Gold accent gradient on right */}
                     <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-[#e5b941]/5" />
-                </div>
+                </motion.div>
 
                 <div className="max-w-6xl mx-auto relative z-10">
                     <motion.div
@@ -77,17 +91,18 @@ export default function CareersPage() {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.2 }}
-                                className="inline-flex items-center gap-2 px-4 py-2 bg-[#e5b941]/10 border border-[#e5b941]/30 rounded-full mb-8"
+                                className="inline-flex items-center gap-2 mb-8"
                             >
-                                <span className="w-2 h-2 bg-[#e5b941] rounded-full animate-pulse" />
-                                <span className="text-sm text-[#e5b941] font-medium">We&apos;re hiring</span>
+                                <span className="text-[#e5b941] font-medium tracking-widest uppercase text-sm">
+                                    // Our Services
+                                </span>
                             </motion.div>
 
                             <motion.h1
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
-                                className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 font-heading leading-[1.1] tracking-tight"
+                                className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 font-heading leading-[1.1] tracking-tight relative"
                             >
                                 Build the <span className="text-[#e5b941]">future</span> with us
                             </motion.h1>
@@ -107,19 +122,8 @@ export default function CareersPage() {
                                 transition={{ delay: 0.5 }}
                                 className="flex flex-wrap gap-4"
                             >
-                                <Link
-                                    href="#positions"
-                                    className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#EB7416] text-black font-semibold rounded-xl hover:bg-[#FF8C2E] transition-colors"
-                                >
-                                    View Open Roles
-                                    <ArrowUpRight className="w-4 h-4" />
-                                </Link>
-                                <Link
-                                    href="/about"
-                                    className="inline-flex items-center gap-2 px-6 py-3.5 border border-[#e5b941]/50 text-[#e5b941] font-semibold rounded-xl hover:bg-[#e5b941]/10 transition-colors"
-                                >
-                                    Our Culture
-                                </Link>
+                                <AnimatedButton href="#positions">View Open Roles</AnimatedButton>
+                                <AnimatedButton href="/about" variant="outline">Our Culture</AnimatedButton>
                             </motion.div>
                         </div>
 
@@ -130,32 +134,32 @@ export default function CareersPage() {
                             transition={{ delay: 0.4 }}
                             className="relative"
                         >
-                            <div className="bg-[#0a0a0a]/95 backdrop-blur-xl rounded-3xl border border-[#282926] overflow-hidden">
+                            <div className="bg-[#0a0a0a]/95 backdrop-blur-xl border border-[#282926] overflow-hidden">
                                 {/* Header */}
-                                <div className="px-6 py-5 border-b border-[#282926]">
-                                    <h3 className="text-lg font-semibold text-white">Why join us?</h3>
+                                <div className="px-8 py-6 border-b border-[#282926]">
+                                    <h3 className="text-xl font-semibold text-white">Why join us?</h3>
                                 </div>
 
-                                {/* 2x2 Grid of Benefits */}
-                                <div className="grid grid-cols-2">
+                                {/* 2x2 Grid of Benefits with Gaps */}
+                                <div className="grid grid-cols-2 gap-4 p-4 bg-[#111]">
                                     {perks.map((perk, i) => (
                                         <div
                                             key={perk.title}
-                                            className={`relative overflow-hidden ${i < 2 ? 'border-b border-[#282926]' : ''} ${i % 2 === 0 ? 'border-r border-[#282926]' : ''} group`}
+                                            className="relative overflow-hidden bg-black group border border-[#282926]"
                                         >
                                             {/* Background Image */}
                                             <img
                                                 src={perk.image}
                                                 alt={perk.title}
-                                                className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-50 transition-opacity duration-300"
+                                                className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity duration-300"
                                             />
                                             {/* Overlay */}
-                                            <div className="absolute inset-0 bg-[#0a0a0a]/70 group-hover:bg-[#0a0a0a]/60 transition-colors" />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/30 opacity-90 transition-opacity" />
 
                                             {/* Content */}
-                                            <div className="relative p-8 flex flex-col min-h-[200px] justify-end">
-                                                <h4 className="text-xl font-bold text-white mb-2 group-hover:text-[#e5b941] transition-colors">{perk.title}</h4>
-                                                <p className="text-sm text-[#e0e0e0] font-medium leading-relaxed drop-shadow-md">{perk.desc}</p>
+                                            <div className="relative p-6 flex flex-col min-h-[180px] justify-end">
+                                                <h4 className="text-lg font-bold text-white mb-1 group-hover:text-[#e5b941] transition-colors">{perk.title}</h4>
+                                                <p className="text-sm text-[#bababa] font-medium leading-relaxed">{perk.desc}</p>
                                             </div>
                                         </div>
                                     ))}
@@ -163,7 +167,7 @@ export default function CareersPage() {
                             </div>
 
                             {/* Decorative accent line */}
-                            <div className="absolute -bottom-2 left-6 right-6 h-1 bg-[#EB7416]/50 rounded-full" />
+                            <div className="absolute -bottom-2 left-6 right-6 h-1 bg-[#e5b941] rounded-full" />
                         </motion.div>
                     </motion.div>
                 </div>
