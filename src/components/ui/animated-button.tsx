@@ -59,13 +59,14 @@ export function AnimatedButton({
 }: AnimatedButtonProps) {
   const sizes = sizeClasses[size];
 
-  // Outline variant - simpler style with border
+  // Outline variant - premium gold hover effect
   if (variant === "outline") {
     return (
       <Link
         href={href}
         className={cn(
-          "group inline-flex items-center gap-2 px-6 py-3 border-2 border-accent text-accent rounded-full font-semibold transition-all duration-300 hover:bg-accent hover:text-background",
+          "group relative inline-flex items-center gap-2 px-6 py-3 border-2 border-gold/60 text-gold rounded-full font-semibold overflow-hidden transition-all duration-300",
+          "hover:border-gold hover:text-black hover:scale-[1.02]",
           size === "sm" && "px-4 py-2 text-sm",
           size === "lg" && "px-8 py-4 text-lg",
           className
@@ -73,9 +74,15 @@ export function AnimatedButton({
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
       >
-        {iconPosition === "left" && icon}
-        {children}
-        {iconPosition === "right" && (icon || <ArrowUpRight className={sizes.icon} />)}
+        {/* Gold background sweep on hover */}
+        <span className="absolute inset-0 bg-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out origin-left rounded-full" />
+
+        {/* Content */}
+        <span className="relative z-10 flex items-center gap-2">
+          {iconPosition === "left" && icon}
+          {children}
+          {iconPosition === "right" && (icon || <ArrowUpRight className={cn(sizes.icon, "transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5")} />)}
+        </span>
       </Link>
     );
   }
@@ -89,7 +96,7 @@ export function AnimatedButton({
     >
       {/* Orange Pill Background */}
       <span className="absolute inset-0 bg-accent rounded-full" />
-      
+
       {/* Text - turns white on hover */}
       <span
         className={cn(
@@ -99,7 +106,7 @@ export function AnimatedButton({
       >
         {children}
       </span>
-      
+
       {/* Dark Arrow - expands from LEFT to right, arrow stays on right */}
       <span
         className={cn(

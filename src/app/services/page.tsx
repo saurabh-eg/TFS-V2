@@ -65,52 +65,50 @@ const services = [
 ];
 
 // ===========================================
-// Hero Section
+// Hero Section - Clean Minimal Design
 // ===========================================
 
 function ServicesHero() {
   const prefersReducedMotion = useReducedMotion();
 
-  return (
-    <Section background="default" spacing="lg" className="pt-32 md:pt-40 pb-16 md:pb-24 relative overflow-hidden">
-      {/* Background Glow Effects */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-gold/10 rounded-full blur-3xl -translate-y-1/2" />
-      <div className="absolute top-1/2 right-0 w-80 h-80 bg-orange/10 rounded-full blur-3xl translate-x-1/2" />
+  // Words for staggered animation
+  const words = ["What", "We", "Do", "Best"];
 
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: prefersReducedMotion ? 0.1 : 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="text-center max-w-5xl mx-auto relative z-10"
-      >
-        {/* Main Headline */}
-        <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-heading font-bold text-foreground leading-[1.05] mb-8">
-          Our{" "}
-          <span className="relative inline-block">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold via-orange to-gold">
-              Services
-            </span>
-            {/* Animated Underline */}
+  return (
+    <Section background="default" spacing="lg" className="pt-32 md:pt-44 pb-20 md:pb-32">
+      <div className="text-center max-w-4xl mx-auto">
+        {/* Main Headline with Word-by-Word Animation */}
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold leading-tight mb-6">
+          {words.map((word, i) => (
             <motion.span
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ delay: 0.5, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-gold to-orange origin-left rounded-full"
-            />
-          </span>
+              key={word}
+              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{
+                duration: prefersReducedMotion ? 0.1 : 0.6,
+                delay: prefersReducedMotion ? 0 : i * 0.12,
+                ease: [0.16, 1, 0.3, 1]
+              }}
+              className={`inline-block mr-3 md:mr-4 ${word === "Best" ? "" : "text-white"
+                }`}
+              style={word === "Best" ? { color: "#EB7416" } : {}}
+            >
+              {word}
+            </motion.span>
+          ))}
         </h1>
 
         {/* Description */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
-          className="text-muted-foreground text-lg md:text-xl lg:text-2xl leading-relaxed max-w-3xl mx-auto"
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="text-white/60 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto"
         >
-          Transforming ideas into powerful digital solutions that drive growth,
-          innovation, and measurable business success.
+          We deliver technology solutions that make a real difference.
+          Our expertise spans across web, mobile, cloud, and AI development.
         </motion.p>
-      </motion.div>
+      </div>
     </Section>
   );
 }
@@ -147,8 +145,8 @@ function ServiceRow({ service, index }: ServiceRowProps) {
       <Link href={`/services/${service.slug}`} className="block group">
         <div className={`relative rounded-2xl border border-white/10 p-6 md:p-8 overflow-hidden transition-shadow duration-500 ${isEven ? 'bg-[#0a0f1a]' : 'bg-[#0d1320]'} hover:shadow-lg hover:shadow-gold/5`}>
 
-          {/* Top-to-Bottom Sweep Animation - Golden Background on Hover */}
-          <div className="absolute inset-0 bg-gold rounded-2xl origin-top scale-y-0 group-hover:scale-y-100 transition-transform duration-700 ease-out" />
+          {/* Top-to-Bottom Sweep Animation - Golden Background (First card has default hover) */}
+          <div className={`absolute inset-0 bg-gold rounded-2xl origin-top transition-transform duration-700 ease-out ${index === 0 ? 'scale-y-100' : 'scale-y-0 group-hover:scale-y-100'}`} />
 
           {/* Left Accent Bar */}
           <div className="absolute left-0 top-0 bottom-0 w-1 bg-gold/30 group-hover:bg-gold transition-colors duration-300 rounded-l-2xl" />
@@ -159,7 +157,7 @@ function ServiceRow({ service, index }: ServiceRowProps) {
             {/* Number + Image Group */}
             <div className="flex items-center gap-5 lg:w-72">
               {/* Large Number */}
-              <span className="text-gold text-4xl md:text-5xl lg:text-6xl font-heading font-bold tracking-tight opacity-80 group-hover:opacity-100 group-hover:text-black transition-all duration-300">
+              <span className={`text-4xl md:text-5xl lg:text-6xl font-heading font-bold tracking-tight transition-all duration-300 ${index === 0 ? 'text-black opacity-100' : 'text-gold opacity-80 group-hover:opacity-100 group-hover:text-black'}`}>
                 {service.number}.
               </span>
 
@@ -177,18 +175,18 @@ function ServiceRow({ service, index }: ServiceRowProps) {
 
             {/* Title & Description */}
             <div className="flex-1 min-w-0">
-              <h3 className="text-xl md:text-2xl lg:text-3xl font-heading font-semibold text-gold group-hover:text-black transition-colors duration-300 mb-2">
+              <h3 className={`text-xl md:text-2xl lg:text-3xl font-heading font-semibold transition-colors duration-300 mb-2 ${index === 0 ? 'text-black' : 'text-white group-hover:text-black'}`}>
                 {service.title}
               </h3>
-              <p className="text-white/80 text-sm md:text-base leading-relaxed max-w-xl group-hover:text-black transition-colors duration-300">
+              <p className={`text-sm md:text-base leading-relaxed max-w-xl transition-colors duration-300 ${index === 0 ? 'text-black/70' : 'text-white/80 group-hover:text-black'}`}>
                 {service.shortDesc}
               </p>
             </div>
 
             {/* Arrow Button */}
             <div className="flex items-center lg:w-20">
-              <div className="w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-gold/40 flex items-center justify-center group-hover:border-black group-hover:bg-black transition-all duration-300">
-                <ArrowRight className="w-5 h-5 md:w-6 md:h-6 text-gold group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />
+              <div className={`w-12 h-12 md:w-14 md:h-14 rounded-full border-2 flex items-center justify-center transition-all duration-300 ${index === 0 ? 'border-black bg-black' : 'border-gold/40 group-hover:border-black group-hover:bg-black'}`}>
+                <ArrowRight className={`w-5 h-5 md:w-6 md:h-6 transition-all duration-300 ${index === 0 ? 'text-white' : 'text-gold group-hover:text-white group-hover:translate-x-1'}`} />
               </div>
             </div>
           </div>
@@ -256,22 +254,8 @@ function ServicesCTA() {
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}
-        className="relative bg-[#0a0f1a] border border-white/5 rounded-3xl p-10 md:p-16 text-center overflow-hidden"
+        className="relative bg-transparent text-center"
       >
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, rgba(229,185,65,0.3) 1px, transparent 0)`,
-              backgroundSize: "40px 40px",
-            }}
-          />
-        </div>
-
-        {/* Glow Effect */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-gold/10 rounded-full blur-3xl -translate-y-1/2" />
-
         <div className="relative z-10">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-6">
             Ready to Get <span className="text-gold">Started</span>?
@@ -281,10 +265,10 @@ function ServicesCTA() {
             Schedule a free consultation today.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <AnimatedButton href="/contact" size="lg">
+            <AnimatedButton href="/contact" size="md">
               Start a Project
             </AnimatedButton>
-            <AnimatedButton href="/projects" size="lg" variant="outline">
+            <AnimatedButton href="/projects" size="md" variant="outline">
               View Our Work
             </AnimatedButton>
           </div>

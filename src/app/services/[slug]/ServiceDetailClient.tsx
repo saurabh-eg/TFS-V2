@@ -121,7 +121,7 @@ function ServiceHero({ service }: { service: ServiceData }) {
           </div>
 
           <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-            // {service.title}
+            {service.title}
           </span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
             {service.subtitle}
@@ -178,7 +178,7 @@ function FeaturesSection({ features }: { features: ServiceFeature[] }) {
         className="text-center mb-12 lg:mb-16"
       >
         <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-          // What We Offer
+          What We Offer
         </span>
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
           Key <span className="text-accent">Features</span>
@@ -210,15 +210,20 @@ function FeatureCard({ feature, index }: { feature: ServiceFeature; index: numbe
     <motion.div
       ref={cardRef}
       style={prefersReducedMotion ? {} : { opacity, y }}
-      className="group bg-card-dark border border-white/5 rounded-2xl p-8 hover:border-accent/30 transition-all duration-300"
+      className="group relative bg-transparent rounded-2xl p-8 overflow-hidden transition-all duration-300 hover:scale-[1.02]"
     >
-      <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors duration-300">
-        <CheckCircle2 className="w-6 h-6 text-accent" />
+      {/* Gold background sweep on hover */}
+      <span className="absolute inset-0 bg-gold scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-out origin-top rounded-2xl" />
+
+      <div className="relative z-10">
+        <div className="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center mb-5 group-hover:bg-black/20 transition-colors duration-300">
+          <CheckCircle2 className="w-6 h-6 text-gold group-hover:text-black transition-colors duration-300" />
+        </div>
+        <h3 className="text-xl font-heading font-semibold text-white mb-3 group-hover:text-black transition-colors duration-300">
+          {feature.title}
+        </h3>
+        <p className="text-white/70 leading-relaxed group-hover:text-black/70 transition-colors duration-300">{feature.description}</p>
       </div>
-      <h3 className="text-xl font-heading font-semibold text-foreground mb-3 group-hover:text-accent transition-colors duration-300">
-        {feature.title}
-      </h3>
-      <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
     </motion.div>
   );
 }
