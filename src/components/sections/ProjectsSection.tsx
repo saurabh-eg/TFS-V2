@@ -80,7 +80,7 @@ export function ProjectsSection() {
           transition={{ duration: prefersReducedMotion ? 0.1 : 0.6 }}
         >
           <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-            //Our Work
+            Our Work
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
             Featured{" "}
@@ -135,12 +135,12 @@ interface ProjectCardProps {
 
 function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  
+
   const { scrollYProgress } = useScroll({
     target: cardRef,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
 
@@ -181,16 +181,22 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
               {/* Gradient Overlay (always visible) */}
               <div className="absolute inset-0 bg-linear-to-t from-background/70 via-background/20 to-transparent" />
 
-              {/* Hover Button - Centered */}
+              {/* Hover Overlay - Gold tint */}
+              <motion.div
+                className="absolute inset-0 bg-gold/20"
+                variants={prefersReducedMotion ? {} : overlayVariants}
+              />
+
+              {/* Hover Button - Centered, no border */}
               <motion.div
                 className="absolute inset-0 flex items-center justify-center"
                 variants={prefersReducedMotion ? {} : overlayVariants}
               >
                 <motion.div
-                  className="w-16 h-16 rounded-full bg-background flex items-center justify-center shadow-xl border-2 border-accent"
+                  className="w-14 h-14 rounded-full bg-gold flex items-center justify-center shadow-xl"
                   variants={prefersReducedMotion ? {} : iconButtonVariants}
                 >
-                  <ExternalLink className="w-6 h-6 text-accent" />
+                  <ExternalLink className="w-5 h-5 text-black" />
                 </motion.div>
               </motion.div>
 
@@ -223,7 +229,7 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
                   <motion.span
                     key={tech}
                     variants={prefersReducedMotion ? {} : tagVariants}
-                    className="px-3 py-1 text-xs bg-white/5 border border-white/10 rounded-full text-muted-foreground hover:border-accent/30 hover:text-foreground transition-colors duration-200"
+                    className="px-3 py-1 text-xs bg-white/5 rounded-full text-muted-foreground hover:bg-gold/20 hover:text-white transition-colors duration-200"
                   >
                     {tech}
                   </motion.span>

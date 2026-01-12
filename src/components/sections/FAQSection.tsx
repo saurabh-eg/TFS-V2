@@ -60,13 +60,13 @@ function FAQItem({
     prefersReducedMotion,
 }: FAQItemProps) {
     const itemRef = useRef<HTMLDivElement>(null);
-    
+
     // Use scroll-based animation for smooth, non-blinking effect
     const { scrollYProgress } = useScroll({
         target: itemRef,
         offset: ["start end", "start 0.7"],
     });
-    
+
     const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
     const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
     const scale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
@@ -75,11 +75,7 @@ function FAQItem({
         <motion.div
             ref={itemRef}
             style={prefersReducedMotion ? {} : { opacity, y, scale }}
-            className={`bg-background/50 backdrop-blur-sm rounded-2xl p-6 md:p-8 transition-all duration-300 ${
-                isOpen 
-                    ? "border border-gold/50" 
-                    : "border border-white/5"
-            }`}
+            className="bg-transparent rounded-2xl p-6 md:p-8 transition-all duration-300"
         >
             <button
                 onClick={onToggle}
@@ -90,8 +86,7 @@ function FAQItem({
                     {question}
                 </span>
                 <span
-                    className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 ${
-                        isOpen
+                    className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 ${isOpen
                             ? "bg-gold border-gold text-background"
                             : "border-white/20 text-foreground group-hover:border-gold group-hover:text-gold"
                         }`}
@@ -154,7 +149,7 @@ export function FAQSection() {
                     className="text-center mb-12"
                 >
                     <span className="inline-block text-gold text-sm font-medium tracking-wider uppercase mb-4">
-            // FAQ
+                        FAQ
                     </span>
                     <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
                         Frequently Asked{" "}

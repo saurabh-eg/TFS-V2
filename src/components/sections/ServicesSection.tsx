@@ -105,8 +105,8 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
           {/* Animated Background Overlay (Center Sweep) */}
           <div className="absolute inset-0 bg-gold z-0 transform scale-0 group-hover:scale-100 transition-transform duration-500 ease-out origin-center rounded-2xl" />
 
-          {/* Card Number - Dark Square Box */}
-          <div className="absolute top-0 right-0 w-16 h-16 bg-card-dark flex items-center justify-center z-10">
+          {/* Card Number - Dark Square Box with rounded corners */}
+          <div className="absolute top-0 right-0 w-16 h-16 bg-card-dark rounded-tr-2xl rounded-bl-2xl flex items-center justify-center z-10">
             <span className="text-gold text-sm font-medium">
               {cardIndex}.
             </span>
