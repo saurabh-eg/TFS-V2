@@ -137,13 +137,14 @@ const JOBS = [
 ];
 
 interface PageProps {
-    params: {
+    params: Promise<{
         slug: string;
-    };
+    }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-    const job = JOBS.find((j) => j.id === params.slug);
+    const { slug } = await params;
+    const job = JOBS.find((j) => j.id === slug);
 
     if (!job) {
         return {
@@ -163,8 +164,9 @@ export function generateStaticParams() {
     }));
 }
 
-export default function JobDetailPage({ params }: PageProps) {
-    const job = JOBS.find((j) => j.id === params.slug);
+export default async function JobDetailPage({ params }: PageProps) {
+    const { slug } = await params;
+    const job = JOBS.find((j) => j.id === slug);
 
     if (!job) {
         notFound();

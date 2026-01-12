@@ -13,14 +13,14 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 // Blog Posts Data
 // ===========================================
 
-import { blogPosts } from "@/app/blog/page";
+import { blogPosts, type BlogPost } from "@/data/blog";
 
 // ===========================================
 // Featured Blog Card Component (Large - Left Side)
 // ===========================================
 
 interface BlogCardProps {
-    post: (typeof blogPosts)[0];
+    post: BlogPost;
     prefersReducedMotion: boolean;
 }
 

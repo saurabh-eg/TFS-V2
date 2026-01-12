@@ -223,19 +223,37 @@ export default function CareersPage() {
                             >
                                 <Link
                                     href={`/careers/${job.id}`}
-                                    className="group block bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#e5b941]/30 rounded-xl p-6 transition-all duration-300"
+                                    className={`group block border rounded-xl p-6 transition-all duration-300 relative overflow-hidden ${index === 0
+                                        ? "bg-gold border-gold"
+                                        : "bg-[#0a0a0a] border-white/10 hover:border-gold"
+                                        }`}
                                 >
-                                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                    {/* Animated Background Overlay (Top to Bottom Sweep) */}
+                                    <div className={`absolute inset-0 bg-gold z-0 transform transition-transform duration-500 ease-out origin-top ${index === 0
+                                        ? "scale-y-100"
+                                        : "scale-y-0 group-hover:scale-y-100"
+                                        }`} />
+
+                                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
                                         <div className="flex-1 min-w-0">
                                             <div className="flex items-center gap-3 mb-2">
-                                                <h3 className="text-lg font-semibold text-white truncate group-hover:text-[#e5b941] transition-colors">
+                                                <h3 className={`text-lg font-semibold truncate transition-colors duration-300 ${index === 0
+                                                    ? "text-black"
+                                                    : "text-white group-hover:text-black"
+                                                    }`}>
                                                     {job.title}
                                                 </h3>
-                                                <span className="shrink-0 text-xs text-[#e5b941] bg-[#e5b941]/10 px-2.5 py-1 rounded-full font-medium border border-[#e5b941]/20">
+                                                <span className={`shrink-0 text-xs px-2.5 py-1 rounded-full font-medium border transition-colors duration-300 ${index === 0
+                                                    ? "text-white bg-black border-black"
+                                                    : "text-gold bg-gold/10 border-gold/20 group-hover:bg-black group-hover:text-white group-hover:border-black"
+                                                    }`}>
                                                     {job.department}
                                                 </span>
                                             </div>
-                                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#999996]">
+                                            <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-sm transition-colors duration-300 ${index === 0
+                                                ? "text-black/80"
+                                                : "text-[#999996] group-hover:text-black/80"
+                                                }`}>
                                                 <span className="flex items-center gap-1.5">
                                                     <Briefcase className="w-3.5 h-3.5" />
                                                     {job.type}
@@ -250,7 +268,15 @@ export default function CareersPage() {
                                                 </span>
                                             </div>
                                         </div>
-                                        <ArrowUpRight className="w-5 h-5 text-[#999996] group-hover:text-[#e5b941] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                                        <div className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${index === 0
+                                            ? "bg-black border-black"
+                                            : "border-white/20 group-hover:bg-black group-hover:border-black"
+                                            }`}>
+                                            <ArrowUpRight className={`w-5 h-5 transition-colors duration-300 ${index === 0
+                                                ? "text-white"
+                                                : "text-gray-400 group-hover:text-white"
+                                                }`} />
+                                        </div>
                                     </div>
                                 </Link>
                             </motion.div>

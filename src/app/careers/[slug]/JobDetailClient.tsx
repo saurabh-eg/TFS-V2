@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowLeft, MapPin, Clock, Briefcase, CheckCircle2, ArrowUpRight, Upload, Building2, Users, Receipt } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { AnimatedButton } from "@/components/ui/animated-button";
 
 interface Job {
     id: string;
@@ -32,79 +32,105 @@ export function JobDetailClient({ job }: { job: Job }) {
     const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
     const heroOpacity = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
 
+    // Mobile-specific scroll animations for cards
+    const cardsY = useTransform(scrollYProgress, [0, 0.3], ["0%", "100%"]);
+    const cardsOpacity = useTransform(scrollYProgress, [0, 0.2, 0.3], [1, 0.5, 0]);
+    const cardsScale = useTransform(scrollYProgress, [0, 0.3], [1, 0.8]);
+
+
     return (
         <div className="min-h-screen bg-background text-foreground" ref={containerRef}>
-            {/* Decorative Background Elements */}
-            <div className="fixed inset-0 pointer-events-none overflow-hidden">
-                <div className="absolute top-0 right-0 w-[40vw] h-[40vw] bg-gold/5 blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2" />
-                <div className="absolute bottom-0 left-0 w-[30vw] h-[30vw] bg-gold/5 blur-[100px] rounded-full -translate-x-1/2 translate-y-1/2" />
-            </div>
-
             {/* Hero Section */}
-            <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 px-6 border-b border-white/5 overflow-hidden">
+
+            <section className="relative min-h-[95vh] flex items-center justify-center px-6 pt-32 pb-20 overflow-hidden">
+                {/* Background Image with Enhanced Parallax & Depth */}
                 <motion.div
-                    style={{ y: heroY, opacity: heroOpacity }}
-                    className="max-w-7xl mx-auto relative z-10"
+                    style={{ y: heroY }}
+                    className="absolute inset-0 z-0"
                 >
-                    <Link
-                        href="/careers"
-                        className="inline-flex items-center gap-2 text-muted-foreground hover:text-gold transition-colors mb-8 sm:mb-12 group"
-                    >
-                        <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center group-hover:border-gold/50 transition-colors bg-background">
-                            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
-                        </div>
-                        <span className="text-sm font-medium">Back to Careers</span>
-                    </Link>
+                    <Image
+                        src="/images/careers/office-hero.png"
+                        alt="Tech Field Solution Office"
+                        fill
+                        priority
+                        className="object-cover opacity-60 grayscale-[0.3] scale-105"
+                    />
+                    {/* Multi-layered cinematic overlays */}
+                    <div className="absolute inset-0 bg-gradient-to-b from-background via-background/40 to-background" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(5,5,5,0.9)_100%)]" />
+                </motion.div>
 
-                    <div className="max-w-4xl">
+                <motion.div
+                    style={{ opacity: heroOpacity }}
+                    className="max-w-7xl mx-auto relative z-10 w-full"
+                >
+                    <div className="flex flex-col items-center text-center max-w-5xl mx-auto">
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 40 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6 }}
+                            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                            className="w-full flex flex-col items-center"
                         >
-                            <div className="flex flex-wrap items-center gap-3 mb-6">
-                                <span className="px-3 py-1 rounded-full bg-gold/10 text-gold text-xs font-semibold tracking-wide uppercase border border-gold/20">
-                                    {job.department}
-                                </span>
-                                <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
-                                <span className="text-muted-foreground text-sm font-medium">
-                                    {job.type}
-                                </span>
-                            </div>
+                            {/* Back Navigation */}
+                            <Link
+                                href="/careers"
+                                className="inline-flex items-center gap-2 text-muted-foreground hover:text-gold transition-colors mb-10"
+                            >
+                                <ArrowLeft className="w-4 h-4" />
+                                Back to Careers
+                            </Link>
 
-                            <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-8 font-heading leading-[1.1] tracking-tight">
-                                {job.title}
+
+
+                            <h1 className="text-4xl md:text-6xl lg:text-[74px] font-bold mb-12 font-heading leading-[1.1] tracking-tight max-w-4xl">
+                                <span className="text-white">{job.title.split(' ')[0]}</span> <span className="text-gold">{job.title.split(' ').slice(1).join(' ')}</span>
                             </h1>
 
-                            <div className="flex flex-wrap items-center gap-6 sm:gap-10 text-muted-foreground border-t border-white/10 pt-8">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gold">
-                                        <MapPin className="w-5 h-5" />
+                            <div className="flex flex-col items-center gap-8 mb-20">
+                                {/* Human Connection: The Hiring Lead */}
+                                <div className="flex items-center gap-4 bg-[#1e2939] rounded-full pl-2 pr-6 py-2 border border-white/10 hover:border-gold/30 transition-colors">
+                                    <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-gold/30">
+                                        <Image
+                                            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100&h=100"
+                                            alt="Hiring Specialist"
+                                            width={40}
+                                            height={40}
+                                            className="object-cover"
+                                        />
                                     </div>
-                                    <div className="flex flex-col">
-                                        <span className="text-xs text-muted-foreground/60 uppercase tracking-wider font-semibold">Location</span>
-                                        <span className="text-white font-medium">{job.location}</span>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gold">
-                                        <Briefcase className="w-5 h-5" />
-                                    </div>
-                                    <div className="flex flex-col">
-                                        <span className="text-xs text-muted-foreground/60 uppercase tracking-wider font-semibold">Experience</span>
-                                        <span className="text-white font-medium">{job.experience}</span>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gold">
-                                        <Receipt className="w-5 h-5" />
-                                    </div>
-                                    <div className="flex flex-col">
-                                        <span className="text-xs text-muted-foreground/60 uppercase tracking-wider font-semibold">Salary</span>
-                                        <span className="text-white font-medium">Competitive</span>
+                                    <div className="text-left">
+                                        <p className="text-white text-xs font-bold leading-tight">Sarah Jenkins</p>
+                                        <p className="text-white/40 text-[9px] uppercase tracking-widest font-bold">Hiring Specialist</p>
                                     </div>
                                 </div>
                             </div>
+
+
+                            {/* Job Quick Info - Refined Asymmetric Cards */}
+                            <motion.div
+                                style={{
+                                    y: cardsY,
+                                    opacity: cardsOpacity,
+                                    scale: cardsScale
+                                }}
+                                className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full max-w-4xl px-4"
+                            >
+                                <div className="bg-[#1e2939] rounded-[32px] border border-white/5 p-8 flex flex-col items-center gap-3 hover:bg-[#263548] transition-colors group">
+                                    <MapPin className="w-5 h-5 text-gold/60 group-hover:text-gold transition-colors" />
+                                    <span className="text-[9px] text-white/30 uppercase tracking-[0.2em] font-black">Location</span>
+                                    <span className="text-white font-bold text-xl tracking-tight">{job.location}</span>
+                                </div>
+                                <div className="bg-[#1e2939] rounded-[32px] border border-white/10 p-8 flex flex-col items-center gap-3 hover:bg-gold hover:text-black transition-all group md:scale-105 z-20 shadow-2xl shadow-gold/10">
+                                    <Briefcase className="w-5 h-5 text-gold group-hover:text-black transition-colors" />
+                                    <span className="text-[9px] text-white/40 group-hover:text-black/60 uppercase tracking-[0.2em] font-black">Contract</span>
+                                    <span className="text-white group-hover:text-black font-bold text-xl tracking-tight">{job.experience}</span>
+                                </div>
+                                <div className="bg-[#1e2939] rounded-[32px] border border-white/5 p-8 flex flex-col items-center gap-3 hover:bg-[#263548] transition-colors group">
+                                    <Receipt className="w-5 h-5 text-gold/60 group-hover:text-gold transition-colors" />
+                                    <span className="text-[9px] text-white/30 uppercase tracking-[0.2em] font-black">Package</span>
+                                    <span className="text-white font-bold text-xl tracking-tight">Enterprise</span>
+                                </div>
+                            </motion.div>
                         </motion.div>
                     </div>
                 </motion.div>
@@ -142,11 +168,11 @@ export function JobDetailClient({ job }: { job: Job }) {
                                 <div className="w-8 h-1 bg-gold rounded-full" />
                                 Key Responsibilities
                             </h2>
-                            <div className="bg-white/5 rounded-2xl p-8 border border-white/5 hover:border-white/10 transition-colors">
+                            <div className="bg-card-dark rounded-2xl p-8 border border-white/5 hover:border-white/10 transition-colors">
                                 <ul className="space-y-4">
                                     {job.responsibilities.map((item, i) => (
                                         <li key={i} className="flex items-start gap-4 text-muted-foreground group">
-                                            <div className="mt-1.5 w-5 h-5 rounded-full bg-gold/10 flex items-center justify-center shrink-0 border border-gold/20 group-hover:border-gold/50 transition-colors">
+                                            <div className="mt-1.5 w-5 h-5 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10 group-hover:border-gold/50 transition-colors">
                                                 <div className="w-1.5 h-1.5 rounded-full bg-gold" />
                                             </div>
                                             <span className="leading-relaxed group-hover:text-white transition-colors">{item}</span>
@@ -175,8 +201,6 @@ export function JobDetailClient({ job }: { job: Job }) {
                         {/* Application Form */}
                         <section id="application-form" className="pt-12 mt-12 border-t border-white/10">
                             <div className="relative overflow-hidden rounded-3xl bg-card-dark border border-white/10 p-8 md:p-12">
-                                {/* Background Glow */}
-                                <div className="absolute top-0 right-0 w-64 h-64 bg-gold/5 blur-[80px] rounded-full -translate-y-1/2 translate-x-1/2" />
 
                                 <div className="relative z-10">
                                     <h2 className="text-3xl font-bold text-white mb-4 font-heading">Apply Now</h2>
@@ -224,7 +248,7 @@ export function JobDetailClient({ job }: { job: Job }) {
                                             <Textarea placeholder="Tell us about yourself..." className="bg-black/30 border-white/10 text-white placeholder:text-white/20 focus:border-gold/50 min-h-[160px] rounded-xl px-5 py-4 transition-all focus:bg-black/50 resize-none" />
                                         </div>
 
-                                        <Button className="w-full bg-gold hover:bg-gold/90 text-black font-bold text-lg h-14 rounded-xl shadow-[0_4px_20px_rgba(229,185,65,0.2)] hover:shadow-[0_4px_30px_rgba(229,185,65,0.4)] transition-all transform hover:-translate-y-1 mt-4">
+                                        <Button className="w-full bg-[#e5b941] hover:bg-[#e5b941] text-black font-bold text-lg h-14 rounded-xl shadow-none hover:shadow-none hover:translate-y-0 transition-none mt-4">
                                             Submit Application <ArrowUpRight className="ml-2 w-5 h-5" />
                                         </Button>
                                     </form>
@@ -236,21 +260,10 @@ export function JobDetailClient({ job }: { job: Job }) {
                     {/* Right Column: Sticky Sidebar - Benefits */}
                     <div className="relative">
                         <div className="sticky top-32 space-y-8">
-                            {/* Quick Action Card */}
-                            <div className="bg-card-dark border border-white/10 rounded-2xl p-8 text-center shadow-xl">
-                                <h3 className="text-xl font-bold text-white mb-2">Interested in this role?</h3>
-                                <p className="text-sm text-muted-foreground mb-6">Join our team and help us build the future.</p>
-                                <Button
-                                    onClick={() => document.getElementById('application-form')?.scrollIntoView({ behavior: 'smooth' })}
-                                    className="w-full bg-white text-black hover:bg-white/90 font-semibold h-12 rounded-xl mb-3"
-                                >
-                                    Apply Now
-                                </Button>
-                                <p className="text-xs text-muted-foreground">Typically responds in 2 business days</p>
-                            </div>
+
 
                             {/* Benefits List */}
-                            <div className="bg-white/5 border border-white/5 rounded-2xl p-8">
+                            <div className="bg-card-dark border border-white/5 rounded-2xl p-8">
                                 <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
                                     <Users className="w-5 h-5 text-gold" />
                                     Benefits & Perks
@@ -266,12 +279,10 @@ export function JobDetailClient({ job }: { job: Job }) {
                             </div>
 
                             {/* Questions */}
-                            <div className="rounded-2xl bg-gradient-to-br from-gold/20 to-transparent p-[1px]">
-                                <div className="bg-black/80 backdrop-blur-sm rounded-2xl p-6">
-                                    <h4 className="font-semibold text-white mb-2 text-sm">Have Questions?</h4>
-                                    <p className="text-xs text-muted-foreground mb-4">Contact our recruiting team for more information.</p>
-                                    <a href="mailto:careers@techfield.com" className="text-sm text-gold hover:underline">careers@techfield.com</a>
-                                </div>
+                            <div className="bg-card-dark border border-white/5 rounded-2xl p-6">
+                                <h4 className="font-semibold text-white mb-2 text-sm">Have Questions?</h4>
+                                <p className="text-xs text-muted-foreground mb-4">Contact our recruiting team for more information.</p>
+                                <a href="mailto:careers@techfield.com" className="text-sm text-gold hover:underline">careers@techfield.com</a>
                             </div>
                         </div>
                     </div>
