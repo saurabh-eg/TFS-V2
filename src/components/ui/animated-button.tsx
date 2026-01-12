@@ -11,6 +11,8 @@ export interface AnimatedButtonProps {
   variant?: "primary" | "outline";
   icon?: React.ReactNode;
   iconPosition?: "left" | "right";
+  target?: string;
+  rel?: string;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
 }
@@ -54,6 +56,8 @@ export function AnimatedButton({
   variant = "primary",
   icon,
   iconPosition = "right",
+  target,
+  rel,
   onMouseEnter,
   onMouseLeave,
 }: AnimatedButtonProps) {
@@ -64,6 +68,8 @@ export function AnimatedButton({
     return (
       <Link
         href={href}
+        target={target}
+        rel={rel}
         className={cn(
           "group relative inline-flex items-center gap-2 px-6 py-3 border-2 border-gold/60 text-gold rounded-full font-semibold overflow-hidden transition-all duration-300",
           "hover:border-gold hover:text-black hover:scale-[1.02]",
@@ -90,6 +96,8 @@ export function AnimatedButton({
   return (
     <Link
       href={href}
+      target={target}
+      rel={rel}
       className={cn("group inline-flex items-center relative", className)}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
