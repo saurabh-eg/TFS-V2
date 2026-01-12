@@ -27,7 +27,7 @@ const cardVariants = cva(
           "bg-secondary relative before:absolute before:inset-0 before:rounded-2xl before:p-px before:bg-linear-to-br before:from-accent/50 before:via-transparent before:to-accent/20 before:-z-10",
         // Interactive - Hover effects (no border change, smooth scale)
         interactive:
-          "bg-secondary border border-white/5 hover:bg-secondary/80 hover:scale-[1.02] cursor-pointer group",
+          "bg-secondary border border-white/5 hover:bg-secondary/80 cursor-pointer group",
       },
       padding: {
         none: "p-0",

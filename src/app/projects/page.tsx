@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { ExternalLink, ArrowRight, Filter, X } from "lucide-react";
 import { Section } from "@/components/layout/Section";
@@ -35,6 +36,7 @@ const projects = [
     client: "FashionHub",
     year: "2024",
     featured: true,
+    liveUrl: "https://example.com/ecommerce",
   },
   {
     slug: "healthcare-app",
@@ -47,6 +49,7 @@ const projects = [
     client: "MediCare Plus",
     year: "2024",
     featured: true,
+    liveUrl: "https://example.com/healthcare-app",
   },
   {
     slug: "ai-analytics",
@@ -59,6 +62,7 @@ const projects = [
     client: "DataDrive Inc",
     year: "2023",
     featured: true,
+    liveUrl: "https://example.com/ai-analytics",
   },
   {
     slug: "fintech-solution",
@@ -71,6 +75,7 @@ const projects = [
     client: "PaySecure",
     year: "2023",
     featured: false,
+    liveUrl: "https://example.com/fintech",
   },
   {
     slug: "restaurant-ordering",
@@ -83,6 +88,7 @@ const projects = [
     client: "FoodieApp",
     year: "2024",
     featured: false,
+    liveUrl: "https://example.com/restaurant-app",
   },
   {
     slug: "real-estate-portal",
@@ -95,6 +101,7 @@ const projects = [
     client: "PropSearch",
     year: "2023",
     featured: false,
+    liveUrl: "https://example.com/real-estate",
   },
   {
     slug: "supply-chain-ai",
@@ -107,6 +114,7 @@ const projects = [
     client: "LogiTech Solutions",
     year: "2024",
     featured: false,
+    liveUrl: "https://example.com/supply-chain",
   },
   {
     slug: "banking-app-redesign",
@@ -119,6 +127,7 @@ const projects = [
     client: "SecureBank",
     year: "2024",
     featured: false,
+    liveUrl: "https://example.com/banking-app",
   },
 ];
 
@@ -161,7 +170,7 @@ function ProjectsHero() {
         </span>
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
           Featured{" "}
-          <span className="text-accent">Projects</span>
+          <span className="text-gold">Projects</span>
         </h1>
         <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
           Explore our portfolio of successful projects that showcase our expertise
@@ -197,8 +206,8 @@ function FilterSection({
             key={category.value}
             onClick={() => onFilterChange(category.value)}
             className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${activeFilter === category.value
-                ? "bg-accent text-background"
-                : "bg-card-dark border border-white/10 text-muted-foreground hover:border-accent/50 hover:text-foreground"
+              ? "bg-accent text-background"
+              : "bg-card-dark border border-white/10 text-muted-foreground hover:text-foreground hover:bg-white/5"
               }`}
           >
             {category.label}
@@ -220,6 +229,7 @@ interface ProjectCardProps {
 
 function ProjectCard({ project, index }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -230,117 +240,132 @@ function ProjectCard({ project, index }: ProjectCardProps) {
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
 
+  const handleCardClick = () => {
+    router.push(`/projects/${project.slug}`);
+  };
+
   return (
     <motion.div
       ref={cardRef}
       style={prefersReducedMotion ? {} : { opacity, y }}
       layout
+      className="h-full"
     >
-      <Link href={`/projects/${project.slug}`} className="block h-full">
-        <motion.div
-          initial="rest"
-          whileHover="hover"
-          animate="rest"
-          className="h-full"
+      <motion.div
+        initial="rest"
+        whileHover="hover"
+        animate="rest"
+        className="h-full"
+      >
+        <Card
+          variant="interactive"
+          padding="none"
+          className="overflow-hidden h-full flex flex-col group border-0 shadow-lg hover:shadow-2xl hover:shadow-gold/5 transition-all duration-500 bg-card-dark/40"
+          onClick={handleCardClick}
         >
-          <Card
-            variant="interactive"
-            padding="none"
-            className="overflow-hidden h-full flex flex-col group"
-          >
-            {/* Project Image */}
-            <CardImage aspectRatio="video" className="relative overflow-hidden">
+          {/* Project Image */}
+          <CardImage aspectRatio="video" className="relative overflow-hidden">
+            <motion.div
+              className="absolute inset-0"
+              variants={{
+                rest: { scale: 1, transition: { duration: 0.5, ease: "easeInOut" } },
+                hover: { scale: 1.1, transition: { duration: 0.8, ease: "easeOut" } },
+              }}
+            >
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                className="object-cover"
+              />
+            </motion.div>
+
+            {/* Gradient Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500" />
+
+            {/* Hover Buttons */}
+            <motion.div
+              className="absolute inset-0 flex items-center justify-center gap-4 px-4"
+              initial="rest"
+              variants={{
+                rest: { opacity: 0 },
+                hover: { opacity: 1, transition: { duration: 0.3 } },
+              }}
+            >
+              {/* View Details Button - Triggered by Parent Click */}
               <motion.div
-                className="absolute inset-0"
+                className="px-5 py-2.5 bg-gold text-black rounded-full font-semibold shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 pointer-events-none"
                 variants={{
-                  rest: { scale: 1 },
-                  hover: { scale: 1.08, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+                  rest: { y: 20, opacity: 0, scale: 0.8 },
+                  hover: { y: 0, opacity: 1, scale: 1, transition: { duration: 0.4, type: "spring", stiffness: 300, damping: 20 } },
                 }}
               >
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover"
-                />
+                View Details
               </motion.div>
 
-              {/* Solid Overlay */}
-              <div className="absolute inset-0 bg-background/60" />
-
-              {/* Hover Button */}
-              <motion.div
-                className="absolute inset-0 flex items-center justify-center"
-                variants={{
-                  rest: { opacity: 0 },
-                  hover: { opacity: 1, transition: { duration: 0.3 } },
-                }}
-              >
-                <motion.div
-                  className="w-16 h-16 rounded-full bg-background flex items-center justify-center shadow-xl border-2 border-accent"
-                  variants={{
-                    rest: { scale: 0.8, opacity: 0 },
-                    hover: { scale: 1, opacity: 1, transition: { duration: 0.25, ease: "backOut" } },
-                  }}
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  <ExternalLink className="w-6 h-6 text-accent" />
-                </motion.div>
-              </motion.div>
+                  <motion.div
+                    className="p-2.5 bg-white/10 backdrop-blur-md rounded-full text-white hover:bg-accent hover:scale-110 active:scale-95 transition-all duration-300"
+                    variants={{
+                      rest: { y: 20, opacity: 0, scale: 0.8 },
+                      hover: { y: 0, opacity: 1, scale: 1, transition: { duration: 0.4, delay: 0.1, type: "spring", stiffness: 300, damping: 20 } },
+                    }}
+                    title="Live Preview"
+                  >
+                    <ExternalLink className="w-5 h-5" />
+                  </motion.div>
+                </a>
+              )}
+            </motion.div>
 
-              {/* Category Badge */}
-              <div className="absolute top-4 left-4">
-                <span className="px-3 py-1.5 bg-background/80 backdrop-blur-sm rounded-full text-xs font-medium text-accent uppercase tracking-wider">
-                  {project.categoryLabel}
+            {/* Category Badge */}
+            <div className="absolute top-4 left-4">
+              <span className="px-3 py-1 bg-black/50 backdrop-blur-md rounded-full text-xs font-medium text-gold border border-gold/20 uppercase tracking-wider">
+                {project.categoryLabel}
+              </span>
+            </div>
+
+            {/* Featured Badge */}
+            {project.featured && (
+              <div className="absolute top-4 right-4">
+                <span className="px-3 py-1 bg-gold text-black rounded-full text-xs font-bold uppercase tracking-wider shadow-lg">
+                  Featured
                 </span>
               </div>
+            )}
+          </CardImage>
 
-              {/* Featured Badge */}
-              {project.featured && (
-                <div className="absolute top-4 right-4">
-                  <span className="px-3 py-1.5 bg-gold/90 backdrop-blur-sm rounded-full text-xs font-medium text-background uppercase tracking-wider">
-                    Featured
-                  </span>
-                </div>
-              )}
-            </CardImage>
+          {/* Project Info */}
+          <div className="p-6 flex flex-col flex-1 relative">
+            <h3 className="text-xl font-heading font-bold text-foreground mb-2 group-hover:text-gold transition-colors duration-300">
+              {project.title}
+            </h3>
 
-            {/* Project Info */}
-            <div className="p-5 md:p-6 flex flex-col flex-1">
-              <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-2 group-hover:text-accent transition-colors duration-300">
-                {project.title}
-              </h3>
+            <p className="text-muted-foreground text-sm leading-relaxed mb-6 flex-1 line-clamp-2">
+              {project.description}
+            </p>
 
-              <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1 line-clamp-2">
-                {project.description}
-              </p>
-
-              {/* Technologies */}
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.technologies.slice(0, 3).map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3 py-1 text-xs bg-white/5 border border-white/10 rounded-full text-muted-foreground"
-                  >
-                    {tech}
-                  </span>
-                ))}
-                {project.technologies.length > 3 && (
-                  <span className="px-3 py-1 text-xs bg-white/5 border border-white/10 rounded-full text-muted-foreground">
-                    +{project.technologies.length - 3}
-                  </span>
-                )}
-              </div>
-
-              {/* Footer */}
-              <div className="flex items-center justify-between text-sm text-muted-foreground">
-                <span>{project.client}</span>
-                <span>{project.year}</span>
-              </div>
+            {/* Technologies */}
+            <div className="flex flex-wrap gap-2 mb-4">
+              {project.technologies.slice(0, 3).map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1 text-[10px] uppercase font-medium tracking-wide bg-white/5 border border-white/5 rounded text-muted-foreground group-hover:border-gold/20 group-hover:text-gold/80 transition-colors"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
-          </Card>
-        </motion.div>
-      </Link>
+          </div>
+        </Card>
+      </motion.div>
     </motion.div>
   );
 }
@@ -392,9 +417,9 @@ function ProjectsCTA() {
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}
-        className="relative bg-card-dark border border-white/5 rounded-3xl p-10 md:p-16 text-center overflow-hidden"
+        className="relative p-10 md:p-16 text-center overflow-hidden"
       >
-        <div className="absolute inset-0 opacity-5">
+        <div className="absolute inset-0 opacity-0">
           <div
             className="absolute inset-0"
             style={{
@@ -413,10 +438,10 @@ function ProjectsCTA() {
             Our team is ready to create something amazing together.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <AnimatedButton href="/contact" size="lg">
+            <AnimatedButton href="/contact" size="md">
               Start a Project
             </AnimatedButton>
-            <AnimatedButton href="/services" size="lg" variant="outline">
+            <AnimatedButton href="/services" size="md" variant="outline">
               Our Services
             </AnimatedButton>
           </div>

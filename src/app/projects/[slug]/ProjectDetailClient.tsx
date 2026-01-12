@@ -40,6 +40,7 @@ interface ProjectData {
   features: string[];
   testimonial: Testimonial;
   gallery: string[];
+  liveUrl?: string;
 }
 
 interface ProjectDetailClientProps {
@@ -53,15 +54,15 @@ interface ProjectDetailClientProps {
 function useScrollAnimation() {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
-  
+
   return { ref, opacity, y, prefersReducedMotion };
 }
 
@@ -71,7 +72,7 @@ function useScrollAnimation() {
 
 function ProjectHero({ project }: { project: ProjectData }) {
   const prefersReducedMotion = useReducedMotion();
-  
+
   return (
     <Section background="default" spacing="lg" className="pt-32 md:pt-40">
       {/* Back Link */}
@@ -81,8 +82,8 @@ function ProjectHero({ project }: { project: ProjectData }) {
         transition={{ duration: prefersReducedMotion ? 0.1 : 0.5 }}
         className="mb-8"
       >
-        <Link 
-          href="/projects" 
+        <Link
+          href="/projects"
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -97,14 +98,17 @@ function ProjectHero({ project }: { project: ProjectData }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: prefersReducedMotion ? 0.1 : 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="inline-block px-3 py-1 bg-accent/10 text-accent text-sm font-medium rounded-full mb-4">
+          <span className="inline-block text-gold text-sm font-medium tracking-wider uppercase mb-4">
             {project.category}
           </span>
-          
+
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
-            {project.title}
+            {project.title.split(" ").slice(0, -1).join(" ")}{" "}
+            <span className="text-gold">
+              {project.title.split(" ").slice(-1)}
+            </span>
           </h1>
-          
+
           <p className="text-muted-foreground text-lg md:text-xl leading-relaxed mb-8">
             {project.overview}
           </p>
@@ -128,6 +132,20 @@ function ProjectHero({ project }: { project: ProjectData }) {
           <AnimatedButton href="/contact" size="md">
             Start Similar Project
           </AnimatedButton>
+
+          {project.liveUrl && (
+            <AnimatedButton
+              href={project.liveUrl}
+              size="md"
+              variant="outline"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-4"
+              icon={<ExternalLink className="w-5 h-5" />}
+            >
+              Live Preview
+            </AnimatedButton>
+          )}
         </motion.div>
 
         {/* Hero Image */}
@@ -149,7 +167,7 @@ function ProjectHero({ project }: { project: ProjectData }) {
           </div>
         </motion.div>
       </div>
-    </Section>
+    </Section >
   );
 }
 
@@ -159,9 +177,9 @@ function ProjectHero({ project }: { project: ProjectData }) {
 
 function ChallengeSection({ project }: { project: ProjectData }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  
+
   return (
-    <Section background="secondary" spacing="lg">
+    <Section background="secondary" spacing="md">
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}
@@ -197,9 +215,9 @@ function ChallengeSection({ project }: { project: ProjectData }) {
 
 function ResultsSection({ results }: { results: Result[] }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  
+
   return (
-    <Section background="default" spacing="lg">
+    <Section background="default" spacing="md">
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}
@@ -239,9 +257,9 @@ function ResultsSection({ results }: { results: Result[] }) {
 
 function TechFeaturesSection({ project }: { project: ProjectData }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  
+
   return (
-    <Section background="secondary" spacing="lg">
+    <Section background="secondary" spacing="md">
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}
@@ -289,7 +307,7 @@ function TechFeaturesSection({ project }: { project: ProjectData }) {
 
 function GallerySection({ gallery, title }: { gallery: string[]; title: string }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  
+
   return (
     <Section background="default" spacing="lg">
       <motion.div
@@ -299,7 +317,7 @@ function GallerySection({ gallery, title }: { gallery: string[]; title: string }
         <h3 className="text-2xl font-heading font-bold text-foreground mb-8 text-center">
           Project <span className="text-accent">Gallery</span>
         </h3>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {gallery.map((image, index) => (
             <motion.div
@@ -331,15 +349,15 @@ function GallerySection({ gallery, title }: { gallery: string[]; title: string }
 
 function TestimonialSection({ testimonial }: { testimonial: Testimonial }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  
+
   return (
-    <Section background="secondary" spacing="lg">
+    <Section background="secondary" spacing="sm">
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}
         className="max-w-3xl mx-auto text-center"
       >
-        <Quote className="w-12 h-12 text-accent/30 mx-auto mb-6" />
+        <Quote className="w-12 h-12 text-gold mx-auto mb-6" />
         <blockquote className="text-xl md:text-2xl font-heading text-foreground leading-relaxed mb-8">
           &ldquo;{testimonial.quote}&rdquo;
         </blockquote>
@@ -358,16 +376,16 @@ function TestimonialSection({ testimonial }: { testimonial: Testimonial }) {
 
 function ProjectCTA() {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  
+
   return (
     <Section background="default" spacing="lg">
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}
-        className="relative bg-card-dark border border-white/5 rounded-3xl p-10 md:p-16 text-center overflow-hidden"
+        className="relative p-10 md:p-16 text-center overflow-hidden"
       >
-        <div className="absolute inset-0 opacity-5">
-          <div 
+        <div className="absolute inset-0 opacity-0">
+          <div
             className="absolute inset-0"
             style={{
               backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
@@ -375,7 +393,7 @@ function ProjectCTA() {
             }}
           />
         </div>
-        
+
         <div className="relative z-10">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-6">
             Ready to Start Your <span className="text-accent">Project</span>?
@@ -384,10 +402,10 @@ function ProjectCTA() {
             Let&apos;s discuss how we can create something amazing for your business.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <AnimatedButton href="/contact" size="lg">
+            <AnimatedButton href="/contact" size="md">
               Get in Touch
             </AnimatedButton>
-            <AnimatedButton href="/projects" size="lg" variant="outline">
+            <AnimatedButton href="/projects" size="md" variant="outline">
               View More Projects
             </AnimatedButton>
           </div>

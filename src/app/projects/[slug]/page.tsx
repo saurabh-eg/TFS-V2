@@ -33,6 +33,7 @@ const projectsData = {
       "Wishlist and cart persistence",
       "Social login integration",
     ],
+    liveUrl: "https://example.com/ecommerce",
     testimonial: {
       quote: "Tech Field Solution transformed our online presence. The new platform has exceeded all our expectations in terms of performance and user experience.",
       author: "Sarah Johnson",
@@ -70,6 +71,7 @@ const projectsData = {
       "Secure messaging with doctors",
       "Insurance claim processing",
     ],
+    liveUrl: "https://example.com/healthcare-app",
     testimonial: {
       quote: "The app has revolutionized how we interact with patients. It's intuitive, secure, and has significantly improved patient satisfaction.",
       author: "Dr. Michael Chen",
@@ -107,6 +109,7 @@ const projectsData = {
       "Real-time data streaming",
       "Anomaly detection alerts",
     ],
+    liveUrl: "https://example.com/ai-analytics",
     testimonial: {
       quote: "The AI analytics platform has transformed how we make decisions. We can now get insights in seconds that used to take days.",
       author: "James Wilson",
@@ -144,6 +147,7 @@ const projectsData = {
       "API gateway for partners",
       "Comprehensive audit logging",
     ],
+    liveUrl: "https://example.com/fintech",
     testimonial: {
       quote: "The platform has been rock-solid since launch. The fraud detection alone has saved us millions.",
       author: "Robert Martinez",
@@ -181,6 +185,7 @@ const projectsData = {
       "Contactless QR payments",
       "Push notifications",
     ],
+    liveUrl: "https://example.com/restaurant-app",
     testimonial: {
       quote: "The app has become essential for our restaurant partners. Customer engagement has never been higher.",
       author: "Lisa Chang",
@@ -218,6 +223,7 @@ const projectsData = {
       "Saved searches and alerts",
       "Neighborhood insights",
     ],
+    liveUrl: "https://example.com/real-estate",
     testimonial: {
       quote: "The virtual tours alone have been a game-changer. Buyers can explore properties in detail before visiting.",
       author: "David Park",
@@ -255,6 +261,7 @@ const projectsData = {
       "Real-time monitoring",
       "Automated reordering",
     ],
+    liveUrl: "https://example.com/supply-chain",
     testimonial: {
       quote: "The AI system has optimized our entire supply chain. We're saving millions annually while improving service levels.",
       author: "Jennifer Adams",
@@ -292,6 +299,7 @@ const projectsData = {
       "Accessible design",
       "Dark mode support",
     ],
+    liveUrl: "https://example.com/banking-app",
     testimonial: {
       quote: "The redesign has completely transformed our app. Customer feedback has been overwhelmingly positive.",
       author: "Amanda Foster",
@@ -325,20 +333,20 @@ export async function generateStaticParams() {
 // Generate Metadata
 // ===========================================
 
-export async function generateMetadata({ 
-  params 
-}: { 
-  params: Promise<{ slug: string }> 
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = projectsData[slug as ProjectSlug];
-  
+
   if (!project) {
     return {
       title: "Project Not Found",
     };
   }
-  
+
   return {
     title: project.title,
     description: project.overview,
@@ -355,17 +363,17 @@ export async function generateMetadata({
 // Page Component
 // ===========================================
 
-export default async function ProjectDetailPage({ 
-  params 
-}: { 
-  params: Promise<{ slug: string }> 
+export default async function ProjectDetailPage({
+  params
+}: {
+  params: Promise<{ slug: string }>
 }) {
   const { slug } = await params;
   const project = projectsData[slug as ProjectSlug];
-  
+
   if (!project) {
     notFound();
   }
-  
+
   return <ProjectDetailClient project={project} />;
 }
