@@ -2,15 +2,19 @@
 
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Clock, 
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
   Send,
   CheckCircle,
   Loader2,
-  ArrowUpRight
+  Twitter,
+  Linkedin,
+  Github,
+  Facebook,
+  Instagram
 } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
@@ -43,15 +47,15 @@ interface FormErrors {
 function useScrollAnimation() {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
-  
+
   return { ref, opacity, y, prefersReducedMotion };
 }
 
@@ -64,13 +68,13 @@ const contactInfo = [
     icon: Mail,
     label: "Email Us",
     value: siteConfig.contact.email,
-    href: `mailto:${siteConfig.contact.email}`,
+    href: `mailto:${siteConfig.contact.email} `,
   },
   {
     icon: Phone,
     label: "Call Us",
     value: siteConfig.contact.phone,
-    href: `tel:${siteConfig.contact.phone.replace(/\s/g, "")}`,
+    href: `tel:${siteConfig.contact.phone.replace(/\s/g, "")} `,
   },
   {
     icon: MapPin,
@@ -93,7 +97,10 @@ const serviceOptions = [
   { value: "ai-solutions", label: "AI & Machine Learning" },
   { value: "cloud-services", label: "Cloud Solutions" },
   { value: "ui-ux-design", label: "UI/UX Design" },
-  { value: "consulting", label: "IT Consulting" },
+  { value: "cybersecurity", label: "Cybersecurity" },
+  { value: "seo-digital-marketing", label: "SEO & Digital Marketing" },
+  { value: "data-analytics", label: "Data Analytics" },
+  { value: "it-consulting", label: "IT Consulting" },
   { value: "other", label: "Other" },
 ];
 
@@ -103,9 +110,9 @@ const serviceOptions = [
 
 function ContactHero() {
   const prefersReducedMotion = useReducedMotion();
-  
+
   return (
-    <Section background="default" spacing="lg" className="pt-32 md:pt-40">
+    <Section background="default" spacing="none" className="pt-32 md:pt-40 pb-8 md:pb-12">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
@@ -120,7 +127,7 @@ function ContactHero() {
           <span className="text-accent">Conversation</span>
         </h1>
         <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
-          Have a project in mind? We&apos;d love to hear from you. Send us a message 
+          Have a project in mind? We&apos;d love to hear from you. Send us a message
           and we&apos;ll respond as soon as possible.
         </p>
       </motion.div>
@@ -175,7 +182,7 @@ function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
 
     setIsSubmitting(true);
@@ -238,7 +245,7 @@ function ContactForm() {
         </p>
         <Button
           onClick={() => setIsSuccess(false)}
-          className="bg-accent hover:bg-accent/90 text-background font-semibold"
+          className="bg-gold hover:bg-gold/90 text-background font-semibold shadow-none hover:shadow-none hover:translate-y-0"
         >
           Send Another Message
         </Button>
@@ -255,147 +262,151 @@ function ContactForm() {
         onSubmit={handleSubmit}
         className="bg-card-dark border border-white/5 rounded-2xl p-8 lg:p-12"
       >
-      <h2 className="text-2xl font-heading font-bold text-foreground mb-8">
-        Send Us a Message
-      </h2>
+        <h2 className="text-2xl font-heading font-bold text-foreground mb-8">
+          Send Us a Message
+        </h2>
 
-      <div className="space-y-6">
-        {/* Name & Email Row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Name */}
+        <div className="space-y-6">
+          {/* Name & Email Row */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Name */}
+            <div>
+              <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
+                Full Name <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="John Doe"
+                className={`w-full px-4 py-3 bg-background border ${errors.name ? "border-red-500" : "border-white/10"
+                  } rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-gold transition-colors`}
+              />
+              {errors.name && (
+                <p className="text-red-500 text-sm mt-1">{errors.name}</p>
+              )}
+            </div>
+
+            {/* Email */}
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
+                Email Address <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="john@example.com"
+                className={`w-full px-4 py-3 bg-background border ${errors.email ? "border-red-500" : "border-white/10"
+                  } rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-gold transition-colors`}
+              />
+              {errors.email && (
+                <p className="text-red-500 text-sm mt-1">{errors.email}</p>
+              )}
+            </div>
+          </div>
+
+          {/* Phone & Service Row */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Phone */}
+            <div>
+              <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
+                Phone Number
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="+91 1234567890"
+                className={`w-full px-4 py-3 bg-background border ${errors.phone ? "border-red-500" : "border-white/10"
+                  } rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-gold transition-colors`}
+              />
+              {errors.phone && (
+                <p className="text-red-500 text-sm mt-1">{errors.phone}</p>
+              )}
+            </div>
+
+            {/* Service */}
+            <div>
+              <label htmlFor="service" className="block text-sm font-medium text-foreground mb-2">
+                Service Interested In
+              </label>
+              <div className="relative">
+                <select
+                  id="service"
+                  name="service"
+                  value={formData.service}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 bg-background border border-white/10 rounded-lg text-foreground focus:outline-none focus:border-gold transition-colors appearance-none cursor-pointer pr-10"
+                >
+                  {serviceOptions.map((option) => (
+                    <option key={option.value} value={option.value} className="bg-[#050505] text-gold py-2" style={{ backgroundColor: '#050505', color: '#e5b941' }}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                {/* Custom Dropdown Arrow */}
+                <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                  <svg className="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Message */}
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-              Full Name <span className="text-red-500">*</span>
+            <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
+              Your Message <span className="text-red-500">*</span>
             </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value={formData.name}
+            <textarea
+              id="message"
+              name="message"
+              value={formData.message}
               onChange={handleChange}
-              placeholder="John Doe"
-              className={`w-full px-4 py-3 bg-background border ${
-                errors.name ? "border-red-500" : "border-white/10"
-              } rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent transition-colors`}
+              placeholder="Tell us about your project..."
+              rows={5}
+              className={`w-full px-4 py-3 bg-background border ${errors.message ? "border-red-500" : "border-white/10"
+                } rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-gold transition-colors resize-none`}
             />
-            {errors.name && (
-              <p className="text-red-500 text-sm mt-1">{errors.name}</p>
+            {errors.message && (
+              <p className="text-red-500 text-sm mt-1">{errors.message}</p>
             )}
           </div>
 
-          {/* Email */}
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-              Email Address <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="john@example.com"
-              className={`w-full px-4 py-3 bg-background border ${
-                errors.email ? "border-red-500" : "border-white/10"
-              } rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent transition-colors`}
-            />
-            {errors.email && (
-              <p className="text-red-500 text-sm mt-1">{errors.email}</p>
-            )}
-          </div>
-        </div>
-
-        {/* Phone & Service Row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Phone */}
-          <div>
-            <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
-              Phone Number
-            </label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              placeholder="+91 1234567890"
-              className={`w-full px-4 py-3 bg-background border ${
-                errors.phone ? "border-red-500" : "border-white/10"
-              } rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent transition-colors`}
-            />
-            {errors.phone && (
-              <p className="text-red-500 text-sm mt-1">{errors.phone}</p>
-            )}
-          </div>
-
-          {/* Service */}
-          <div>
-            <label htmlFor="service" className="block text-sm font-medium text-foreground mb-2">
-              Service Interested In
-            </label>
-            <select
-              id="service"
-              name="service"
-              value={formData.service}
-              onChange={handleChange}
-              className="w-full px-4 py-3 bg-background border border-white/10 rounded-lg text-foreground focus:outline-none focus:border-accent transition-colors appearance-none cursor-pointer"
-            >
-              {serviceOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Message */}
-        <div>
-          <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-            Your Message <span className="text-red-500">*</span>
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            value={formData.message}
-            onChange={handleChange}
-            placeholder="Tell us about your project..."
-            rows={5}
-            className={`w-full px-4 py-3 bg-background border ${
-              errors.message ? "border-red-500" : "border-white/10"
-            } rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent transition-colors resize-none`}
-          />
-          {errors.message && (
-            <p className="text-red-500 text-sm mt-1">{errors.message}</p>
+          {/* Submit Error */}
+          {submitError && (
+            <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-500 text-sm">
+              {submitError}
+            </div>
           )}
+
+          {/* Submit Button */}
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full bg-gold hover:bg-gold/90 text-background font-semibold py-4 h-auto text-base shadow-none hover:shadow-none hover:translate-y-0"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                Sending...
+              </>
+            ) : (
+              <>
+                <Send className="w-5 h-5 mr-2" />
+                Send Message
+              </>
+            )}
+          </Button>
         </div>
-
-        {/* Submit Error */}
-        {submitError && (
-          <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-500 text-sm">
-            {submitError}
-          </div>
-        )}
-
-        {/* Submit Button */}
-        <Button
-          type="submit"
-          disabled={isSubmitting}
-          className="w-full bg-accent hover:bg-accent/90 text-background font-semibold py-4 h-auto text-base"
-        >
-          {isSubmitting ? (
-            <>
-              <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-              Sending...
-            </>
-          ) : (
-            <>
-              <Send className="w-5 h-5 mr-2" />
-              Send Message
-            </>
-          )}
-        </Button>
-      </div>
       </form>
     </motion.div>
   );
@@ -408,30 +419,58 @@ function ContactForm() {
 function ContactInfo() {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, x: 20 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+    },
+  };
+
   return (
     <motion.div
       ref={ref}
       style={prefersReducedMotion ? {} : { opacity, y }}
       className="space-y-6"
     >
-      <div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+      >
         <h2 className="text-2xl font-heading font-bold text-foreground mb-4">
           Contact Information
         </h2>
         <p className="text-muted-foreground">
           Reach out through any of these channels. We typically respond within 24 hours.
         </p>
-      </div>
+      </motion.div>
 
-      <div className="space-y-4">
-        {contactInfo.map((info) => (
-          <div
+      <motion.div
+        className="space-y-4"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
+        {contactInfo.map((info, index) => (
+          <motion.div
             key={info.label}
-            className="flex items-start gap-4 p-4 bg-card-dark border border-white/5 rounded-xl hover:border-accent/30 transition-colors duration-300"
+            variants={itemVariants}
+            className="flex items-start gap-4 p-4 bg-card-dark rounded-xl hover:bg-card-dark/80 transition-colors duration-300"
           >
-            <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
-              <info.icon className="w-6 h-6 text-accent" />
-            </div>
+            <info.icon className="w-6 h-6 text-accent" />
             <div>
               <p className="text-sm text-muted-foreground mb-1">{info.label}</p>
               {info.href ? (
@@ -447,9 +486,9 @@ function ContactInfo() {
                 <p className="text-foreground font-medium">{info.value}</p>
               )}
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
 
       {/* Social Links */}
       <div className="pt-6 border-t border-white/10">
@@ -457,18 +496,51 @@ function ContactInfo() {
           Follow Us
         </h3>
         <div className="flex gap-3">
-          {Object.entries(siteConfig.social).map(([platform, url]) => (
-            <a
-              key={platform}
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 rounded-lg bg-card-dark border border-white/10 flex items-center justify-center hover:border-accent hover:bg-accent/10 transition-all duration-300"
-              aria-label={`Follow us on ${platform}`}
-            >
-              <ArrowUpRight className="w-4 h-4 text-muted-foreground" />
-            </a>
-          ))}
+          <a
+            href={siteConfig.social.twitter}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center hover:text-accent transition-colors duration-300"
+            aria-label="Follow us on Twitter"
+          >
+            <Twitter className="w-5 h-5 text-muted-foreground hover:text-accent" />
+          </a>
+          <a
+            href={siteConfig.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center hover:text-accent transition-colors duration-300"
+            aria-label="Follow us on LinkedIn"
+          >
+            <Linkedin className="w-5 h-5 text-muted-foreground hover:text-accent" />
+          </a>
+          <a
+            href={siteConfig.social.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center hover:text-accent transition-colors duration-300"
+            aria-label="Follow us on GitHub"
+          >
+            <Github className="w-5 h-5 text-muted-foreground hover:text-accent" />
+          </a>
+          <a
+            href={siteConfig.social.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center hover:text-accent transition-colors duration-300"
+            aria-label="Follow us on Facebook"
+          >
+            <Facebook className="w-5 h-5 text-muted-foreground hover:text-accent" />
+          </a>
+          <a
+            href={siteConfig.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center hover:text-accent transition-colors duration-300"
+            aria-label="Follow us on Instagram"
+          >
+            <Instagram className="w-5 h-5 text-muted-foreground hover:text-accent" />
+          </a>
         </div>
       </div>
     </motion.div>
@@ -483,14 +555,14 @@ export default function ContactPage() {
   return (
     <main>
       <ContactHero />
-      
+
       <Section background="secondary" spacing="lg">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
           {/* Form - Takes 3 columns */}
           <div className="lg:col-span-3">
             <ContactForm />
           </div>
-          
+
           {/* Info Sidebar - Takes 2 columns */}
           <div className="lg:col-span-2">
             <ContactInfo />

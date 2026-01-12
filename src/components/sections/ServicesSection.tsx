@@ -101,9 +101,9 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
       className="h-full"
     >
       <Link href={service.href} className="block h-full">
-        <div className="group h-full min-h-70 bg-card-dark rounded-2xl border border-white/5 transition-all duration-300 relative overflow-hidden">
-          {/* Animated Background Overlay (Center Sweep) */}
-          <div className="absolute inset-0 bg-gold z-0 transform scale-0 group-hover:scale-100 transition-transform duration-500 ease-out origin-center rounded-2xl" />
+        <div className={`group h-full min-h-70 bg-card-dark rounded-2xl border border-white/5 transition-all duration-300 relative overflow-hidden ${index === 0 ? 'first-card-active' : ''}`}>
+          {/* Animated Background Overlay (Center Sweep) - Active by default for first card */}
+          <div className={`absolute inset-0 bg-gold z-0 transform transition-transform duration-500 ease-out origin-center rounded-2xl ${index === 0 ? 'scale-100' : 'scale-0 group-hover:scale-100'}`} />
 
           {/* Card Number - Dark Square Box with rounded corners */}
           <div className="absolute top-0 right-0 w-16 h-16 bg-card-dark rounded-tr-2xl rounded-bl-2xl flex items-center justify-center z-10">
@@ -115,17 +115,17 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
           {/* Main Content Area */}
           <div className="relative z-10 h-full p-6 lg:p-8 flex flex-col rounded-2xl transition-all duration-300">
             {/* Title - fixed height for 2 lines */}
-            <h3 className="text-xl lg:text-2xl font-heading font-semibold text-foreground mb-4 mt-6 transition-colors duration-300 group-hover:text-black pr-12 min-h-14 lg:min-h-16">
+            <h3 className={`text-xl lg:text-2xl font-heading font-semibold mb-4 mt-6 transition-colors duration-300 pr-12 min-h-14 lg:min-h-16 ${index === 0 ? 'text-black' : 'text-foreground group-hover:text-black'}`}>
               {service.title}
             </h3>
 
             {/* Description */}
-            <p className="text-muted-foreground text-sm lg:text-base leading-relaxed grow mb-6 group-hover:text-black/80 transition-colors duration-300">
+            <p className={`text-sm lg:text-base leading-relaxed grow mb-6 transition-colors duration-300 ${index === 0 ? 'text-black/80' : 'text-muted-foreground group-hover:text-black/80'}`}>
               {service.description}
             </p>
 
             {/* Learn More Link */}
-            <div className="flex items-center gap-1 text-gold group-hover:text-black transition-colors duration-300 mt-auto">
+            <div className={`flex items-center gap-1 transition-colors duration-300 mt-auto ${index === 0 ? 'text-black' : 'text-gold group-hover:text-black'}`}>
               <span className="text-sm font-medium">Learn more</span>
               <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </div>

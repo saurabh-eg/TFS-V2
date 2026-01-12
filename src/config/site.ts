@@ -91,7 +91,6 @@ export const siteConfig = {
       ]
     },
     { label: "Blog", href: "/blog" },
-    { label: "Team", href: "/team" },
     { label: "Contact", href: "/contact" },
   ],
 
@@ -109,7 +108,6 @@ export const siteConfig = {
     ],
     company: [
       { label: "About Us", href: "/about" },
-      { label: "Our Team", href: "/team" },
       { label: "Careers", href: "/careers" },
       { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },

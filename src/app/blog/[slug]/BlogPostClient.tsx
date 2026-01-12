@@ -1,17 +1,17 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { 
-  Calendar, 
-  Clock, 
-  ArrowLeft, 
-  Share2, 
-  Twitter, 
-  Linkedin, 
-  Facebook, 
+import {
+  Calendar,
+  Clock,
+  ArrowLeft,
+  Share2,
+  Twitter,
+  Linkedin,
+  Facebook,
   User,
   Tag,
   ArrowRight
@@ -30,15 +30,20 @@ import type { BlogPostData } from "./page";
 function useScrollAnimation() {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   const { scrollYProgress } = useScroll({
-    target: ref,
+    target: isMounted ? ref : undefined,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
-  
+
   return { ref, opacity, y, prefersReducedMotion };
 }
 
@@ -58,7 +63,7 @@ function ArticleHeader({ post }: { post: BlogPostData }) {
         className="max-w-4xl mx-auto"
       >
         {/* Back Link */}
-        <Link 
+        <Link
           href="/blog"
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors mb-8"
         >
@@ -67,7 +72,7 @@ function ArticleHeader({ post }: { post: BlogPostData }) {
         </Link>
 
         {/* Category */}
-        <span className="inline-block px-4 py-1.5 bg-accent/10 text-accent text-sm font-medium rounded-full mb-6">
+        <span className="inline-block px-4 py-1.5  text-accent text-sm font-medium rounded-full mb-6">
           {post.categoryLabel}
         </span>
 
@@ -79,9 +84,7 @@ function ArticleHeader({ post }: { post: BlogPostData }) {
         {/* Meta */}
         <div className="flex flex-wrap items-center gap-6 text-muted-foreground mb-8">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center">
-              <User className="w-5 h-5 text-accent" />
-            </div>
+            <User className="w-5 h-5 text-accent" />
             <div>
               <p className="text-foreground font-medium">{post.author}</p>
               <p className="text-sm">{post.authorRole}</p>
@@ -121,7 +124,7 @@ function ArticleContent({ post }: { post: BlogPostData }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
 
   return (
-    <Section background="secondary" spacing="lg">
+    <Section background="secondary" spacing="none" className="pt-8 md:pt-12 pb-16">
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}
@@ -207,9 +210,7 @@ function AuthorSection({ post }: { post: BlogPostData }) {
       >
         <div className="bg-card-dark border border-white/5 rounded-2xl p-6 md:p-8">
           <div className="flex flex-col sm:flex-row items-start gap-6">
-            <div className="w-20 h-20 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
-              <User className="w-10 h-10 text-accent" />
-            </div>
+            <User className="w-10 h-10 text-accent flex-shrink-0" />
             <div>
               <p className="text-sm text-gold font-medium mb-1">Written by</p>
               <h3 className="text-xl font-heading font-bold text-foreground mb-1">

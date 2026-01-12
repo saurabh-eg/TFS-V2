@@ -74,7 +74,7 @@ export function Header() {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
           isScrolled
-            ? "bg-background/80 backdrop-blur-xl border-b border-white/5 py-3"
+            ? "bg-background/80 backdrop-blur-xl py-3"
             : "bg-transparent py-5"
         )}
       >
@@ -110,15 +110,6 @@ export function Header() {
 
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center gap-3">
-              {/* Search Button */}
-              <motion.button
-                className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-white/20 transition-colors"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                aria-label="Search"
-              >
-                <Search className="w-4 h-4" />
-              </motion.button>
 
               {/* Get Started Button - Arrow expands from left, arrow stays right */}
               <Link

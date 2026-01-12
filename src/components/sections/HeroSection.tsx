@@ -107,7 +107,7 @@ const socialIconVariants = {
 export function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(false);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -143,15 +143,18 @@ export function HeroSection() {
       className="relative min-h-screen overflow-hidden bg-background"
       aria-label="Hero section"
     >
-      {/* Background Image with Parallax */}
+      {/* Background Image with Parallax and Ken Burns Effect */}
       <AnimatePresence>
         <motion.div
           key={currentSlide}
           className="absolute inset-0"
-          initial={{ opacity: 0, zIndex: 1 }}
-          animate={{ opacity: 1, zIndex: 1 }}
-          exit={{ opacity: 1, zIndex: 0 }}
-          transition={{ duration: 1.5, ease: "easeInOut" }}
+          initial={{ opacity: 0, scale: 1.1 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 1.05 }}
+          transition={{
+            opacity: { duration: 1.5, ease: "easeInOut" },
+            scale: { duration: 6, ease: "easeOut" }
+          }}
         >
           <motion.div
             className="absolute inset-0 will-change-transform"
@@ -165,7 +168,7 @@ export function HeroSection() {
               className="object-cover object-center"
               priority
             />
-            {/* Solid Overlays - Removing gradients as requested */}
+            {/* Solid Overlays */}
             <div className="absolute inset-0 bg-background/60" />
             <div className="absolute inset-0 bg-background/40" />
             {/* Subtle noise texture */}
@@ -179,6 +182,37 @@ export function HeroSection() {
         </motion.div>
       </AnimatePresence>
 
+      {/* Floating Decorative Elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-10">
+        <motion.div
+          className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full bg-accent/5 blur-3xl"
+          animate={{
+            x: [0, 30, 0],
+            y: [0, -20, 0],
+            opacity: [0.3, 0.5, 0.3],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+        <motion.div
+          className="absolute bottom-1/3 left-1/4 w-48 h-48 rounded-full bg-gold/5 blur-3xl"
+          animate={{
+            x: [0, -20, 0],
+            y: [0, 30, 0],
+            opacity: [0.2, 0.4, 0.2],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2,
+          }}
+        />
+      </div>
+
 
 
       {/* Main Content Container */}
@@ -186,7 +220,7 @@ export function HeroSection() {
         <div className="flex-1 flex items-center">
           {/* Aligned with header: same container padding + matching left margin for logo alignment */}
           <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
-            <div className="max-w-5xl pt-36 md:pt-44 pb-40 md:pb-48">
+            <div className="max-w-5xl pt-28 md:pt-44 pb-32 md:pb-48">
               {/* Content with staggered animations */}
               <motion.div
                 variants={containerVariants}
@@ -225,43 +259,14 @@ export function HeroSection() {
                   </AnimatedButton>
                 </motion.div>
               </motion.div>
-
-              {/* Slider Navigation */}
-              <motion.div
-                className="flex items-center gap-3 mt-12 md:mt-16"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8 }}
-              >
-                <motion.button
-                  onClick={() => handleSlideChange("prev")}
-                  className="w-10 h-10 md:w-11 md:h-11 rounded-full border border-white/20 flex items-center justify-center text-foreground/70 hover:border-accent hover:text-accent transition-colors duration-200"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  aria-label="Previous slide"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </motion.button>
-                <motion.button
-                  onClick={() => handleSlideChange("next")}
-                  className="w-10 h-10 md:w-11 md:h-11 rounded-full border border-white/20 flex items-center justify-center text-foreground/70 hover:border-accent hover:text-accent transition-colors duration-200"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  aria-label="Next slide"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </motion.button>
-
-
-              </motion.div>
             </div>
           </div>
         </div>
 
-        {/* Feature Cards - Bottom Right */}
-        <div className="absolute bottom-44 left-0 right-0 z-20 hidden lg:block">
+        {/* Feature Cards - Mobile: Bottom stacked, Desktop: Bottom Right */}
+        <div className="absolute bottom-8 md:bottom-20 lg:bottom-24 left-0 right-0 z-20">
           <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
-            <div className="flex gap-4 justify-end">
+            <div className="flex flex-col md:flex-row gap-3 md:gap-4 justify-center lg:justify-end">
               {featureCards.map((card, index) => (
                 <motion.div
                   key={card.title}
@@ -272,22 +277,22 @@ export function HeroSection() {
                     duration: 0.8,
                     ease: [0.16, 1, 0.3, 1] as const,
                   }}
-                  className="group relative overflow-hidden w-64 lg:w-72 xl:w-80 p-5 lg:p-6 bg-background-darker rounded-2xl transition-all duration-300 border border-white/5"
+                  className={`group relative overflow-hidden max-w-xs md:max-w-none w-full md:w-64 lg:w-72 xl:w-80 p-4 md:p-5 lg:p-6 bg-background-darker/95 backdrop-blur-sm rounded-xl md:rounded-2xl transition-all duration-300 md:border md:border-white/10 ${index === 0 ? 'active-card' : ''}`}
                 >
-                  {/* Animated Background Overlay (Center Sweep) */}
-                  <div className="absolute inset-0 bg-gold z-0 transform scale-0 group-hover:scale-100 transition-transform duration-500 ease-out origin-center rounded-2xl" />
+                  {/* Animated Background Overlay (Center Sweep) - First card active on mobile */}
+                  <div className={`absolute inset-0 bg-gold z-0 transform transition-transform duration-500 ease-out origin-center rounded-xl md:rounded-2xl ${index === 0 ? 'scale-100 md:scale-0 md:group-hover:scale-100' : 'scale-0 group-hover:scale-100'}`} />
 
-                  <div className="relative z-10 flex items-start gap-4">
+                  <div className="relative z-10 flex items-center md:items-start gap-3 md:gap-4">
                     <div
-                      className="w-12 h-12 lg:w-14 lg:h-14 rounded-full bg-gold group-hover:bg-black flex items-center justify-center shrink-0 border border-gold group-hover:border-black transition-colors duration-300"
+                      className={`w-10 h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 rounded-full flex items-center justify-center shrink-0 transition-colors duration-300 ${index === 0 ? 'bg-black md:bg-gold md:group-hover:bg-black border-black md:border-gold md:group-hover:border-black' : 'bg-gold group-hover:bg-black border border-gold group-hover:border-black'}`}
                     >
-                      <card.icon className="w-5 h-5 lg:w-6 lg:h-6 text-black group-hover:text-gold transition-colors duration-300" strokeWidth={2} />
+                      <card.icon className={`w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6 transition-colors duration-300 ${index === 0 ? 'text-gold md:text-black md:group-hover:text-gold' : 'text-black group-hover:text-gold'}`} strokeWidth={2} />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-base lg:text-lg font-heading font-semibold text-white group-hover:text-black mb-1 transition-colors duration-300">
+                      <h3 className={`text-sm md:text-base lg:text-lg font-heading font-semibold mb-0.5 md:mb-1 transition-colors duration-300 ${index === 0 ? 'text-black md:text-white md:group-hover:text-black' : 'text-white group-hover:text-black'}`}>
                         {card.title}
                       </h3>
-                      <p className="text-sm text-gray-400 group-hover:text-black/80 leading-relaxed line-clamp-2 transition-colors duration-300">
+                      <p className={`text-xs md:text-sm leading-relaxed line-clamp-2 transition-colors duration-300 ${index === 0 ? 'text-black/80 md:text-gray-400 md:group-hover:text-black/80' : 'text-gray-400 group-hover:text-black/80'}`}>
                         {card.description}
                       </p>
                     </div>

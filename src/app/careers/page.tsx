@@ -223,15 +223,15 @@ export default function CareersPage() {
                             >
                                 <Link
                                     href={`/careers/${job.id}`}
-                                    className="group block bg-[#0a0a0a] hover:bg-[#0f0f0f] border border-[#282926] hover:border-[#EB7416]/50 rounded-xl p-6 transition-all duration-300"
+                                    className="group block bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#e5b941]/30 rounded-xl p-6 transition-all duration-300"
                                 >
                                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                                         <div className="flex-1 min-w-0">
                                             <div className="flex items-center gap-3 mb-2">
-                                                <h3 className="text-lg font-semibold text-white truncate group-hover:text-[#EB7416] transition-colors">
+                                                <h3 className="text-lg font-semibold text-white truncate group-hover:text-[#e5b941] transition-colors">
                                                     {job.title}
                                                 </h3>
-                                                <span className="shrink-0 text-xs text-[#e5b941] bg-[#e5b941]/10 px-2.5 py-1 rounded-full font-medium">
+                                                <span className="shrink-0 text-xs text-[#e5b941] bg-[#e5b941]/10 px-2.5 py-1 rounded-full font-medium border border-[#e5b941]/20">
                                                     {job.department}
                                                 </span>
                                             </div>
@@ -250,7 +250,7 @@ export default function CareersPage() {
                                                 </span>
                                             </div>
                                         </div>
-                                        <ArrowUpRight className="w-5 h-5 text-[#999996] group-hover:text-[#EB7416] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                                        <ArrowUpRight className="w-5 h-5 text-[#999996] group-hover:text-[#e5b941] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                                     </div>
                                 </Link>
                             </motion.div>

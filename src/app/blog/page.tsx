@@ -137,15 +137,15 @@ const blogPosts = [
 function useScrollAnimation() {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
-  
+
   return { ref, opacity, y, prefersReducedMotion };
 }
 
@@ -155,9 +155,9 @@ function useScrollAnimation() {
 
 function BlogHero() {
   const prefersReducedMotion = useReducedMotion();
-  
+
   return (
-    <Section background="default" spacing="lg" className="pt-32 md:pt-40">
+    <Section background="default" spacing="none" className="pt-32 md:pt-40 pb-8 md:pb-12">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
@@ -172,7 +172,7 @@ function BlogHero() {
           <span className="text-accent">News</span>
         </h1>
         <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
-          Stay updated with the latest trends, insights, and best practices in 
+          Stay updated with the latest trends, insights, and best practices in
           technology, development, and digital transformation.
         </p>
       </motion.div>
@@ -181,72 +181,141 @@ function BlogHero() {
 }
 
 // ===========================================
-// Featured Post Section
+// Featured Post Section (Matching Homepage UI)
 // ===========================================
 
-function FeaturedPost() {
-  const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-  const featuredPost = blogPosts.find((post) => post.featured);
-  
+function FeaturedBlogCard({ post }: { post: typeof blogPosts[0] }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "start 0.6"],
+  });
+
+  const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [80, 0]);
+
+  return (
+    <motion.article
+      ref={cardRef}
+      style={prefersReducedMotion ? {} : { opacity, y }}
+      className="group bg-card-dark rounded-2xl overflow-hidden flex flex-col"
+    >
+      {/* Image */}
+      <Link href={`/blog/${post.slug}`} className="block relative h-70 overflow-hidden">
+        <Image
+          src={post.image}
+          alt={post.title}
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        {/* Category Badge */}
+        <span className="absolute top-4 left-4 z-20 px-3 py-1 bg-gold text-background text-xs font-medium rounded-full">
+          {post.categoryLabel}
+        </span>
+      </Link>
+
+      {/* Content */}
+      <div className="p-6 flex flex-col flex-1">
+        {/* Meta */}
+        <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
+          <span className="px-3 py-1 bg-gold text-background text-xs font-medium rounded-full">
+            {post.categoryLabel}
+          </span>
+          <span>By {post.author}</span>
+        </div>
+
+        {/* Title */}
+        <h3 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-3 group-hover:text-gold transition-colors duration-300">
+          <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+        </h3>
+
+        {/* Excerpt */}
+        <p className="text-sm text-muted-foreground line-clamp-2">
+          {post.excerpt}
+        </p>
+      </div>
+    </motion.article>
+  );
+}
+
+function SmallBlogCard({ post, index }: { post: typeof blogPosts[0]; index: number }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "start 0.7"],
+  });
+
+  const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
+
+  return (
+    <motion.article
+      ref={cardRef}
+      style={prefersReducedMotion ? {} : { opacity, y }}
+      className="group flex gap-5 bg-card-dark rounded-2xl p-5 hover:bg-card-dark/80 transition-colors duration-300"
+    >
+      {/* Image */}
+      <Link href={`/blog/${post.slug}`} className="block relative w-32 h-28 shrink-0 rounded-xl overflow-hidden">
+        <Image
+          src={post.image}
+          alt={post.title}
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </Link>
+
+      {/* Content */}
+      <div className="flex flex-col justify-center">
+        {/* Meta */}
+        <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
+          <span className="px-2 py-0.5 bg-gold text-background text-xs font-medium rounded-full">
+            {post.categoryLabel}
+          </span>
+          <span>By {post.author}</span>
+        </div>
+
+        {/* Title */}
+        <h3 className="text-base font-heading font-semibold text-foreground mb-2 line-clamp-2 group-hover:text-gold transition-colors duration-300">
+          <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+        </h3>
+
+        {/* Read More Link */}
+        <Link
+          href={`/blog/${post.slug}`}
+          className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:text-gold transition-colors duration-300"
+        >
+          Read More
+          <ArrowRight className="w-4 h-4" />
+        </Link>
+      </div>
+    </motion.article>
+  );
+}
+
+function FeaturedPostSection() {
+  const featuredPost = blogPosts.find((post) => post.featured) || blogPosts[0];
+  const smallPosts = blogPosts.filter(p => p !== featuredPost).slice(0, 3);
+
   if (!featuredPost) return null;
 
   return (
     <Section background="secondary" spacing="md">
-      <motion.div
-        ref={ref}
-        style={prefersReducedMotion ? {} : { opacity, y }}
-      >
-        <Link href={`/blog/${featuredPost.slug}`} className="block">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 bg-card-dark border border-white/5 rounded-2xl overflow-hidden group">
-            {/* Image */}
-            <div className="relative aspect-[16/10] lg:aspect-auto overflow-hidden">
-              <Image
-                src={featuredPost.image}
-                alt={featuredPost.title}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute top-4 left-4">
-                <span className="px-3 py-1.5 bg-gold text-background text-xs font-semibold rounded-full uppercase tracking-wider">
-                  Featured
-                </span>
-              </div>
-            </div>
+      {/* Blog Grid - Featured Left, 3 Small Right */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+        {/* Featured Post - Left */}
+        <FeaturedBlogCard post={featuredPost} />
 
-            {/* Content */}
-            <div className="p-6 lg:p-10 flex flex-col justify-center">
-              <span className="inline-block px-3 py-1 bg-accent/10 text-accent text-sm font-medium rounded-full w-fit mb-4">
-                {featuredPost.categoryLabel}
-              </span>
-              <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4 group-hover:text-accent transition-colors">
-                {featuredPost.title}
-              </h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
-                {featuredPost.excerpt}
-              </p>
-              
-              <div className="flex items-center gap-4 text-sm text-muted-foreground mb-6">
-                <span className="flex items-center gap-1">
-                  <Calendar className="w-4 h-4" />
-                  {featuredPost.date}
-                </span>
-                <span className="flex items-center gap-1">
-                  <Clock className="w-4 h-4" />
-                  {featuredPost.readTime}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center">
-                  <User className="w-5 h-5 text-accent" />
-                </div>
-                <span className="text-foreground font-medium">{featuredPost.author}</span>
-              </div>
-            </div>
-          </div>
-        </Link>
-      </motion.div>
+        {/* Small Posts - Right */}
+        <div className="flex flex-col gap-4">
+          {smallPosts.map((post, index) => (
+            <SmallBlogCard key={post.slug} post={post} index={index} />
+          ))}
+        </div>
+      </div>
     </Section>
   );
 }
@@ -255,25 +324,24 @@ function FeaturedPost() {
 // Filter Section
 // ===========================================
 
-function FilterSection({ 
-  activeFilter, 
-  onFilterChange 
-}: { 
-  activeFilter: string; 
+function FilterSection({
+  activeFilter,
+  onFilterChange
+}: {
+  activeFilter: string;
   onFilterChange: (filter: string) => void;
 }) {
   return (
     <Section background="default" spacing="sm" className="py-6 md:py-8">
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="flex flex-nowrap overflow-x-auto md:flex-wrap md:justify-center justify-start gap-3 pb-4 md:pb-0 px-4 md:px-0 -mx-4 md:mx-0 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         {categories.map((category) => (
           <button
             key={category.value}
             onClick={() => onFilterChange(category.value)}
-            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-              activeFilter === category.value
-                ? "bg-accent text-background"
-                : "bg-card-dark border border-white/10 text-muted-foreground hover:border-accent/50 hover:text-foreground"
-            }`}
+            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap flex-shrink-0 snap-start ${activeFilter === category.value
+              ? "bg-accent text-background"
+              : "bg-card-dark border border-white/10 text-muted-foreground hover:bg-white/5 hover:text-foreground"
+              }`}
           >
             {category.label}
           </button>
@@ -295,12 +363,12 @@ interface BlogCardProps {
 function BlogCard({ post, index }: BlogCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  
+
   const { scrollYProgress } = useScroll({
     target: cardRef,
     offset: ["start end", "start 0.7"],
   });
-  
+
   const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
 
@@ -343,9 +411,7 @@ function BlogCard({ post, index }: BlogCardProps) {
 
             <div className="flex items-center justify-between text-sm text-muted-foreground pt-4 border-t border-white/5">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center">
-                  <User className="w-4 h-4 text-accent" />
-                </div>
+                <User className="w-4 h-4 text-accent" />
                 <span>{post.author}</span>
               </div>
               <span>{post.date}</span>
@@ -363,8 +429,8 @@ function BlogCard({ post, index }: BlogCardProps) {
 
 function BlogGrid({ filter }: { filter: string }) {
   const nonFeaturedPosts = blogPosts.filter((post) => !post.featured);
-  const filteredPosts = filter === "all" 
-    ? nonFeaturedPosts 
+  const filteredPosts = filter === "all"
+    ? nonFeaturedPosts
     : nonFeaturedPosts.filter((post) => post.category === filter);
 
   return (
@@ -391,7 +457,7 @@ function BlogGrid({ filter }: { filter: string }) {
 function NewsletterSection() {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
   const [email, setEmail] = useState("");
-  
+
   return (
     <Section background="secondary" spacing="lg">
       <motion.div
@@ -408,7 +474,7 @@ function NewsletterSection() {
         <p className="text-muted-foreground mb-8">
           Get the latest insights, tutorials, and news delivered straight to your inbox.
         </p>
-        
+
         <form className="flex flex-col sm:flex-row gap-4">
           <input
             type="email"
@@ -439,7 +505,7 @@ export default function BlogPage() {
   return (
     <main>
       <BlogHero />
-      <FeaturedPost />
+      <FeaturedPostSection />
       <FilterSection activeFilter={activeFilter} onFilterChange={setActiveFilter} />
       <BlogGrid filter={activeFilter} />
       <NewsletterSection />

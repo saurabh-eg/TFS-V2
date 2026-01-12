@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import {
   AboutSection,
-  TeamSection,
   TestimonialsSection,
   CTASection,
   FAQSection,
@@ -119,7 +118,6 @@ export default function AboutPage() {
       <TextMarquee items={servicesList} speed={25} />
       <AboutSection />
       <StatsSection />
-      <TeamSection />
       <TestimonialsSection />
       <FAQSection />
       <CTASection />
