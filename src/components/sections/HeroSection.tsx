@@ -265,7 +265,7 @@ export function HeroSection() {
 
         {/* Feature Cards - Mobile: Bottom stacked, Desktop: Bottom Right */}
         <div className="absolute bottom-8 md:bottom-20 lg:bottom-24 left-0 right-0 z-20">
-          <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
+          <div className="w-full max-w-330 mx-auto px-4 sm:px-6 md:px-12 xl:px-16">
             <div className="flex flex-col md:flex-row gap-3 md:gap-4 justify-center lg:justify-end">
               {featureCards.map((card, index) => (
                 <motion.div
