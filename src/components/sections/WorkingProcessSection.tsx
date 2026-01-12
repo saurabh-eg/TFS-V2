@@ -96,9 +96,9 @@ function ProcessStep({ step, index, prefersReducedMotion, isActive }: ProcessSte
             <motion.div
                 className="shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-bold text-sm z-10 border-2"
                 animate={{
-                    backgroundColor: isFilled ? "var(--color-accent)" : "transparent",
-                    borderColor: isFilled ? "var(--color-accent)" : "rgba(255,255,255,0.2)",
-                    color: isFilled ? "#050505" : "#f6f7f7",
+                    backgroundColor: isFilled ? "#e5b941" : "transparent",
+                    borderColor: isFilled ? "#e5b941" : "rgba(229,185,65,0.2)",
+                    color: isFilled ? "#000000" : "#e5b941",
                 }}
                 transition={{
                     duration: 0.5,
@@ -295,18 +295,18 @@ export function WorkingProcessSection() {
                     className="relative lg:col-span-7 pt-8 lg:pt-16"
                 >
                     {/* Vertical Connecting Line - from top of first card to bottom of last card */}
-                    <div className="absolute left-6 top-16 bottom-0 w-0.5 hidden md:block overflow-hidden">
+                    <div className="absolute left-6 top-16 bottom-0 w-0.5 block overflow-hidden">
                         {/* Background dashed line */}
                         <div
                             className="absolute inset-0 opacity-30"
                             style={{
                                 background:
-                                    "repeating-linear-gradient(to bottom, rgba(255,255,255,0.3) 0, rgba(255,255,255,0.3) 8px, transparent 8px, transparent 16px)",
+                                    "repeating-linear-gradient(to bottom, rgba(229,185,65,0.3) 0, rgba(229,185,65,0.3) 8px, transparent 8px, transparent 16px)",
                             }}
                         />
                         {/* Animated fill line */}
                         <motion.div
-                            className="absolute top-0 left-0 w-full bg-accent origin-top"
+                            className="absolute top-0 left-0 w-full bg-gold origin-top"
                             style={{
                                 height: lineHeight,
                             }}

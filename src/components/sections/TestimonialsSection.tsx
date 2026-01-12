@@ -108,7 +108,6 @@ export function TestimonialsSection() {
     <Section
       id="testimonials"
       spacing="sm"
-      className="sticky top-0 z-0 min-h-screen flex flex-col justify-center"
     >
       {/* Header Row */}
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-12 lg:mb-16">

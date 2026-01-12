@@ -199,14 +199,14 @@ function FilterSection({
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}
-        className="flex flex-wrap justify-center gap-3"
+        className="flex flex-nowrap overflow-x-auto md:flex-wrap md:justify-center justify-start gap-3 pb-4 md:pb-0 px-4 md:px-0 -mx-4 md:mx-0 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
       >
         {categories.map((category) => (
           <button
             key={category.value}
             onClick={() => onFilterChange(category.value)}
-            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${activeFilter === category.value
-              ? "bg-accent text-background"
+            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap flex-shrink-0 snap-center ${activeFilter === category.value
+              ? "bg-accent text-background shadow-lg shadow-accent/20"
               : "bg-card-dark border border-white/10 text-muted-foreground hover:text-foreground hover:bg-white/5"
               }`}
           >
@@ -380,7 +380,7 @@ function ProjectsGrid({ filter }: { filter: string }) {
     : projects.filter(p => p.category === filter);
 
   return (
-    <Section background="secondary" spacing="lg">
+    <Section background="secondary" spacing="none" className="pb-10 pt-8">
       <AnimatePresence mode="wait">
         <motion.div
           key={filter}
@@ -413,7 +413,7 @@ function ProjectsCTA() {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
 
   return (
-    <Section background="default" spacing="lg">
+    <Section background="default" spacing="none" className="pt-0 pb-20">
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}

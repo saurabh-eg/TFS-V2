@@ -31,10 +31,10 @@ const iconButtonVariants = {
 } satisfies Variants;
 
 const imageVariants = {
-  rest: { scale: 1 },
+  rest: { scale: 1, transition: { duration: 0.5, ease: "easeInOut" as const } },
   hover: {
-    scale: 1.08,
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
+    scale: 1.1,
+    transition: { duration: 0.8, ease: "easeOut" as const },
   },
 } satisfies Variants;
 
@@ -160,7 +160,7 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
           <Card
             variant="interactive"
             padding="none"
-            className="overflow-hidden h-full flex flex-col group"
+            className="overflow-hidden h-full flex flex-col group shadow-lg hover:shadow-2xl transition-all duration-500 bg-card-dark/40"
           >
             {/* Project Image */}
             <CardImage aspectRatio="video" className="relative overflow-hidden">

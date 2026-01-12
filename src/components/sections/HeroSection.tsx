@@ -107,7 +107,7 @@ const socialIconVariants = {
 export function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -128,13 +128,11 @@ export function HeroSection() {
   }, [isAutoPlaying, prefersReducedMotion]);
 
   const handleSlideChange = useCallback((direction: "next" | "prev") => {
-    setIsAutoPlaying(false);
+    // setIsAutoPlaying(false); // No need to pause as it's default false now
     setCurrentSlide((prev) => {
       if (direction === "next") return (prev + 1) % heroSlides.length;
       return (prev - 1 + heroSlides.length) % heroSlides.length;
     });
-    // Resume auto-play after 10 seconds
-    setTimeout(() => setIsAutoPlaying(true), 10000);
   }, []);
 
   const currentHero = heroSlides[currentSlide];
@@ -150,9 +148,9 @@ export function HeroSection() {
         <motion.div
           key={currentSlide}
           className="absolute inset-0"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          initial={{ opacity: 0, zIndex: 1 }}
+          animate={{ opacity: 1, zIndex: 1 }}
+          exit={{ opacity: 1, zIndex: 0 }}
           transition={{ duration: 1.5, ease: "easeInOut" }}
         >
           <motion.div
