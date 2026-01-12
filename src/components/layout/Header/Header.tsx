@@ -238,12 +238,12 @@ function NavItem({
               transition={{ duration: 0.2 }}
               className="absolute top-full left-0 pt-2"
             >
-              <div className="bg-[#0a0a0a] rounded-xl p-2 min-w-[260px] shadow-2xl">
+              <div className="bg-[#0a0a0a] rounded-lg p-1 min-w-[180px] max-h-[280px] overflow-y-auto overscroll-contain shadow-2xl [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                 {item.children?.map((child) => (
                   <Link
                     key={child.href}
                     href={child.href}
-                    className="block px-4 py-3 text-base text-[#999996] hover:text-white hover:bg-white/5 rounded-lg transition-all duration-300 hover:pl-6"
+                    className="block px-3 py-1.5 text-xs text-[#999996] hover:text-white hover:bg-white/5 rounded-md transition-all duration-200"
                   >
                     {child.label}
                   </Link>

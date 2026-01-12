@@ -487,6 +487,166 @@ const servicesData = {
       },
     ],
   },
+  "seo-digital-marketing": {
+    slug: "seo-digital-marketing",
+    title: "SEO & Digital Marketing",
+    subtitle: "Grow Your Online Presence",
+    description: "Drive organic traffic, increase brand visibility, and convert visitors into customers with our data-driven SEO and digital marketing strategies. From keyword research to content marketing, we help you dominate search rankings.",
+    heroImage: "/images/services/seo-digital-marketing.png",
+    features: [
+      {
+        title: "SEO Optimization",
+        description: "On-page and off-page optimization to improve search engine rankings.",
+      },
+      {
+        title: "Content Marketing",
+        description: "Engaging content that attracts, educates, and converts your audience.",
+      },
+      {
+        title: "Social Media Marketing",
+        description: "Build brand awareness and engagement across social platforms.",
+      },
+      {
+        title: "PPC Advertising",
+        description: "Targeted paid campaigns on Google and social media for quick results.",
+      },
+      {
+        title: "Email Marketing",
+        description: "Nurture leads and retain customers with personalized email campaigns.",
+      },
+      {
+        title: "Analytics & Reporting",
+        description: "Track performance with detailed reports and actionable insights.",
+      },
+    ],
+    technologies: ["Google Analytics", "SEMrush", "Ahrefs", "Google Ads", "Meta Ads", "Mailchimp", "HubSpot", "Hootsuite"],
+    process: [
+      {
+        step: "01",
+        title: "Audit",
+        description: "Analyze your current online presence and identify opportunities.",
+      },
+      {
+        step: "02",
+        title: "Strategy",
+        description: "Develop a customized marketing plan aligned with your goals.",
+      },
+      {
+        step: "03",
+        title: "Keyword Research",
+        description: "Identify high-value keywords your customers are searching for.",
+      },
+      {
+        step: "04",
+        title: "Content Creation",
+        description: "Create optimized content that ranks and converts.",
+      },
+      {
+        step: "05",
+        title: "Promotion",
+        description: "Distribute content and run campaigns across channels.",
+      },
+      {
+        step: "06",
+        title: "Optimize",
+        description: "Continuously improve based on performance data.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How long does SEO take to show results?",
+        answer: "SEO is a long-term strategy. You can expect to see initial improvements in 3-6 months, with significant results in 6-12 months depending on competition.",
+      },
+      {
+        question: "Do you guarantee first page rankings?",
+        answer: "We don't guarantee specific rankings as search algorithms change constantly. However, we consistently improve rankings and traffic for our clients.",
+      },
+      {
+        question: "What's included in your monthly reports?",
+        answer: "Our reports include traffic analytics, keyword rankings, conversion metrics, campaign performance, and recommendations for improvement.",
+      },
+    ],
+  },
+  "data-analytics": {
+    slug: "data-analytics",
+    title: "Data Analytics",
+    subtitle: "Data-Driven Decisions",
+    description: "Transform raw data into actionable business insights. We build custom dashboards, implement analytics solutions, and help you make smarter decisions backed by real data.",
+    heroImage: "/images/services/data-analytics.png",
+    features: [
+      {
+        title: "Custom Dashboards",
+        description: "Interactive dashboards tailored to your KPIs and business needs.",
+      },
+      {
+        title: "Data Visualization",
+        description: "Clear charts and graphs that make complex data easy to understand.",
+      },
+      {
+        title: "Business Intelligence",
+        description: "BI solutions that uncover trends and opportunities in your data.",
+      },
+      {
+        title: "Predictive Analytics",
+        description: "Forecast future trends and outcomes using historical data.",
+      },
+      {
+        title: "Data Integration",
+        description: "Connect all your data sources into a single unified view.",
+      },
+      {
+        title: "Real-time Analytics",
+        description: "Monitor metrics in real-time for instant decision making.",
+      },
+    ],
+    technologies: ["Power BI", "Tableau", "Google Data Studio", "Python", "SQL", "BigQuery", "Snowflake", "Apache Spark"],
+    process: [
+      {
+        step: "01",
+        title: "Discovery",
+        description: "Understand your data sources and business objectives.",
+      },
+      {
+        step: "02",
+        title: "Data Audit",
+        description: "Assess data quality and identify gaps in your data strategy.",
+      },
+      {
+        step: "03",
+        title: "Architecture",
+        description: "Design a scalable data architecture for your needs.",
+      },
+      {
+        step: "04",
+        title: "Implementation",
+        description: "Build dashboards and integrate your data sources.",
+      },
+      {
+        step: "05",
+        title: "Training",
+        description: "Train your team to use and maintain the analytics tools.",
+      },
+      {
+        step: "06",
+        title: "Support",
+        description: "Ongoing support and enhancements as your needs evolve.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What data sources can you connect?",
+        answer: "We can connect virtually any data source including databases, APIs, spreadsheets, CRMs, ERPs, and cloud services.",
+      },
+      {
+        question: "Do we need a data warehouse?",
+        answer: "It depends on your data volume and complexity. We'll recommend the right solution during our discovery phase.",
+      },
+      {
+        question: "Can you help with data cleanup?",
+        answer: "Yes, data preparation and cleanup is often part of our projects. Clean data is essential for accurate insights.",
+      },
+    ],
+  },
 };
 
 // ===========================================
@@ -509,20 +669,20 @@ export async function generateStaticParams() {
 // Generate Metadata
 // ===========================================
 
-export async function generateMetadata({ 
-  params 
-}: { 
-  params: Promise<{ slug: string }> 
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params;
   const service = servicesData[slug as ServiceSlug];
-  
+
   if (!service) {
     return {
       title: "Service Not Found",
     };
   }
-  
+
   return {
     title: service.title,
     description: service.description,
@@ -538,17 +698,17 @@ export async function generateMetadata({
 // Page Component
 // ===========================================
 
-export default async function ServiceDetailPage({ 
-  params 
-}: { 
-  params: Promise<{ slug: string }> 
+export default async function ServiceDetailPage({
+  params
+}: {
+  params: Promise<{ slug: string }>
 }) {
   const { slug } = await params;
   const service = servicesData[slug as ServiceSlug];
-  
+
   if (!service) {
     notFound();
   }
-  
+
   return <ServiceDetailClient service={service} />;
 }

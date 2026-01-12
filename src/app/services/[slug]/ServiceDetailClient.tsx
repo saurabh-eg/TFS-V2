@@ -90,73 +90,85 @@ function useScrollAnimation() {
 }
 
 // ===========================================
-// Hero Section
+// Hero Section - Premium Design
 // ===========================================
 
 function ServiceHero({ service }: { service: ServiceData }) {
   const prefersReducedMotion = useReducedMotion();
-  const IconComponent = iconMap[service.slug] || Code2;
+
+  // Split subtitle into words for staggered animation
+  const titleWords = service.subtitle.split(" ");
 
   return (
-    <Section background="default" spacing="lg" className="pt-32 md:pt-40">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-        {/* Content */}
+    <Section background="default" spacing="lg" className="pt-32 md:pt-40 pb-16 md:pb-24">
+      <div className="max-w-5xl">
+        {/* Back Link */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0.1 : 0.8, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
         >
-          {/* Back Link */}
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-accent transition-colors mb-6"
+            className="inline-flex items-center gap-2 text-white/50 hover:text-gold transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
-            All Services
+            <span className="text-sm">All Services</span>
           </Link>
-
-          {/* Icon */}
-          <div className="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
-            <IconComponent className="w-8 h-8 text-accent" />
-          </div>
-
-          <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-            {service.title}
-          </span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
-            {service.subtitle}
-          </h1>
-          <p className="text-muted-foreground text-lg md:text-xl leading-relaxed mb-8">
-            {service.description}
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <AnimatedButton href="/contact" size="md">
-              Get Started
-            </AnimatedButton>
-            <AnimatedButton href="#process" size="md" variant="outline">
-              Our Process
-            </AnimatedButton>
-          </div>
         </motion.div>
 
-        {/* Image */}
-        <motion.div
-          initial={{ opacity: 0, x: 60 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0.1 : 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative"
+        {/* Service Label */}
+        <motion.span
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="inline-block text-gold text-sm font-medium tracking-wider uppercase mb-6"
         >
-          <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-card-dark">
-            <Image
-              src={service.heroImage}
-              alt={service.title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-              priority
-            />
-            <div className="absolute inset-0 bg-background/60" />
-          </div>
+          {service.title}
+        </motion.span>
+
+        {/* Animated Title - Word by Word */}
+        <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold leading-[1.1] mb-8">
+          {titleWords.map((word, i) => (
+            <motion.span
+              key={i}
+              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{
+                duration: prefersReducedMotion ? 0.1 : 0.6,
+                delay: prefersReducedMotion ? 0 : 0.15 + i * 0.08,
+                ease: [0.16, 1, 0.3, 1]
+              }}
+              className="inline-block mr-3 md:mr-4 text-white"
+            >
+              {word}
+            </motion.span>
+          ))}
+        </h1>
+
+        {/* Description */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="text-white/60 text-lg md:text-xl leading-relaxed max-w-3xl mb-10"
+        >
+          {service.description}
+        </motion.p>
+
+        {/* Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+          className="flex flex-wrap gap-4"
+        >
+          <AnimatedButton href="/contact" size="md">
+            Get Started
+          </AnimatedButton>
+          <AnimatedButton href="#process" size="md" variant="outline">
+            Our Process
+          </AnimatedButton>
         </motion.div>
       </div>
     </Section>
@@ -171,7 +183,7 @@ function FeaturesSection({ features }: { features: ServiceFeature[] }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
 
   return (
-    <Section background="secondary" spacing="lg">
+    <Section background="secondary" spacing="none" className="pb-16 md:pb-24">
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}
@@ -212,17 +224,20 @@ function FeatureCard({ feature, index }: { feature: ServiceFeature; index: numbe
       style={prefersReducedMotion ? {} : { opacity, y }}
       className="group relative bg-transparent rounded-2xl p-8 overflow-hidden transition-all duration-300 hover:scale-[1.02]"
     >
-      {/* Gold background sweep on hover */}
-      <span className="absolute inset-0 bg-gold scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-out origin-top rounded-2xl" />
+      {/* Gold background - first card has default hover, others sweep on hover */}
+      <span className={`absolute inset-0 bg-gold rounded-2xl transition-transform duration-500 ease-out origin-bottom ${index === 0 ? 'scale-y-100' : 'scale-y-0 group-hover:scale-y-100'
+        }`} />
 
       <div className="relative z-10">
-        <div className="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center mb-5 group-hover:bg-black/20 transition-colors duration-300">
-          <CheckCircle2 className="w-6 h-6 text-gold group-hover:text-black transition-colors duration-300" />
-        </div>
-        <h3 className="text-xl font-heading font-semibold text-white mb-3 group-hover:text-black transition-colors duration-300">
+        {/* Checkmark Icon - simple, no border */}
+        <CheckCircle2 className={`w-8 h-8 mb-5 transition-colors duration-300 ${index === 0 ? 'text-black' : 'text-gold group-hover:text-black'
+          }`} />
+        <h3 className={`text-xl font-heading font-semibold mb-3 transition-colors duration-300 ${index === 0 ? 'text-black' : 'text-white group-hover:text-black'
+          }`}>
           {feature.title}
         </h3>
-        <p className="text-white/70 leading-relaxed group-hover:text-black/70 transition-colors duration-300">{feature.description}</p>
+        <p className={`leading-relaxed transition-colors duration-300 ${index === 0 ? 'text-black/70' : 'text-white/70 group-hover:text-black/70'
+          }`}>{feature.description}</p>
       </div>
     </motion.div>
   );
@@ -243,10 +258,10 @@ function TechnologiesSection({ technologies }: { technologies: string[] }) {
         className="text-center"
       >
         <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-          // Technologies We Use
+          Technologies We Use
         </span>
         <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-10">
-          Built With Modern <span className="text-accent">Tech Stack</span>
+          Built With Modern <span className="text-gold">Tech Stack</span>
         </h2>
 
         <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
@@ -257,7 +272,7 @@ function TechnologiesSection({ technologies }: { technologies: string[] }) {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.05, duration: 0.4 }}
-              className="px-5 py-2.5 bg-card-dark border border-white/10 rounded-full text-foreground font-medium hover:border-accent/50 hover:bg-accent/5 transition-all duration-300"
+              className="px-5 py-2.5 bg-transparent border border-gold/30 rounded-full text-white font-medium hover:bg-gold hover:text-black hover:border-gold transition-all duration-300 cursor-default"
             >
               {tech}
             </motion.span>
@@ -283,10 +298,10 @@ function ProcessSection({ process }: { process: ProcessStep[] }) {
         className="text-center mb-12 lg:mb-16"
       >
         <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-          // How We Work
+          How We Work
         </span>
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
-          Our <span className="text-accent">Process</span>
+          Our <span className="text-gold">Process</span>
         </h2>
       </motion.div>
 
@@ -315,18 +330,23 @@ function ProcessCard({ step, index }: { step: ProcessStep; index: number }) {
     <motion.div
       ref={cardRef}
       style={prefersReducedMotion ? {} : { opacity, y }}
-      className="relative bg-card-dark border border-white/5 rounded-2xl p-8"
+      className="group relative bg-transparent rounded-2xl p-8 overflow-hidden transition-all duration-300 hover:scale-[1.02]"
     >
-      <span className="absolute top-6 right-6 text-5xl font-bold text-white/5">
-        {step.step}
-      </span>
-      <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-background font-bold text-sm mb-5">
-        {step.step}
+      {/* Gold background sweep on hover */}
+      <span className="absolute inset-0 bg-gold scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-out origin-top rounded-2xl" />
+
+      <div className="relative z-10">
+        <span className="absolute top-0 right-0 text-5xl font-bold text-white/5 group-hover:text-black/10 transition-colors duration-300">
+          {step.step}
+        </span>
+        <div className="w-10 h-10 rounded-full bg-gold flex items-center justify-center text-black font-bold text-sm mb-5 group-hover:bg-black group-hover:text-white transition-all duration-300">
+          {step.step}
+        </div>
+        <h3 className="text-xl font-heading font-semibold text-white mb-3 group-hover:text-black transition-colors duration-300">
+          {step.title}
+        </h3>
+        <p className="text-white/70 leading-relaxed group-hover:text-black/70 transition-colors duration-300">{step.description}</p>
       </div>
-      <h3 className="text-xl font-heading font-semibold text-foreground mb-3">
-        {step.title}
-      </h3>
-      <p className="text-muted-foreground leading-relaxed">{step.description}</p>
     </motion.div>
   );
 }
@@ -348,10 +368,10 @@ function FAQSection({ faqs }: { faqs: FAQ[] }) {
       >
         <div className="text-center mb-12">
           <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-            // Common Questions
+            Common Questions
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
-            Frequently Asked <span className="text-accent">Questions</span>
+            Frequently Asked <span className="text-gold">Questions</span>
           </h2>
         </div>
 
@@ -382,19 +402,19 @@ function FAQItem({
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="bg-card-dark border border-white/5 rounded-xl overflow-hidden">
+    <div className="group bg-transparent rounded-xl overflow-hidden transition-all duration-300">
       <button
         onClick={onToggle}
         className="w-full flex items-center justify-between p-6 text-left"
       >
-        <span className="font-heading font-semibold text-foreground pr-4">
+        <span className="font-heading font-semibold text-white pr-4">
           {faq.question}
         </span>
-        <span className="shrink-0 w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center">
+        <span className="shrink-0 w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center group-hover:bg-gold group-hover:text-black transition-all duration-300">
           {isOpen ? (
-            <Minus className="w-4 h-4 text-accent" />
+            <Minus className="w-4 h-4 text-gold group-hover:text-black transition-colors duration-300" />
           ) : (
-            <Plus className="w-4 h-4 text-accent" />
+            <Plus className="w-4 h-4 text-gold group-hover:text-black transition-colors duration-300" />
           )}
         </span>
       </button>
@@ -408,7 +428,7 @@ function FAQItem({
             transition={{ duration: prefersReducedMotion ? 0.1 : 0.3 }}
           >
             <div className="px-6 pb-6">
-              <p className="text-muted-foreground leading-relaxed">{faq.answer}</p>
+              <p className="text-white/70 leading-relaxed">{faq.answer}</p>
             </div>
           </motion.div>
         )}
@@ -429,31 +449,21 @@ function ServiceCTA({ title }: { title: string }) {
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}
-        className="relative bg-card-dark border border-white/5 rounded-3xl p-10 md:p-16 text-center overflow-hidden"
+        className="relative bg-transparent text-center"
       >
-        <div className="absolute inset-0 opacity-5">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
-              backgroundSize: "40px 40px",
-            }}
-          />
-        </div>
-
         <div className="relative z-10">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-6">
-            Ready to Get Started with <span className="text-accent">{title}</span>?
+            Ready to Get Started with <span className="text-gold">{title}</span>?
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-10">
+          <p className="text-white/60 text-lg max-w-2xl mx-auto mb-10">
             Let&apos;s discuss how we can help transform your business with our expertise.
             Schedule a free consultation today.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <AnimatedButton href="/contact" size="lg">
+            <AnimatedButton href="/contact" size="md">
               Start a Project
             </AnimatedButton>
-            <AnimatedButton href="/projects" size="lg" variant="outline">
+            <AnimatedButton href="/projects" size="md" variant="outline">
               View Related Projects
             </AnimatedButton>
           </div>

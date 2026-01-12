@@ -62,6 +62,22 @@ const services = [
     shortDesc: "Protect your digital assets with enterprise-grade security.",
     description: "Safeguard your business with comprehensive security solutions against evolving threats.",
   },
+  {
+    slug: "seo-digital-marketing",
+    image: "/images/services/seo-digital-marketing.png",
+    number: "007",
+    title: "SEO & Digital Marketing",
+    shortDesc: "Boost your online visibility and drive organic growth.",
+    description: "Increase traffic, leads, and conversions with data-driven SEO and digital marketing strategies.",
+  },
+  {
+    slug: "data-analytics",
+    image: "/images/services/data-analytics.png",
+    number: "008",
+    title: "Data Analytics",
+    shortDesc: "Turn raw data into actionable business insights.",
+    description: "Make smarter decisions with powerful analytics dashboards and business intelligence solutions.",
+  },
 ];
 
 // ===========================================

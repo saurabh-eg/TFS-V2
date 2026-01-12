@@ -76,6 +76,10 @@ export const siteConfig = {
         { label: "Mobile Apps", href: "/services/mobile-apps" },
         { label: "AI Solutions", href: "/services/ai-solutions" },
         { label: "Cloud Services", href: "/services/cloud-services" },
+        { label: "UI/UX Design", href: "/services/ui-ux-design" },
+        { label: "Cybersecurity", href: "/services/cybersecurity" },
+        { label: "SEO & Digital Marketing", href: "/services/seo-digital-marketing" },
+        { label: "Data Analytics", href: "/services/data-analytics" },
       ]
     },
     {
@@ -98,7 +102,10 @@ export const siteConfig = {
       { label: "Mobile Apps", href: "/services/mobile-apps" },
       { label: "AI & ML", href: "/services/ai-solutions" },
       { label: "Cloud Solutions", href: "/services/cloud-services" },
-      { label: "IT Consulting", href: "/services/it-consulting" },
+      { label: "UI/UX Design", href: "/services/ui-ux-design" },
+      { label: "Cybersecurity", href: "/services/cybersecurity" },
+      { label: "SEO & Marketing", href: "/services/seo-digital-marketing" },
+      { label: "Data Analytics", href: "/services/data-analytics" },
     ],
     company: [
       { label: "About Us", href: "/about" },
