@@ -1,14 +1,36 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Contact Us - Get a Free Quote for Your Project",
   description:
-    "Get in touch with Tech Field Solution. We'd love to hear about your project. Send us a message and we'll respond within 24 hours.",
+    "Contact Tech Field Solution for web development, mobile apps, AI solutions & digital transformation projects. Get a free consultation within 24 hours. Based in Kolkata, serving clients worldwide.",
+  keywords: [
+    "contact tech field solution",
+    "hire web developers kolkata",
+    "software development quote",
+    "mobile app development inquiry",
+    "AI project consultation",
+    "IT consulting kolkata",
+    "get free quote software",
+    "hire developers india",
+    "web development consultation",
+    "digital transformation partner"
+  ],
   openGraph: {
     title: "Contact Us | Tech Field Solution",
     description:
-      "Get in touch with Tech Field Solution. We'd love to hear about your project.",
+      "Get a free consultation for your web, mobile, AI or digital transformation project. Response within 24 hours.",
+    url: "https://techfieldsolution.com/contact",
     type: "website",
+    images: ["/images/og/og-default.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us | Tech Field Solution",
+    description: "Get a free consultation for your project. Response within 24 hours.",
+  },
+  alternates: {
+    canonical: "https://techfieldsolution.com/contact",
   },
 };
 
@@ -19,3 +41,4 @@ export default function ContactLayout({
 }) {
   return children;
 }
+

@@ -1,14 +1,37 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Our Projects",
+  title: "Our Projects - Portfolio & Case Studies",
   description:
-    "Explore our portfolio of successful projects across web development, mobile apps, AI solutions, and cloud services. See how we've helped businesses transform digitally.",
+    "Explore Tech Field Solution's portfolio of successful projects: E-commerce platforms, Healthcare apps, AI analytics, Fintech solutions & more. See how we transform businesses digitally.",
+  keywords: [
+    "web development portfolio",
+    "mobile app case studies",
+    "software projects india",
+    "AI projects portfolio",
+    "e-commerce development",
+    "healthcare app development",
+    "fintech solutions",
+    "tech field solution projects",
+    "digital transformation case studies",
+    "Next.js portfolio",
+    "React native projects"
+  ],
   openGraph: {
     title: "Our Projects | Tech Field Solution",
     description:
-      "Explore our portfolio of successful projects across web development, mobile apps, AI solutions, and cloud services.",
+      "Portfolio of successful projects: E-commerce, Healthcare apps, AI analytics, Fintech & more.",
+    url: "https://techfieldsolution.com/projects",
     type: "website",
+    images: ["/images/og/og-default.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Our Projects | Tech Field Solution",
+    description: "Portfolio of successful web, mobile & AI projects from Tech Field Solution.",
+  },
+  alternates: {
+    canonical: "https://techfieldsolution.com/projects",
   },
 };
 

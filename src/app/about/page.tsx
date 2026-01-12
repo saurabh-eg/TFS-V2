@@ -97,6 +97,158 @@ function AboutHero() {
 }
 
 // ===========================================
+// Team Section
+// ===========================================
+
+import { Github, Linkedin, Twitter, ExternalLink } from "lucide-react";
+import Link from "next/link";
+
+const teamMembers = [
+  {
+    name: "Shashi Bhushan",
+    role: "Founder & CEO",
+    image: "/images/team/shashi.jpg",
+    social: {
+      github: "https://github.com/shashibhushan21",
+      linkedin: "https://www.linkedin.com/in/shashi-tech/",
+      twitter: "https://x.com/maibhushan",
+      portfolio: "https://shashibhushan.me",
+    },
+  },
+  {
+    name: "Ajit Kumar",
+    role: "Co-Founder & CTO",
+    image: "/images/team/ajit.jpg",
+    social: {
+      github: "https://github.com/ajit",
+      linkedin: "https://www.linkedin.com/in/ajit-kumar-yadav-6706b0253/",
+      twitter: "https://x.com/ajit",
+      portfolio: "https://ajit.dev",
+    },
+  },
+  {
+    name: "Saurabh Kumar",
+    role: "Lead Developer",
+    image: "/images/team/saurabh.png",
+    social: {
+      github: "https://github.com/saurabh",
+      linkedin: "https://www.linkedin.com/in/me-saurabh-mishra/",
+      twitter: "https://x.com/saurabh",
+      portfolio: "https://saurabhmishra.tech",
+    },
+  },
+];
+
+function TeamSection() {
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <Section background="default" spacing="lg">
+      <div className="text-center mb-12 md:mb-16">
+        <motion.span
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block"
+        >
+          // Our Team
+        </motion.span>
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground"
+        >
+          Meet the <span className="text-accent">Founders</span>
+        </motion.h2>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {teamMembers.map((member, index) => (
+          <motion.div
+            key={member.name}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{
+              duration: prefersReducedMotion ? 0.1 : 0.6,
+              delay: prefersReducedMotion ? 0 : index * 0.15,
+            }}
+            className="group relative"
+          >
+            {/* Card */}
+            <div className="relative overflow-hidden rounded-2xl bg-background-darker">
+              {/* Image Container */}
+              <div className="relative aspect-[3/4] overflow-hidden">
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover object-top transition-all duration-700 group-hover:scale-110 group-hover:brightness-75"
+                />
+
+                {/* Hover Overlay with Social Icons */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
+
+                {/* Social Icons - Slide up on hover */}
+                <div className="absolute bottom-20 left-0 right-0 flex justify-center gap-3 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out">
+                  <Link
+                    href={member.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center hover:bg-gold hover:border-gold transition-all duration-300 hover:scale-110"
+                  >
+                    <Linkedin className="w-4 h-4 text-white" />
+                  </Link>
+                  <Link
+                    href={member.social.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center hover:bg-gold hover:border-gold transition-all duration-300 hover:scale-110"
+                  >
+                    <Github className="w-4 h-4 text-white" />
+                  </Link>
+                  <Link
+                    href={member.social.twitter}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center hover:bg-gold hover:border-gold transition-all duration-300 hover:scale-110"
+                  >
+                    <Twitter className="w-4 h-4 text-white" />
+                  </Link>
+                  <Link
+                    href={member.social.portfolio}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center hover:bg-gold hover:border-gold transition-all duration-300 hover:scale-110"
+                  >
+                    <ExternalLink className="w-4 h-4 text-white" />
+                  </Link>
+                </div>
+
+                {/* Gold accent line at bottom */}
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+              </div>
+            </div>
+
+            {/* Name & Role - Outside card */}
+            <div className="mt-5 px-1">
+              <h3 className="text-xl font-heading font-bold text-foreground group-hover:text-gold transition-colors duration-300">
+                {member.name}
+              </h3>
+              <p className="text-muted-foreground text-sm mt-1">{member.role}</p>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+// ===========================================
 // Main About Page
 // ===========================================
 
@@ -117,6 +269,7 @@ export default function AboutPage() {
       <AboutHero />
       <TextMarquee items={servicesList} speed={25} />
       <AboutSection />
+      <TeamSection />
       <StatsSection />
       <TestimonialsSection />
       <FAQSection />
@@ -124,3 +277,4 @@ export default function AboutPage() {
     </main>
   );
 }
+

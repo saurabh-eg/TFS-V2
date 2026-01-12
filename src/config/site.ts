@@ -8,7 +8,7 @@ export const siteConfig = {
   shortName: "TFS",
   description:
     "Digital Technology & Software Services company enabling businesses to succeed in the digital age with scalable, performance-driven solutions.",
-  url: process.env.NEXT_PUBLIC_APP_URL || "https://techfieldsolution.com",
+  url: "https://techfieldsolution.com",
   ogImage: "/images/og/og-default.jpg",
 
   // Contact Information
@@ -20,11 +20,12 @@ export const siteConfig = {
 
   // Social Links
   social: {
-    twitter: "https://twitter.com/techfieldsolution",
-    linkedin: "https://linkedin.com/company/techfieldsolution",
+    twitter: "https://x.com/techfieldsol",
+    linkedin: "https://www.linkedin.com/company/techfieldsolution",
     github: "https://github.com/techfieldsolution",
-    facebook: "https://facebook.com/techfieldsolution",
-    instagram: "https://instagram.com/techfieldsolution",
+    facebook: "https://www.facebook.com/profile.php?id=61581618428487",
+    instagram: "https://www.instagram.com/techfieldsolution",
+    youtube: "https://www.youtube.com/@ExploreTechwithTFS",
   },
 
   // Business Information
