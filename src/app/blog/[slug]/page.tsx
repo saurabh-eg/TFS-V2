@@ -103,7 +103,7 @@ Ready to start your cloud migration journey? Contact our team of experts for a p
     categoryLabel: "Technology",
     author: "Sarah Johnson",
     authorRole: "Cloud Solutions Architect",
-    authorImage: "/images/team/member-1.webp",
+    authorImage: "/images/team/team-1.webp",
     authorBio: "Sarah is a certified cloud architect with over 10 years of experience helping enterprises migrate to the cloud.",
     date: "Jan 5, 2025",
     readTime: "8 min read",
@@ -167,7 +167,7 @@ The businesses that embrace AI automation today will be the leaders of tomorrow.
     categoryLabel: "AI & ML",
     author: "Michael Chen",
     authorRole: "AI/ML Lead Engineer",
-    authorImage: "/images/team/member-2.webp",
+    authorImage: "/images/team/team-2.webp",
     authorBio: "Michael specializes in developing AI solutions for enterprise clients with a focus on practical business applications.",
     date: "Jan 3, 2025",
     readTime: "6 min read",
@@ -252,7 +252,7 @@ React development in 2025 emphasizes server-first rendering, simpler state manag
     categoryLabel: "Development",
     author: "Emily Davis",
     authorRole: "Senior Frontend Developer",
-    authorImage: "/images/team/member-3.webp",
+    authorImage: "/images/team/team-3.webp",
     authorBio: "Emily is a React expert with a passion for building performant and accessible web applications.",
     date: "Dec 28, 2024",
     readTime: "10 min read",
@@ -341,7 +341,7 @@ Great UX design in 2025 balances innovation with usability. Focus on creating ex
     categoryLabel: "Design",
     author: "Alex Thompson",
     authorRole: "UX Design Lead",
-    authorImage: "/images/team/member-4.webp",
+    authorImage: "/images/team/team-3.webp",
     authorBio: "Alex leads our UX design team, focusing on creating user-centered experiences that drive business results.",
     date: "Dec 22, 2024",
     readTime: "7 min read",
@@ -423,7 +423,7 @@ Digital transformation is a journey, not a destination. Success requires a clear
     categoryLabel: "Business",
     author: "Robert Martinez",
     authorRole: "Digital Strategy Director",
-    authorImage: "/images/team/member-1.webp",
+    authorImage: "/images/team/team-1.webp",
     authorBio: "Robert has led digital transformation initiatives for Fortune 500 companies across multiple industries.",
     date: "Dec 18, 2024",
     readTime: "9 min read",
@@ -511,7 +511,7 @@ Cybersecurity is a continuous process that requires ongoing attention and invest
     categoryLabel: "Technology",
     author: "Lisa Chang",
     authorRole: "Cybersecurity Consultant",
-    authorImage: "/images/team/member-2.webp",
+    authorImage: "/images/team/team-2.webp",
     authorBio: "Lisa is a certified cybersecurity professional specializing in enterprise security architecture.",
     date: "Dec 15, 2024",
     readTime: "8 min read",
@@ -611,7 +611,7 @@ Successful mobile app development requires careful planning, the right technolog
     categoryLabel: "Development",
     author: "James Wilson",
     authorRole: "Mobile Development Lead",
-    authorImage: "/images/team/member-3.webp",
+    authorImage: "/images/team/team-3.webp",
     authorBio: "James has built mobile apps that have been downloaded millions of times across iOS and Android platforms.",
     date: "Dec 10, 2024",
     readTime: "12 min read",
@@ -703,7 +703,7 @@ Machine learning offers tremendous opportunities for business improvement. Focus
     categoryLabel: "AI & ML",
     author: "Jennifer Adams",
     authorRole: "Data Science Manager",
-    authorImage: "/images/team/member-4.webp",
+    authorImage: "/images/team/team-3.webp",
     authorBio: "Jennifer leads our data science team, building ML solutions that drive business outcomes.",
     date: "Dec 5, 2024",
     readTime: "7 min read",
@@ -730,6 +730,40 @@ interface BlogPostData {
   date: string;
   readTime: string;
   tags: string[];
+};
+async function getBlogPostData(slug: string) {
+  const fallback = blogPostsData[slug];
+
+  try {
+    const response = await fetch(`/api/blog/${slug}`);
+    if (!response.ok) {
+      return fallback;
+    }
+
+    const payload = await response.json();
+    const post = payload?.data?.post;
+
+    if (!post) {
+      return fallback;
+    }
+
+    return {
+      ...fallback,
+      slug: post.slug,
+      title: post.title,
+      excerpt: post.excerpt,
+      content: post.content,
+      image: post.coverImage || fallback?.image,
+      category: post.category || fallback?.category,
+      author: typeof post.author === "object" && post.author ? post.author.name : fallback?.author,
+      authorImage: typeof post.author === "object" && post.author ? post.author.image || fallback?.authorImage : fallback?.authorImage,
+      readTime: `${post.readTime || 5} min read`,
+      tags: post.tags || fallback?.tags,
+    };
+  } catch {
+    return fallback;
+  }
+}
 }
 
 // ===========================================
@@ -748,7 +782,12 @@ export function generateMetadata({
   params: Promise<{ slug: string }> 
 }): Promise<Metadata> {
   return params.then(({ slug }) => {
-    const post = blogPostsData[slug];
+    return getBlogMetadata(slug);
+  });
+}
+
+async function getBlogMetadata(slug: string): Promise<Metadata> {
+  const post = await getBlogPostData(slug);
     
     if (!post) {
       return {
@@ -797,7 +836,7 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }> 
 }) {
   const { slug } = await params;
-  const post = blogPostsData[slug];
+  const post = await getBlogPostData(slug);
 
   if (!post) {
     notFound();

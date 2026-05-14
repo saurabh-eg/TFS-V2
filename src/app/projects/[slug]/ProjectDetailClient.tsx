@@ -326,7 +326,7 @@ function GallerySection({ gallery, title }: { gallery: string[]; title: string }
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.6 }}
-              className="relative aspect-[4/3] rounded-xl overflow-hidden"
+              className="relative aspect-4/3 rounded-xl overflow-hidden"
             >
               <Image
                 src={image}

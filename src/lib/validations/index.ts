@@ -29,3 +29,33 @@ export {
   type ContactFormInput,
   type NewsletterInput,
 } from "./contact";
+
+// Team validations
+export {
+  createTeamSchema,
+  updateTeamSchema,
+  type CreateTeamInput,
+  type UpdateTeamInput,
+} from "./team";
+
+// Testimonial validations
+export {
+  createTestimonialSchema,
+  updateTestimonialSchema,
+  type CreateTestimonialInput,
+  type UpdateTestimonialInput,
+} from "./testimonial";
+
+// Auth validations
+export {
+  registerSchema,
+  loginSchema,
+  refreshSchema,
+  forgotPasswordSchema,
+  changePasswordSchema,
+  type RegisterInput,
+  type LoginInput,
+  type RefreshInput,
+  type ForgotPasswordInput,
+  type ChangePasswordInput,
+} from "./user";

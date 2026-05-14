@@ -654,6 +654,34 @@ const servicesData = {
 // ===========================================
 
 type ServiceSlug = keyof typeof servicesData;
+async function getServiceData(slug: string) {
+  const fallback = servicesData[slug as ServiceSlug];
+
+  try {
+    const response = await fetch(`/api/services/${slug}`);
+    if (!response.ok) {
+      return fallback;
+    }
+
+    const payload = await response.json();
+    const service = payload?.data;
+
+    if (!service) {
+      return fallback;
+    }
+
+    return {
+      ...fallback,
+      slug: service.slug,
+      title: service.title,
+      subtitle: fallback?.subtitle || service.title,
+      description: service.description || fallback?.description,
+      heroImage: service.image || fallback?.heroImage,
+    };
+  } catch {
+    return fallback;
+  }
+}
 
 // ===========================================
 // Generate Static Params
@@ -675,7 +703,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = servicesData[slug as ServiceSlug];
+  const service = await getServiceData(slug);
 
   if (!service) {
     return {
@@ -704,7 +732,7 @@ export default async function ServiceDetailPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params;
-  const service = servicesData[slug as ServiceSlug];
+  const service = await getServiceData(slug);
 
   if (!service) {
     notFound();

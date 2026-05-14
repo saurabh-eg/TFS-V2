@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -9,12 +9,17 @@ import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { Card, CardImage } from "@/components/ui/card";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { fetchApi } from "@/lib/api/client";
 
 // ===========================================
 // Blog Posts Data
 // ===========================================
 
 import { blogPosts, categories } from "@/data/blog";
+
+const categoryLabelByValue = Object.fromEntries(
+  categories.map((category) => [category.value, category.label])
+);
 
 // ===========================================
 // Animation Hook
@@ -182,9 +187,9 @@ function SmallBlogCard({ post, index }: { post: typeof blogPosts[0]; index: numb
   );
 }
 
-function FeaturedPostSection() {
-  const featuredPost = blogPosts.find((post) => post.featured) || blogPosts[0];
-  const smallPosts = blogPosts.filter(p => p !== featuredPost).slice(0, 3);
+function FeaturedPostSection({ items }: { items: typeof blogPosts }) {
+  const featuredPost = items.find((post) => post.featured) || items[0];
+  const smallPosts = items.filter((post) => post !== featuredPost).slice(0, 3);
 
   if (!featuredPost) return null;
 
@@ -224,7 +229,7 @@ function FilterSection({
           <button
             key={category.value}
             onClick={() => onFilterChange(category.value)}
-            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap flex-shrink-0 snap-start ${activeFilter === category.value
+            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap shrink-0 snap-start ${activeFilter === category.value
               ? "bg-accent text-background"
               : "bg-card-dark border border-white/10 text-muted-foreground hover:bg-white/5 hover:text-foreground"
               }`}
@@ -313,8 +318,8 @@ function BlogCard({ post, index }: BlogCardProps) {
 // Blog Grid
 // ===========================================
 
-function BlogGrid({ filter }: { filter: string }) {
-  const nonFeaturedPosts = blogPosts.filter((post) => !post.featured);
+function BlogGrid({ filter, items }: { filter: string; items: typeof blogPosts }) {
+  const nonFeaturedPosts = items.filter((post) => !post.featured);
   const filteredPosts = filter === "all"
     ? nonFeaturedPosts
     : nonFeaturedPosts.filter((post) => post.category === filter);
@@ -387,17 +392,55 @@ function NewsletterSection() {
 
 export default function BlogPage() {
   const [activeFilter, setActiveFilter] = useState("all");
+  const [blogItems, setBlogItems] = useState(blogPosts);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadPosts() {
+      try {
+        const payload = await fetchApi<{ items: any[] }>("/api/blog?limit=100");
+
+        const loadedPosts = payload.items.map((post: any) => ({
+          slug: post.slug,
+          title: post.title,
+          excerpt: post.excerpt,
+          image: post.coverImage || "/images/hero/hero-bg-1.webp",
+          category: post.category,
+          categoryLabel: categoryLabelByValue[post.category] || post.category,
+          author: typeof post.author === "object" && post.author ? post.author.name : "Tech Field Solution",
+          authorImage: typeof post.author === "object" && post.author ? post.author.image || "" : "",
+          date: new Date(post.publishedAt || post.createdAt || Date.now()).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          }),
+          readTime: `${post.readTime || 5} min read`,
+          featured: Boolean(post.featured),
+        }));
+
+        if (isMounted && loadedPosts.length > 0) {
+          setBlogItems(loadedPosts);
+        }
+      } catch {
+        // Keep fallback content if the API is unavailable.
+      }
+    }
+
+    loadPosts();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <main>
       <BlogHero />
-      <FeaturedPostSection />
+      <FeaturedPostSection items={blogItems} />
       <FilterSection activeFilter={activeFilter} onFilterChange={setActiveFilter} />
-      <BlogGrid filter={activeFilter} />
+      <BlogGrid filter={activeFilter} items={blogItems} />
       <NewsletterSection />
     </main>
   );
 }
-
-// Export blog posts for use in other components
-export { blogPosts };

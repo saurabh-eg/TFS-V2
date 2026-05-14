@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -8,6 +8,7 @@ import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { fetchApi } from "@/lib/api/client";
 
 // ===========================================
 // Services Data
@@ -216,7 +217,7 @@ function ServiceRow({ service, index }: ServiceRowProps) {
 // Services List Section
 // ===========================================
 
-function ServicesList() {
+function ServicesList({ items }: { items: typeof services }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   return (
@@ -229,14 +230,14 @@ function ServicesList() {
               Our Services
             </span>
             <span className="text-muted-foreground text-sm">
-              {services.length} Services
+              {items.length} Services
             </span>
           </div>
         </div>
 
         {/* Service Rows */}
         <div>
-          {services.map((service, index) => (
+          {items.map((service, index) => (
             <ServiceRow
               key={service.slug}
               service={service}
@@ -299,14 +300,44 @@ function ServicesCTA() {
 // ===========================================
 
 export default function ServicesPage() {
+  const [serviceItems, setServiceItems] = useState(services);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadServices() {
+      try {
+        const payload = await fetchApi<{ items: any[] }>("/api/services?limit=100");
+
+        const loadedServices = payload.items.map((service: any, index: number) => ({
+          slug: service.slug,
+          image: service.image || `/images/services/service-${index + 1}.png`,
+          number: String(index + 1).padStart(3, "0"),
+          title: service.title,
+          shortDesc: service.shortDescription,
+          description: service.description,
+        }));
+
+        if (isMounted && loadedServices.length > 0) {
+          setServiceItems(loadedServices);
+        }
+      } catch {
+        // Keep fallback content if the API is unavailable.
+      }
+    }
+
+    loadServices();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <main>
       <ServicesHero />
-      <ServicesList />
+      <ServicesList items={serviceItems} />
       <ServicesCTA />
     </main>
   );
 }
-
-// Export services data for use in other components
-export { services };

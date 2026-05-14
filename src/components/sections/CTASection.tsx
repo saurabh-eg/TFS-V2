@@ -112,7 +112,7 @@ export function CTASection() {
       spacing="xl"
       className="relative overflow-hidden bg-background pt-0 lg:pt-24"
     >
-      <div ref={containerRef} className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between min-h-[600px] pb-16 pt-0 lg:py-0 gap-16 lg:gap-20">
+      <div ref={containerRef} className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between min-h-150 pb-16 pt-0 lg:py-0 gap-16 lg:gap-20">
 
         {/* Title Group - Left on Desktop */}
         <motion.div
@@ -165,7 +165,7 @@ export function CTASection() {
           whileInView={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="relative w-full max-w-[320px] lg:max-w-[500px] aspect-square flex items-center justify-center order-2 my-8 lg:my-0"
+          className="relative w-full max-w-[320px] lg:max-w-125 aspect-square flex items-center justify-center order-2 my-8 lg:my-0"
         >
 
           <div

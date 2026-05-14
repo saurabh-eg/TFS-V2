@@ -93,7 +93,6 @@ const BlogPostSchema = new Schema<IBlogPost>(
 );
 
 // Indexes
-BlogPostSchema.index({ slug: 1 });
 BlogPostSchema.index({ published: 1, publishedAt: -1 });
 BlogPostSchema.index({ category: 1, published: 1 });
 BlogPostSchema.index({ tags: 1, published: 1 });

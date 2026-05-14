@@ -101,7 +101,7 @@ function ArticleHeader({ post }: { post: BlogPostData }) {
         </div>
 
         {/* Featured Image */}
-        <div className="relative aspect-[16/9] rounded-2xl overflow-hidden">
+        <div className="relative aspect-video rounded-2xl overflow-hidden">
           <Image
             src={post.image}
             alt={post.title}
@@ -210,7 +210,7 @@ function AuthorSection({ post }: { post: BlogPostData }) {
       >
         <div className="bg-card-dark border border-white/5 rounded-2xl p-6 md:p-8">
           <div className="flex flex-col sm:flex-row items-start gap-6">
-            <User className="w-10 h-10 text-accent flex-shrink-0" />
+            <User className="w-10 h-10 text-accent shrink-0" />
             <div>
               <p className="text-sm text-gold font-medium mb-1">Written by</p>
               <h3 className="text-xl font-heading font-bold text-foreground mb-1">

@@ -1,19 +1,58 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
 export default function LoginPage() {
+    const router = useRouter();
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState("");
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setError("");
         setIsLoading(true);
-        setTimeout(() => setIsLoading(false), 2000);
+
+        try {
+            const formData = new FormData(e.currentTarget);
+            const email = formData.get("email") as string;
+            const password = formData.get("password") as string;
+
+            const response = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError(data.message || "Login failed. Please try again.");
+                return;
+            }
+
+                // Store tokens in localStorage
+                const tokens = data.data || data;
+                if (tokens.accessToken) {
+                    localStorage.setItem("accessToken", tokens.accessToken);
+                }
+                if (tokens.refreshToken) {
+                    localStorage.setItem("refreshToken", tokens.refreshToken);
+                }
+
+            // Redirect to admin panel
+            router.push("/admin/services");
+        } catch (err) {
+            setError("An error occurred. Please try again.");
+            console.error("Login error:", err);
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (
@@ -48,7 +87,7 @@ export default function LoginPage() {
                         </blockquote>
                         <div className="flex items-center gap-4">
                             <Image
-                                src="/images/team/member-2.webp"
+                                src="/images/team/team-2.webp"
                                 alt="Sarah Johnson"
                                 width={48}
                                 height={48}
@@ -99,6 +138,12 @@ export default function LoginPage() {
                         <h1 className="text-3xl font-bold text-white mb-2">Welcome back</h1>
                         <p className="text-[#999996]">Enter your credentials to continue</p>
                     </div>
+
+                    {error && (
+                        <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-lg">
+                            <p className="text-red-400 text-sm">{error}</p>
+                        </div>
+                    )}
 
                     <form onSubmit={handleSubmit} className="space-y-5">
                         <div>

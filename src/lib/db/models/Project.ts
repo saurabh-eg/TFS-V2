@@ -112,7 +112,6 @@ const ProjectSchema = new Schema<IProject>(
 );
 
 // Indexes
-ProjectSchema.index({ slug: 1 });
 ProjectSchema.index({ isActive: 1, featured: -1, createdAt: -1 });
 ProjectSchema.index({ category: 1, isActive: 1 });
 

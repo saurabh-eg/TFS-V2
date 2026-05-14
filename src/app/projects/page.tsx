@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -10,6 +10,7 @@ import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { Card, CardImage } from "@/components/ui/card";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { fetchApi } from "@/lib/api/client";
 
 // ===========================================
 // Projects Data
@@ -23,6 +24,10 @@ const categories = [
   { value: "cloud", label: "Cloud Solutions" },
   { value: "design", label: "UI/UX Design" },
 ];
+
+const categoryLabelByValue = Object.fromEntries(
+  categories.map((category) => [category.value, category.label])
+);
 
 const projects = [
   {
@@ -205,7 +210,7 @@ function FilterSection({
           <button
             key={category.value}
             onClick={() => onFilterChange(category.value)}
-            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap flex-shrink-0 snap-center ${activeFilter === category.value
+            className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap shrink-0 snap-center ${activeFilter === category.value
               ? "bg-accent text-background shadow-lg shadow-accent/20"
               : "bg-card-dark border border-white/10 text-muted-foreground hover:text-foreground hover:bg-white/5"
               }`}
@@ -282,7 +287,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
             </motion.div>
 
             {/* Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500" />
 
             {/* Hover Buttons */}
             <motion.div
@@ -374,10 +379,10 @@ function ProjectCard({ project, index }: ProjectCardProps) {
 // Projects Grid
 // ===========================================
 
-function ProjectsGrid({ filter }: { filter: string }) {
+function ProjectsGrid({ filter, items }: { filter: string; items: typeof projects }) {
   const filteredProjects = filter === "all"
-    ? projects
-    : projects.filter(p => p.category === filter);
+    ? items
+    : items.filter((project) => project.category === filter);
 
   return (
     <Section background="secondary" spacing="none" className="pb-10 pt-8">
@@ -457,16 +462,50 @@ function ProjectsCTA() {
 
 export default function ProjectsPage() {
   const [activeFilter, setActiveFilter] = useState("all");
+  const [projectItems, setProjectItems] = useState(projects);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadProjects() {
+      try {
+        const payload = await fetchApi<{ items: any[] }>("/api/projects?limit=100");
+
+        const loadedProjects = payload.items.map((project: any, index: number) => ({
+          slug: project.slug,
+          title: project.title,
+          category: project.category,
+          categoryLabel: categoryLabelByValue[project.category] || project.category,
+          description: project.shortDescription || project.description,
+          image: project.coverImage || project.image || `/images/projects/project-${(index % 4) + 1}.webp`,
+          technologies: project.technologies || [],
+          client: project.client || "",
+          year: project.year || new Date(project.createdAt || Date.now()).getFullYear().toString(),
+          featured: Boolean(project.featured),
+          liveUrl: project.liveUrl || "",
+        }));
+
+        if (isMounted && loadedProjects.length > 0) {
+          setProjectItems(loadedProjects);
+        }
+      } catch {
+        // Keep fallback content if the API is unavailable.
+      }
+    }
+
+    loadProjects();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <main>
       <ProjectsHero />
       <FilterSection activeFilter={activeFilter} onFilterChange={setActiveFilter} />
-      <ProjectsGrid filter={activeFilter} />
+      <ProjectsGrid filter={activeFilter} items={projectItems} />
       <ProjectsCTA />
     </main>
   );
 }
-
-// Export projects data for use in other components
-export { projects };

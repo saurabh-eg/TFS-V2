@@ -87,7 +87,6 @@ const ServiceSchema = new Schema<IService>(
 );
 
 // Indexes
-ServiceSchema.index({ slug: 1 });
 ServiceSchema.index({ isActive: 1, order: 1 });
 
 // Prevent model recompilation in development

@@ -318,6 +318,35 @@ const projectsData = {
 // ===========================================
 
 type ProjectSlug = keyof typeof projectsData;
+async function getProjectData(slug: string) {
+  const fallback = projectsData[slug as ProjectSlug];
+
+  try {
+    const response = await fetch(`/api/projects/${slug}`);
+    if (!response.ok) {
+      return fallback;
+    }
+
+    const payload = await response.json();
+    const project = payload?.data;
+
+    if (!project) {
+      return fallback;
+    }
+
+    return {
+      ...fallback,
+      slug: project.slug,
+      title: project.title,
+      category: project.category || fallback?.category,
+      client: project.client || fallback?.client,
+      heroImage: project.coverImage || fallback?.heroImage,
+      liveUrl: project.liveUrl || fallback?.liveUrl,
+    };
+  } catch {
+    return fallback;
+  }
+}
 
 // ===========================================
 // Generate Static Params
@@ -339,7 +368,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = projectsData[slug as ProjectSlug];
+  const project = await getProjectData(slug);
 
   if (!project) {
     return {
@@ -369,7 +398,7 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params;
-  const project = projectsData[slug as ProjectSlug];
+  const project = await getProjectData(slug);
 
   if (!project) {
     notFound();

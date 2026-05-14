@@ -82,7 +82,6 @@ const ContactSchema = new Schema<IContact>(
 
 // Indexes
 ContactSchema.index({ status: 1, createdAt: -1 });
-ContactSchema.index({ email: 1 });
 
 export const Contact: Model<IContact> =
   mongoose.models.Contact || mongoose.model<IContact>("Contact", ContactSchema);
