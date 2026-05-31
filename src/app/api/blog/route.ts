@@ -1,7 +1,9 @@
 import { NextRequest } from "next/server";
 import { connectDB } from "@/lib/db/connect";
 import { BlogPost } from "@/lib/db/models";
-import { buildSearchFilter, parsePagination, sendSuccess, toPlain } from "@/lib/api/http";
+import { createBlogPostSchema } from "@/lib/validations";
+import { buildSearchFilter, parsePagination, sendError, sendSuccess, sendValidationError, toPlain } from "@/lib/api/http";
+import { requireAdmin } from "@/lib/api/route-auth";
 
 export async function GET(request: NextRequest) {
   try {
@@ -46,5 +48,23 @@ export async function GET(request: NextRequest) {
       },
       "Blog posts loaded from fallback"
     );
+  }
+}
+
+export async function POST(request: NextRequest) {
+  const access = await requireAdmin(request);
+  if (!access.ok) {
+    return sendError(access.message, access.status, access.errors);
+  }
+
+  try {
+    await connectDB();
+    const body = await request.json();
+    const payload = createBlogPostSchema.parse(body);
+    const post = await BlogPost.create(payload);
+
+    return sendSuccess(toPlain(post), "Blog post created", 201);
+  } catch (error) {
+    return sendValidationError(error);
   }
 }

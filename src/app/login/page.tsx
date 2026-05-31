@@ -36,17 +36,22 @@ export default function LoginPage() {
                 return;
             }
 
-                // Store tokens in localStorage
-                const tokens = data.data || data;
-                if (tokens.accessToken) {
-                    localStorage.setItem("accessToken", tokens.accessToken);
-                }
-                if (tokens.refreshToken) {
-                    localStorage.setItem("refreshToken", tokens.refreshToken);
-                }
+            // Store tokens in localStorage
+            const tokens = data.data || data;
+            if (tokens.accessToken) {
+                localStorage.setItem("accessToken", tokens.accessToken);
+            }
+            if (tokens.refreshToken) {
+                localStorage.setItem("refreshToken", tokens.refreshToken);
+            }
 
-            // Redirect to admin panel
-            router.push("/admin/services");
+            // Redirect to next page (local only)
+            const next =
+                typeof window !== "undefined"
+                    ? new URLSearchParams(window.location.search).get("next")
+                    : null;
+            const safeNext = next && next.startsWith("/") ? next : null;
+            router.push(safeNext || "/admin/services");
         } catch (err) {
             setError("An error occurred. Please try again.");
             console.error("Login error:", err);

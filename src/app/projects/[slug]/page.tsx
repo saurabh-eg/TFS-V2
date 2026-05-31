@@ -353,9 +353,8 @@ async function getProjectData(slug: string) {
 // ===========================================
 
 export async function generateStaticParams() {
-  return Object.keys(projectsData).map((slug) => ({
-    slug,
-  }));
+  // Avoid static pre-rendering during build; pages render on-demand.
+  return [] as Array<{ slug: string }>;
 }
 
 // ===========================================

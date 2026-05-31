@@ -1,28 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Inter } from "next/font/google";
 import { LenisProvider } from "@/providers/LenisProvider";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 import { LayoutWrapper } from "@/components/layout/LayoutWrapper";
-
-/**
- * Font Configuration
- * Manrope: Headings (matches original template)
- * Inter: Body text (matches original template)
- */
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["200", "300", "400", "500", "600", "700", "800"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
-});
 
 /**
  * Site Metadata
@@ -105,7 +85,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className="antialiased" suppressHydrationWarning>
         <LenisProvider>
           <LayoutWrapper>{children}</LayoutWrapper>

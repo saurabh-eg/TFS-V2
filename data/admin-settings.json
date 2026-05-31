@@ -1,0 +1,11 @@
+{
+  "siteName": "Tech Field Solution",
+  "siteDescription": "Digital Technology & Software Services company enabling businesses to succeed in the digital age with scalable, performance-driven solutions.",
+  "email": "info@techfieldsolution.com",
+  "phone": "+91 6290218436",
+  "address": "Techno city, Garia, Kolkata 700152",
+  "timezone": "UTC",
+  "notifications": true,
+  "emailNotifications": true,
+  "twoFactorAuth": false
+}

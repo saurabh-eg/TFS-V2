@@ -12,8 +12,9 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
 
     // Check if current route is an auth route
     const isAuthRoute = authRoutes.some((route) => pathname.startsWith(route));
+    const isAdminRoute = pathname.startsWith("/admin");
 
-    if (isAuthRoute) {
+    if (isAuthRoute || isAdminRoute) {
         // Auth pages - no header/footer
         return <>{children}</>;
     }
