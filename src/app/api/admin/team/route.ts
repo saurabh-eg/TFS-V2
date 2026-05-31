@@ -4,6 +4,9 @@ import { Team } from "@/lib/db/models";
 import { buildSearchFilter, parsePagination, sendError, sendSuccess, toPlain } from "@/lib/api/http";
 import { requireAdmin } from "@/lib/api/route-auth";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 const defaultTeamMembers = [
   {
     name: "John Developer",

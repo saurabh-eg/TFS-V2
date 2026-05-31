@@ -2,6 +2,9 @@ import { NextRequest } from "next/server";
 import { sendError, sendSuccess } from "@/lib/api/http";
 import { requireAdmin } from "@/lib/api/route-auth";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 export async function GET(request: NextRequest) {
   const access = await requireAdmin(request);
 

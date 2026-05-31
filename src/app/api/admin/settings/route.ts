@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { sendError, sendSuccess, sendValidationError } from "@/lib/api/http";
 import { requireAdmin } from "@/lib/api/route-auth";
 
+export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 const settingsFilePath = path.join(process.cwd(), "data", "admin-settings.json");

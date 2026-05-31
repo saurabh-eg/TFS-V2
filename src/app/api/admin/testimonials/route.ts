@@ -4,6 +4,9 @@ import { Testimonial } from "@/lib/db/models";
 import { parsePagination, sendError, sendSuccess, toPlain } from "@/lib/api/http";
 import { requireAdmin } from "@/lib/api/route-auth";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 const defaultTestimonials = [
   {
     clientName: "Sarah Johnson",

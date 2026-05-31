@@ -4,6 +4,9 @@ import { cloudinary, cloudinaryFolders, deleteFromCloudinary } from "@/lib/cloud
 import { sendError, sendSuccess } from "@/lib/api/http";
 import { requireAdmin } from "@/lib/api/route-auth";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 type CloudinaryMediaResource = {
   public_id: string;
   secure_url: string;

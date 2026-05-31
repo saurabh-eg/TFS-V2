@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 const defaultServices = [
   { title: "Web Development", slug: "web-development", shortDescription: "Build responsive and scalable web applications.", description: "Full-stack web development services.", isActive: true, order: 1, createdAt: new Date().toISOString() },
   { title: "Mobile Development", slug: "mobile-development", shortDescription: "Native and cross-platform mobile apps.", description: "Mobile apps using React Native and Flutter.", isActive: true, order: 2, createdAt: new Date().toISOString() },
