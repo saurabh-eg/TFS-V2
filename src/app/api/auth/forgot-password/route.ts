@@ -7,6 +7,9 @@ import { sendSuccess, sendValidationError } from "@/lib/api/http";
 import { createAuthToken } from "@/lib/api/auth";
 import { siteConfig } from "@/config/site";
 
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+
 export async function POST(request: NextRequest) {
   try {
     await connectDB();
@@ -33,15 +36,19 @@ export async function POST(request: NextRequest) {
 
     if (apiKey) {
       const resend = new Resend(apiKey);
+      const resetLink = `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/reset-password?token=${encodeURIComponent(resetToken)}`;
       await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL || `Tech Field Solution <${siteConfig.contact.email}>`,
         to: [payload.email],
         subject: "Reset your Tech Field Solution password",
-        html: `<p>Reset link token:</p><p><code>${resetToken}</code></p>`,
+        html: `<p>Reset your password using this link:</p><p><a href="${resetLink}">${resetLink}</a></p>`,
       });
+
+      return sendSuccess({ sent: true, resetLink }, "Reset instructions sent to your email.");
     }
 
-    return sendSuccess({ sent: true }, "Reset instructions sent to your email.");
+    const resetLink = `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/reset-password?token=${encodeURIComponent(resetToken)}`;
+    return sendSuccess({ sent: true, resetLink }, "Reset instructions sent to your email.");
   } catch (error) {
     return sendValidationError(error);
   }

@@ -10,14 +10,36 @@ export default function ForgotPasswordPage() {
     const [isLoading, setIsLoading] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [email, setEmail] = useState("");
+    const [message, setMessage] = useState("");
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsLoading(true);
-        setTimeout(() => {
-            setIsLoading(false);
+        setMessage("");
+
+        try {
+            const response = await fetch("/api/auth/forgot-password", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email }),
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result?.message || "Failed to send reset link");
+            }
+
+            if (result?.data?.resetLink && process.env.NODE_ENV === "development") {
+                setMessage(`Dev reset link: ${result.data.resetLink}`);
+            }
+
             setIsSubmitted(true);
-        }, 1500);
+        } catch (error) {
+            setMessage(error instanceof Error ? error.message : "Failed to send reset link");
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (
@@ -117,6 +139,11 @@ export default function ForgotPasswordPage() {
                             </div>
 
                             <form onSubmit={handleSubmit} className="space-y-5">
+                                {message ? (
+                                    <div className="rounded-xl border border-[#282926] bg-[#0a0a0a] px-4 py-3 text-sm text-[#bcbdb9]">
+                                        {message}
+                                    </div>
+                                ) : null}
                                 <div>
                                     <label htmlFor="email" className="block text-sm text-[#bcbdb9] mb-2">
                                         Email Address

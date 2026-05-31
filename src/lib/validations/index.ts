@@ -52,10 +52,12 @@ export {
   loginSchema,
   refreshSchema,
   forgotPasswordSchema,
+  resetPasswordSchema,
   changePasswordSchema,
   type RegisterInput,
   type LoginInput,
   type RefreshInput,
   type ForgotPasswordInput,
+  type ResetPasswordInput,
   type ChangePasswordInput,
 } from "./user";
