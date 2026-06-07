@@ -20,7 +20,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       return;
     }
 
-    setReady(true);
+    queueMicrotask(() => setReady(true));
   }, [pathname, router]);
 
   if (!ready) {

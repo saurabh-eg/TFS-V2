@@ -14,6 +14,7 @@ export interface IBlogPost extends Document {
   category: string;
   tags: string[];
   readTime: number;
+  featured: boolean;
   published: boolean;
   publishedAt: Date | null;
   seo: {
@@ -72,6 +73,10 @@ const BlogPostSchema = new Schema<IBlogPost>(
     readTime: {
       type: Number,
       default: 5,
+    },
+    featured: {
+      type: Boolean,
+      default: false,
     },
     published: {
       type: Boolean,

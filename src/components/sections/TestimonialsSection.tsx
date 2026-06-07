@@ -8,6 +8,23 @@ import { Card } from "@/components/ui/card";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
+// Testimonial type from API
+// ===========================================
+
+interface TestimonialItem {
+  _id: string;
+  content: string;
+  clientName: string;
+  clientRole?: string;
+  company?: string;
+  rating?: number;
+  image?: string;
+  featured?: boolean;
+  isActive?: boolean;
+  order?: number;
+}
+
+// ===========================================
 // Animation Variants
 // ===========================================
 
@@ -77,15 +94,34 @@ const quoteVariants = {
 // ===========================================
 
 export function TestimonialsSection() {
+  const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
+  const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [[page, direction], setPage] = useState([0, 0]);
   const prefersReducedMotion = useReducedMotion();
 
+  useEffect(() => {
+    async function fetchTestimonials() {
+      try {
+        const res = await fetch("/api/testimonials");
+        if (!res.ok) throw new Error("Failed to fetch testimonials");
+        const json = await res.json();
+        setTestimonials(json.data?.items ?? []);
+      } catch {
+        setTestimonials([]);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchTestimonials();
+  }, []);
+
   const paginate = useCallback((newDirection: number) => {
+    if (testimonials.length === 0) return;
     const newIndex = (currentIndex + newDirection + testimonials.length) % testimonials.length;
     setCurrentIndex(newIndex);
     setPage([newIndex, newDirection]);
-  }, [currentIndex]);
+  }, [currentIndex, testimonials.length]);
 
   const goToSlide = useCallback((index: number) => {
     const direction = index > currentIndex ? 1 : -1;
@@ -95,14 +131,49 @@ export function TestimonialsSection() {
 
   // Auto-advance testimonials
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || testimonials.length === 0) return;
     const interval = setInterval(() => {
       paginate(1);
     }, 8000);
     return () => clearInterval(interval);
-  }, [paginate, prefersReducedMotion]);
+  }, [paginate, prefersReducedMotion, testimonials.length]);
 
   const currentTestimonial = testimonials[currentIndex];
+
+  // Loading state
+
+  if (loading) {
+    return (
+      <Section id="testimonials" spacing="sm">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-12 lg:mb-16">
+          <div>
+            <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
+              // Testimonials
+            </span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
+              What Our <span className="text-gold">Clients</span> Say.
+            </h2>
+          </div>
+        </div>
+        <div className="max-w-4xl mx-auto">
+          <div className="bg-card-dark/40 border border-white/5 rounded-2xl min-h-96 animate-pulse p-12 flex flex-col items-center justify-center">
+            <div className="h-5 w-32 bg-white/10 rounded mb-6" />
+            <div className="h-4 w-full max-w-lg bg-white/5 rounded mb-3" />
+            <div className="h-4 w-3/4 max-w-lg bg-white/5 rounded mb-3" />
+            <div className="h-4 w-1/2 max-w-lg bg-white/5 rounded mb-8" />
+            <div className="h-16 w-16 bg-white/10 rounded-full mb-4" />
+            <div className="h-4 w-32 bg-white/10 rounded mb-2" />
+            <div className="h-3 w-24 bg-white/5 rounded" />
+          </div>
+        </div>
+      </Section>
+    );
+  }
+
+  // Empty state
+  if (testimonials.length === 0 || !currentTestimonial) {
+    return null;
+  }
 
   return (
     <Section
@@ -180,7 +251,7 @@ export function TestimonialsSection() {
                   >
                     {/* Stars with staggered animation */}
                     <div className="flex items-center justify-center gap-1 mb-6">
-                      {[...Array(currentTestimonial.rating)].map((_, i) => (
+                      {[...Array(currentTestimonial.rating || 5)].map((_, i) => (
                         <motion.div
                           key={i}
                           custom={i}
@@ -214,7 +285,7 @@ export function TestimonialsSection() {
                         className="w-16 h-16 rounded-full bg-accent/20 border-2 border-accent flex items-center justify-center mb-4 cursor-pointer"
                       >
                         <span className="text-xl font-heading font-bold text-accent">
-                          {currentTestimonial.name.charAt(0)}
+                          {currentTestimonial.clientName.charAt(0)}
                         </span>
                       </motion.div>
                       <motion.div
@@ -223,7 +294,7 @@ export function TestimonialsSection() {
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.3 }}
                       >
-                        {currentTestimonial.name}
+                        {currentTestimonial.clientName}
                       </motion.div>
                       <motion.div
                         className="text-muted-foreground text-sm"
@@ -231,7 +302,7 @@ export function TestimonialsSection() {
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.35 }}
                       >
-                        {currentTestimonial.role}, {currentTestimonial.company}
+                        {currentTestimonial.clientRole}{currentTestimonial.company ? `, ${currentTestimonial.company}` : ""}
                       </motion.div>
                     </div>
                   </motion.div>
@@ -300,44 +371,5 @@ export function TestimonialsSection() {
     </Section>
   );
 }
-
-// ===========================================
-// Testimonials Data
-// ===========================================
-
-const testimonials = [
-  {
-    content:
-      "Tech Field Solution transformed our business with a cutting-edge web application. Their expertise and dedication exceeded our expectations. The team was responsive, professional, and delivered on time.",
-    name: "Sarah Johnson",
-    role: "CEO",
-    company: "Digital Ventures Inc",
-    rating: 5,
-  },
-  {
-    content:
-      "Working with this team was an absolute pleasure. They understood our vision and brought it to life with exceptional attention to detail. Our mobile app has received outstanding feedback from users.",
-    name: "Michael Chen",
-    role: "Product Manager",
-    company: "InnovateTech",
-    rating: 5,
-  },
-  {
-    content:
-      "The AI-powered analytics dashboard they built has revolutionized how we make decisions. The insights we now have access to have directly contributed to a 40% increase in operational efficiency.",
-    name: "Emily Rodriguez",
-    role: "CTO",
-    company: "DataDriven Corp",
-    rating: 5,
-  },
-  {
-    content:
-      "From concept to deployment, the team at Tech Field Solution delivered a world-class e-commerce platform. Their technical skills combined with their business understanding made them the perfect partner.",
-    name: "David Thompson",
-    role: "Founder",
-    company: "RetailNext",
-    rating: 5,
-  },
-];
 
 export default TestimonialsSection;

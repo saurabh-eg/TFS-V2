@@ -10,10 +10,13 @@ export const createProjectSchema = z.object({
     .max(100, "Title cannot exceed 100 characters"),
   slug: z
     .string()
-    .min(1, "Slug is required")
-    .regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens"),
+    .regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens")
+    .optional(),
   client: z.string().optional().default(""),
   category: z.string().min(1, "Category is required"),
+  year: z.string().optional().default(""),
+  duration: z.string().optional().default(""),
+  overview: z.string().optional().default(""),
   shortDescription: z
     .string()
     .min(1, "Short description is required")
@@ -28,6 +31,21 @@ export const createProjectSchema = z.object({
   liveUrl: z.string().url().optional().or(z.literal("")),
   featured: z.boolean().optional().default(false),
   isActive: z.boolean().optional().default(true),
+  details: z
+    .object({
+      features: z.array(z.string()).optional().default([]),
+      testimonial: z
+        .object({
+          quote: z.string().optional().default(""),
+          author: z.string().optional().default(""),
+          role: z.string().optional().default(""),
+        })
+        .optional()
+        .default({ quote: "", author: "", role: "" }),
+      gallery: z.array(z.string()).optional().default([]),
+    })
+    .optional()
+    .default({ features: [], testimonial: { quote: "", author: "", role: "" }, gallery: [] }),
   seo: z
     .object({
       metaTitle: z.string().optional().default(""),

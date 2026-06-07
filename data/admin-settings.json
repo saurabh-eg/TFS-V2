@@ -6,6 +6,6 @@
   "address": "Techno city, Garia, Kolkata 700152",
   "timezone": "UTC",
   "notifications": true,
-  "emailNotifications": true,
+  "emailNotifications": false,
   "twoFactorAuth": false
 }

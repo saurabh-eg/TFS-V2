@@ -9,6 +9,9 @@ export interface IProject extends Document {
   slug: string;
   client: string;
   category: string;
+  year: string;
+  duration: string;
+  overview: string;
   shortDescription: string;
   description: string;
   challenge: string;
@@ -20,6 +23,15 @@ export interface IProject extends Document {
   liveUrl: string;
   featured: boolean;
   isActive: boolean;
+  details: {
+    features: string[];
+    testimonial: {
+      quote: string;
+      author: string;
+      role: string;
+    };
+    gallery: string[];
+  };
   seo: {
     metaTitle: string;
     metaDescription: string;
@@ -54,6 +66,18 @@ const ProjectSchema = new Schema<IProject>(
     category: {
       type: String,
       required: [true, "Category is required"],
+    },
+    year: {
+      type: String,
+      default: "",
+    },
+    duration: {
+      type: String,
+      default: "",
+    },
+    overview: {
+      type: String,
+      default: "",
     },
     shortDescription: {
       type: String,
@@ -99,6 +123,15 @@ const ProjectSchema = new Schema<IProject>(
     isActive: {
       type: Boolean,
       default: true,
+    },
+    details: {
+      features: { type: [String], default: [] },
+      testimonial: {
+        quote: { type: String, default: "" },
+        author: { type: String, default: "" },
+        role: { type: String, default: "" },
+      },
+      gallery: { type: [String], default: [] },
     },
     seo: {
       metaTitle: { type: String, default: "" },

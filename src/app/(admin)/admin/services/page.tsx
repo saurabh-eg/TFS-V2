@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
 import { Plus, Edit, Trash2, Search, X } from "lucide-react";
 import { getAdminAuthHeaders } from "@/lib/admin/client";
+import { ConfirmModal } from "@/components/admin/ConfirmModal";
+import { ToastContainer, useToast } from "@/components/admin/Toast";
 
 interface Service {
   _id: string;
@@ -35,6 +37,9 @@ export default function AdminServicesPage() {
   const [editingService, setEditingService] = useState<Service | null>(null);
   const [formLoading, setFormLoading] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<Service | null>(null);
+  const [deleteLoading, setDeleteLoading] = useState(false);
+  const { toasts, addToast, dismissToast } = useToast();
   const [formData, setFormData] = useState<CreateServiceForm>({
     title: "",
     slug: "",
@@ -65,13 +70,6 @@ export default function AdminServicesPage() {
         });
 
         if (!response.ok) {
-          // Try dev fallback
-          const fallback = await fetch("/api/admin/dev-seed");
-          if (fallback.ok) {
-            const fp = await fallback.json();
-            setServices(fp.data?.services?.items ?? []);
-            return;
-          }
           const payload = await response.json().catch(() => ({}));
           throw new Error(payload.message || "Failed to load services");
         }
@@ -86,21 +84,8 @@ export default function AdminServicesPage() {
         }
       } catch (loadError) {
         if (active) {
-          // Try dev fallback if DB is unreachable
-          try {
-            const fallback = await fetch("/api/admin/dev-seed");
-            if (fallback.ok) {
-              const fp = await fallback.json();
-              setServices(fp.data?.services?.items ?? []);
-              setError(null);
-            } else {
-              setError(loadError instanceof Error ? loadError.message : "Failed to load services");
-              setServices([]);
-            }
-          } catch {
-            setError(loadError instanceof Error ? loadError.message : "Failed to load services");
-            setServices([]);
-          }
+          setError(loadError instanceof Error ? loadError.message : "Failed to load services");
+          setServices([]);
         }
       } finally {
         if (active) {
@@ -134,23 +119,36 @@ export default function AdminServicesPage() {
   );
 
   const handleDelete = async (slug: string) => {
-    const confirmed = window.confirm("Delete this service?");
-    if (!confirmed) {
-      return;
-    }
-
-    const response = await fetch(`/api/services/${slug}`, {
-      method: "DELETE",
-      headers: getAdminAuthHeaders(),
-    });
-
-    if (!response.ok) {
-      const payload = await response.json().catch(() => null);
-      throw new Error(payload?.message || "Failed to delete service");
-    }
-
-    setRefreshIndex((value) => value + 1);
+    const service = services.find((s) => s.slug === slug);
+    if (!service) return;
+    setDeleteTarget(service);
   };
+
+  const confirmDelete = useCallback(async () => {
+    if (!deleteTarget) return;
+    setDeleteLoading(true);
+
+    try {
+      const response = await fetch(`/api/admin/services/${deleteTarget._id}`, {
+        method: "DELETE",
+        headers: getAdminAuthHeaders(),
+      });
+
+      if (!response.ok) {
+        const payload = await response.json().catch(() => null);
+        throw new Error(payload?.message || "Failed to delete service");
+      }
+
+      addToast("success", `"${deleteTarget.title}" has been deleted successfully.`);
+      setDeleteTarget(null);
+      setRefreshIndex((value) => value + 1);
+    } catch (deleteError) {
+      addToast("error", deleteError instanceof Error ? deleteError.message : "Failed to delete service");
+      setDeleteTarget(null);
+    } finally {
+      setDeleteLoading(false);
+    }
+  }, [deleteTarget, addToast]);
 
   const openCreateModal = () => {
     setEditingService(null);
@@ -195,8 +193,8 @@ export default function AdminServicesPage() {
     try {
       const method = editingService ? "PUT" : "POST";
       const url = editingService
-        ? `/api/services/${editingService.slug}`
-        : "/api/services";
+        ? `/api/admin/services/${editingService._id}`
+        : "/api/admin/services";
 
       const response = await fetch(url, {
         method,
@@ -366,7 +364,7 @@ export default function AdminServicesPage() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center overflow-y-auto z-50 p-4">
           <div
             className="bg-[#0a0a0a] border border-[#282926] rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto admin-modal-scrollbar"
-            style={{ WebkitOverflowScrolling: "touch", overscrollBehavior: "contain" as any }}
+            style={{ WebkitOverflowScrolling: "touch", overscrollBehavior: "contain" }}
             data-lenis-prevent
             data-lenis-prevent-wheel
             data-lenis-prevent-touch
@@ -512,6 +510,22 @@ export default function AdminServicesPage() {
           </div>
         </div>
       )}
+
+      {/* Delete Confirmation Modal */}
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Delete Service"
+        message={`Are you sure you want to delete "${deleteTarget?.title}"? This action cannot be undone.`}
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        variant="danger"
+        loading={deleteLoading}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
+
+      {/* Toast Notifications */}
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

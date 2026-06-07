@@ -3,12 +3,30 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView, useScroll, useTransform, type Variants } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { ExternalLink } from "lucide-react";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Card, CardImage } from "@/components/ui/card";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+
+// ===========================================
+// Project type from API
+// ===========================================
+
+interface ProjectItem {
+  _id: string;
+  title: string;
+  slug?: string;
+  category?: string;
+  shortDescription?: string;
+  description?: string;
+  technologies?: string[];
+  image?: string;
+  featured?: boolean;
+  href?: string;
+  isActive?: boolean;
+}
 
 // ===========================================
 // Hover Animation Variants
@@ -68,6 +86,24 @@ export function ProjectsSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.2 });
   const prefersReducedMotion = useReducedMotion();
+  const [projects, setProjects] = useState<ProjectItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchProjects() {
+      try {
+        const res = await fetch("/api/projects");
+        if (!res.ok) throw new Error("Failed to fetch projects");
+        const json = await res.json();
+        setProjects(json.data?.items ?? []);
+      } catch {
+        setProjects([]);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchProjects();
+  }, []);
 
   return (
     <Section id="projects" background="secondary" spacing="sm" withPattern>
@@ -110,14 +146,35 @@ export function ProjectsSection() {
         ref={containerRef}
         className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
       >
-        {projects.map((project, index) => (
-          <ProjectCard
-            key={project.title}
-            project={project}
-            index={index}
-            prefersReducedMotion={prefersReducedMotion}
-          />
-        ))}
+        {loading ? (
+          // Loading skeleton
+          Array.from({ length: 4 }).map((_, index) => (
+            <div
+              key={index}
+              className="bg-card-dark/40 rounded-2xl overflow-hidden animate-pulse"
+            >
+              <div className="aspect-video bg-white/5" />
+              <div className="p-5 md:p-6">
+                <div className="h-5 w-3/4 bg-white/10 rounded mb-3" />
+                <div className="h-4 w-full bg-white/5 rounded mb-2" />
+                <div className="h-4 w-2/3 bg-white/5 rounded mb-4" />
+                <div className="flex gap-2">
+                  <div className="h-6 w-16 bg-white/5 rounded-full" />
+                  <div className="h-6 w-16 bg-white/5 rounded-full" />
+                </div>
+              </div>
+            </div>
+          ))
+        ) : (
+          projects.map((project, index) => (
+            <ProjectCard
+              key={project._id || project.title}
+              project={project}
+              index={index}
+              prefersReducedMotion={prefersReducedMotion}
+            />
+          ))
+        )}
       </div>
     </Section>
   );
@@ -128,13 +185,17 @@ export function ProjectsSection() {
 // ===========================================
 
 interface ProjectCardProps {
-  project: (typeof projects)[0];
+  project: ProjectItem;
   index: number;
   prefersReducedMotion: boolean;
 }
 
 function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const projectHref = project.href || (project.slug ? `/projects/${project.slug}` : "/projects");
+  const projectImage = project.image || "/images/projects/project-1.webp";
+  const projectDescription = project.shortDescription || project.description || "";
+  const projectTechnologies = project.technologies || [];
 
   const { scrollYProgress } = useScroll({
     target: cardRef,
@@ -150,7 +211,7 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
       style={prefersReducedMotion ? {} : { opacity, y }}
       className="h-full"
     >
-      <Link href={project.href} className="block h-full">
+      <Link href={projectHref} className="block h-full">
         <motion.div
           initial="rest"
           whileHover="hover"
@@ -170,7 +231,7 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
                 variants={prefersReducedMotion ? {} : imageVariants}
               >
                 <Image
-                  src={project.image}
+                  src={projectImage}
                   alt={project.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
@@ -203,7 +264,7 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
               {/* Category Badge */}
               <div className="absolute top-4 left-4">
                 <span className="px-3 py-1.5 bg-background/80 backdrop-blur-sm rounded-full text-xs font-medium text-accent uppercase tracking-wider">
-                  {project.category}
+                  {project.category || "Project"}
                 </span>
               </div>
             </CardImage>
@@ -217,7 +278,7 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
 
               {/* Description */}
               <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1">
-                {project.description}
+                {projectDescription}
               </p>
 
               {/* Technologies with slide-up animation */}
@@ -225,7 +286,7 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
                 className="flex flex-wrap gap-2"
                 variants={prefersReducedMotion ? {} : tagContainerVariants}
               >
-                {project.technologies.map((tech) => (
+                {projectTechnologies.map((tech) => (
                   <motion.span
                     key={tech}
                     variants={prefersReducedMotion ? {} : tagVariants}
@@ -242,48 +303,5 @@ function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps)
     </motion.div>
   );
 }
-
-// ===========================================
-// Projects Data
-// ===========================================
-
-const projects = [
-  {
-    title: "E-Commerce Platform",
-    category: "Web Development",
-    description:
-      "A full-featured e-commerce platform with real-time inventory management and secure payment processing.",
-    technologies: ["Next.js", "Node.js", "MongoDB", "Stripe"],
-    href: "/projects/ecommerce-platform",
-    image: "/images/projects/project-1.webp",
-  },
-  {
-    title: "Healthcare Mobile App",
-    category: "Mobile Development",
-    description:
-      "Patient-centric healthcare app enabling appointment booking, telemedicine, and health tracking.",
-    technologies: ["React Native", "Firebase", "HealthKit"],
-    href: "/projects/healthcare-app",
-    image: "/images/projects/project-2.webp",
-  },
-  {
-    title: "AI Analytics Dashboard",
-    category: "AI & Machine Learning",
-    description:
-      "Intelligent analytics platform with predictive insights and automated reporting capabilities.",
-    technologies: ["Python", "TensorFlow", "React", "D3.js"],
-    href: "/projects/ai-analytics",
-    image: "/images/projects/project-3.webp",
-  },
-  {
-    title: "FinTech Solution",
-    category: "Cloud Solutions",
-    description:
-      "Secure financial technology platform with real-time transaction processing and fraud detection.",
-    technologies: ["AWS", "Kubernetes", "Node.js", "PostgreSQL"],
-    href: "/projects/fintech-solution",
-    image: "/images/projects/project-4.webp",
-  },
-];
 
 export default ProjectsSection;

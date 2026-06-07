@@ -13,6 +13,7 @@ export interface ITeam extends Document {
     twitter: string;
     linkedin: string;
     github: string;
+    portfolio: string;
   };
   order: number;
   isActive: boolean;
@@ -64,6 +65,7 @@ const TeamSchema = new Schema<ITeam>(
       twitter: { type: String, default: "" },
       linkedin: { type: String, default: "" },
       github: { type: String, default: "" },
+      portfolio: { type: String, default: "" },
     },
     order: {
       type: Number,

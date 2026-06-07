@@ -29,112 +29,21 @@ const categoryLabelByValue = Object.fromEntries(
   categories.map((category) => [category.value, category.label])
 );
 
-const projects = [
-  {
-    slug: "ecommerce-platform",
-    title: "E-Commerce Platform",
-    category: "web",
-    categoryLabel: "Web Development",
-    description: "A full-featured e-commerce platform with real-time inventory management, secure payment processing, and AI-powered product recommendations.",
-    image: "/images/projects/project-1.webp",
-    technologies: ["Next.js", "Node.js", "MongoDB", "Stripe"],
-    client: "FashionHub",
-    year: "2024",
-    featured: true,
-    liveUrl: "https://example.com/ecommerce",
-  },
-  {
-    slug: "healthcare-app",
-    title: "Healthcare Mobile App",
-    category: "mobile",
-    categoryLabel: "Mobile Development",
-    description: "Patient-centric healthcare app enabling appointment booking, telemedicine consultations, health tracking, and medication reminders.",
-    image: "/images/projects/project-2.webp",
-    technologies: ["React Native", "Firebase", "HealthKit"],
-    client: "MediCare Plus",
-    year: "2024",
-    featured: true,
-    liveUrl: "https://example.com/healthcare-app",
-  },
-  {
-    slug: "ai-analytics",
-    title: "AI Analytics Dashboard",
-    category: "ai",
-    categoryLabel: "AI & Machine Learning",
-    description: "Intelligent analytics platform with predictive insights, automated reporting capabilities, and natural language query processing.",
-    image: "/images/projects/project-3.webp",
-    technologies: ["Python", "TensorFlow", "React", "D3.js"],
-    client: "DataDrive Inc",
-    year: "2023",
-    featured: true,
-    liveUrl: "https://example.com/ai-analytics",
-  },
-  {
-    slug: "fintech-solution",
-    title: "FinTech Solution",
-    category: "cloud",
-    categoryLabel: "Cloud Solutions",
-    description: "Secure financial technology platform with real-time transaction processing, fraud detection, and compliance automation.",
-    image: "/images/projects/project-4.webp",
-    technologies: ["AWS", "Kubernetes", "Node.js", "PostgreSQL"],
-    client: "PaySecure",
-    year: "2023",
-    featured: false,
-    liveUrl: "https://example.com/fintech",
-  },
-  {
-    slug: "restaurant-ordering",
-    title: "Restaurant Ordering System",
-    category: "mobile",
-    categoryLabel: "Mobile Development",
-    description: "Cross-platform mobile app for restaurant ordering, table reservations, loyalty rewards, and contactless payment.",
-    image: "/images/projects/project-1.webp",
-    technologies: ["Flutter", "Firebase", "Stripe"],
-    client: "FoodieApp",
-    year: "2024",
-    featured: false,
-    liveUrl: "https://example.com/restaurant-app",
-  },
-  {
-    slug: "real-estate-portal",
-    title: "Real Estate Portal",
-    category: "web",
-    categoryLabel: "Web Development",
-    description: "Comprehensive property listing platform with virtual tours, mortgage calculator, and AI-powered property matching.",
-    image: "/images/projects/project-2.webp",
-    technologies: ["Next.js", "Prisma", "PostgreSQL", "Three.js"],
-    client: "PropSearch",
-    year: "2023",
-    featured: false,
-    liveUrl: "https://example.com/real-estate",
-  },
-  {
-    slug: "supply-chain-ai",
-    title: "Supply Chain AI",
-    category: "ai",
-    categoryLabel: "AI & Machine Learning",
-    description: "AI-powered supply chain optimization system with demand forecasting, inventory management, and route optimization.",
-    image: "/images/projects/project-3.webp",
-    technologies: ["Python", "PyTorch", "FastAPI", "AWS"],
-    client: "LogiTech Solutions",
-    year: "2024",
-    featured: false,
-    liveUrl: "https://example.com/supply-chain",
-  },
-  {
-    slug: "banking-app-redesign",
-    title: "Banking App Redesign",
-    category: "design",
-    categoryLabel: "UI/UX Design",
-    description: "Complete redesign of a banking app with improved UX, accessibility, and modern design system implementation.",
-    image: "/images/projects/project-4.webp",
-    technologies: ["Figma", "Principle", "Design System"],
-    client: "SecureBank",
-    year: "2024",
-    featured: false,
-    liveUrl: "https://example.com/banking-app",
-  },
-];
+interface ProjectCardItem {
+  slug: string;
+  title: string;
+  category: string;
+  categoryLabel: string;
+  description: string;
+  image: string;
+  technologies: string[];
+  client: string;
+  year: string;
+  featured: boolean;
+  liveUrl: string;
+}
+
+// Projects will be fetched from API in the component
 
 // ===========================================
 // Animation Hook
@@ -228,7 +137,7 @@ function FilterSection({
 // ===========================================
 
 interface ProjectCardProps {
-  project: typeof projects[0];
+  project: ProjectCardItem;
   index: number;
 }
 
@@ -379,10 +288,10 @@ function ProjectCard({ project, index }: ProjectCardProps) {
 // Projects Grid
 // ===========================================
 
-function ProjectsGrid({ filter, items }: { filter: string; items: typeof projects }) {
+function ProjectsGrid({ filter, items }: { filter: string; items: ProjectCardItem[] }) {
   const filteredProjects = filter === "all"
     ? items
-    : items.filter((project) => project.category === filter);
+    : items.filter((project: ProjectCardItem) => project.category === filter);
 
   return (
     <Section background="secondary" spacing="none" className="pb-10 pt-8">
@@ -462,7 +371,7 @@ function ProjectsCTA() {
 
 export default function ProjectsPage() {
   const [activeFilter, setActiveFilter] = useState("all");
-  const [projectItems, setProjectItems] = useState(projects);
+  const [projectItems, setProjectItems] = useState<ProjectCardItem[]>([]);
 
   useEffect(() => {
     let isMounted = true;

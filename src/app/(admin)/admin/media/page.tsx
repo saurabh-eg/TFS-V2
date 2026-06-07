@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Plus, Trash2, Search, Image, FileText } from "lucide-react";
 import { getAdminAuthHeaders } from "@/lib/admin/client";
+import { ConfirmModal } from "@/components/admin/ConfirmModal";
+import { ToastContainer, useToast } from "@/components/admin/Toast";
 
 interface MediaFile {
   publicId: string;
@@ -20,8 +22,15 @@ export default function AdminMediaPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [folderFilter, setFolderFilter] = useState("general");
   const [loading, setLoading] = useState(true);
+  const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [refreshIndex, setRefreshIndex] = useState(0);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Delete confirmation state
+  const [deleteTarget, setDeleteTarget] = useState<MediaFile | null>(null);
+  const [deleteLoading, setDeleteLoading] = useState(false);
+  const { toasts, addToast, dismissToast } = useToast();
 
   useEffect(() => {
     let active = true;
@@ -79,23 +88,70 @@ export default function AdminMediaPage() {
     [media, searchTerm]
   );
 
-  const handleDelete = async (publicId: string) => {
-    const confirmed = window.confirm("Delete this media asset?");
-    if (!confirmed) {
+  const handleDelete = (publicId: string) => {
+    const file = media.find((m) => m.publicId === publicId);
+    if (!file) return;
+    setDeleteTarget(file);
+  };
+
+  const confirmDelete = useCallback(async () => {
+    if (!deleteTarget) return;
+    setDeleteLoading(true);
+    try {
+      const response = await fetch(`/api/admin/media?publicId=${encodeURIComponent(deleteTarget.publicId)}`, {
+        method: "DELETE",
+        headers: getAdminAuthHeaders(),
+      });
+
+      if (!response.ok) {
+        const payload = await response.json().catch(() => null);
+        throw new Error(payload?.message || "Failed to delete media asset");
+      }
+
+      addToast("success", "Media asset deleted successfully");
+      setDeleteTarget(null);
+      setRefreshIndex((value) => value + 1);
+    } catch (deleteError) {
+      addToast("error", deleteError instanceof Error ? deleteError.message : "Failed to delete media asset");
+      setDeleteTarget(null);
+    } finally {
+      setDeleteLoading(false);
+    }
+  }, [deleteTarget, addToast]);
+
+  const handleUpload = async (file: File | null) => {
+    if (!file) {
       return;
     }
 
-    const response = await fetch(`/api/admin/media?publicId=${encodeURIComponent(publicId)}`, {
-      method: "DELETE",
-      headers: getAdminAuthHeaders(),
-    });
+    setUploading(true);
+    setError(null);
 
-    if (!response.ok) {
+    try {
+      const formData = new FormData();
+      formData.set("file", file);
+      formData.set("type", folderFilter);
+
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        headers: getAdminAuthHeaders(),
+        body: formData,
+      });
       const payload = await response.json().catch(() => null);
-      throw new Error(payload?.message || "Failed to delete media asset");
-    }
 
-    setRefreshIndex((value) => value + 1);
+      if (!response.ok || !payload?.success) {
+        throw new Error(payload?.message || "Failed to upload file");
+      }
+
+      setRefreshIndex((value) => value + 1);
+    } catch (uploadError) {
+      setError(uploadError instanceof Error ? uploadError.message : "Failed to upload file");
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    }
   };
 
   return (
@@ -105,9 +161,20 @@ export default function AdminMediaPage() {
           <h2 className="text-2xl font-bold text-white">Media Library</h2>
           <p className="text-[#999996] text-sm mt-1">Manage images, videos, and documents</p>
         </div>
-        <button className="flex items-center gap-2 px-4 py-2 bg-[#EB7416] text-black font-semibold rounded-lg hover:bg-[#FF8C2E] transition-colors">
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={(e) => void handleUpload(e.target.files?.[0] ?? null)}
+        />
+        <button
+          onClick={() => fileInputRef.current?.click()}
+          disabled={uploading}
+          className="flex items-center gap-2 px-4 py-2 bg-[#EB7416] text-black font-semibold rounded-lg hover:bg-[#FF8C2E] disabled:opacity-50 transition-colors"
+        >
           <Plus className="w-5 h-5" />
-          Upload File
+          {uploading ? "Uploading..." : "Upload File"}
         </button>
       </div>
 
@@ -180,7 +247,7 @@ export default function AdminMediaPage() {
                         <td className="px-6 py-4 text-[#999996] text-sm">{new Date(file.createdAt).toISOString().slice(0, 10)}</td>
                         <td className="px-6 py-4 text-right">
                           <button
-                            onClick={() => void handleDelete(file.publicId)}
+                            onClick={() => handleDelete(file.publicId)}
                             className="p-2 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -207,6 +274,19 @@ export default function AdminMediaPage() {
           </button>
         </div>
       </div>
+
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Delete Media"
+        message={`Are you sure you want to delete "${deleteTarget?.name}"? This action cannot be undone.`}
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        variant="danger"
+        loading={deleteLoading}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

@@ -10,8 +10,8 @@ export const createServiceSchema = z.object({
     .max(100, "Title cannot exceed 100 characters"),
   slug: z
     .string()
-    .min(1, "Slug is required")
-    .regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens"),
+    .regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens")
+    .optional(),
   shortDescription: z
     .string()
     .min(1, "Short description is required")

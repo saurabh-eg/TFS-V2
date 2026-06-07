@@ -322,7 +322,7 @@ async function getProjectData(slug: string) {
   const fallback = projectsData[slug as ProjectSlug];
 
   try {
-    const response = await fetch(`/api/projects/${slug}`);
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || ""}/api/projects/${slug}`);
     if (!response.ok) {
       return fallback;
     }

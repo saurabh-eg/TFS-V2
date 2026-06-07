@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Plus, Edit, Trash2, Search, X } from "lucide-react";
-import { getAdminAuthHeaders } from "@/lib/admin/client";
+import { adminFetch, getAdminAuthHeaders } from "@/lib/admin/client";
+import { ConfirmModal } from "@/components/admin/ConfirmModal";
+import { ToastContainer, useToast } from "@/components/admin/Toast";
 
 interface Project {
   _id: string;
@@ -14,6 +16,8 @@ interface Project {
   isActive: boolean;
   createdAt: string;
 }
+
+type ProjectModalMode = "create" | "edit";
 
 interface CreateProjectForm {
   title: string;
@@ -39,9 +43,17 @@ export default function AdminProjectsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [refreshIndex, setRefreshIndex] = useState(0);
-  const [showCreateModal, setShowCreateModal] = useState(false);
-  const [createLoading, setCreateLoading] = useState(false);
-  const [createError, setCreateError] = useState<string | null>(null);
+
+  // Delete confirmation state
+  const [deleteTarget, setDeleteTarget] = useState<Project | null>(null);
+  const [deleteLoading, setDeleteLoading] = useState(false);
+  const { toasts, addToast, dismissToast } = useToast();
+
+  const [modalMode, setModalMode] = useState<ProjectModalMode>("create");
+  const [showProjectModal, setShowProjectModal] = useState(false);
+  const [editingSlug, setEditingSlug] = useState<string | null>(null);
+  const [projectLoading, setProjectLoading] = useState(false);
+  const [projectError, setProjectError] = useState<string | null>(null);
   const [formData, setFormData] = useState<CreateProjectForm>({
     title: "",
     slug: "",
@@ -59,52 +71,135 @@ export default function AdminProjectsPage() {
     isActive: true,
   });
 
+  const resetForm = () => {
+    setFormData({
+      title: "",
+      slug: "",
+      client: "",
+      category: "web",
+      shortDescription: "",
+      description: "",
+      coverImage: "",
+      challenge: "",
+      solution: "",
+      results: "",
+      technologies: [],
+      liveUrl: "",
+      featured: false,
+      isActive: true,
+    });
+  };
+
+  const openCreateProjectModal = () => {
+    setModalMode("create");
+    setEditingSlug(null);
+    setProjectError(null);
+    resetForm();
+    setShowProjectModal(true);
+  };
+
+  const openEditProjectModal = async (project: Project) => {
+    setProjectError(null);
+
+    try {
+      const response = await fetch(`/api/admin/projects/${project._id}`, {
+        cache: "no-store",
+        headers: getAdminAuthHeaders(),
+      });
+      const payload = await response.json().catch(() => null);
+      const data = payload?.data ?? null;
+
+      setModalMode("edit");
+      setEditingSlug(project._id);
+      setFormData({
+        title: data?.title || project.title,
+        slug: data?.slug || project.slug,
+        client: data?.client || project.client || "",
+        category: data?.category || project.category || "web",
+        shortDescription: data?.shortDescription || "",
+        description: data?.description || "",
+        coverImage: data?.coverImage || "",
+        challenge: data?.challenge || "",
+        solution: data?.solution || "",
+        results: data?.results || "",
+        technologies: Array.isArray(data?.technologies) ? data.technologies : [],
+        liveUrl: data?.liveUrl || "",
+        featured: typeof data?.featured === "boolean" ? data.featured : project.featured,
+        isActive: typeof data?.isActive === "boolean" ? data.isActive : project.isActive,
+      });
+      setShowProjectModal(true);
+    } catch {
+      setModalMode("edit");
+      setEditingSlug(project._id);
+      setFormData({
+        title: project.title,
+        slug: project.slug,
+        client: project.client || "",
+        category: project.category || "web",
+        shortDescription: "",
+        description: "",
+        coverImage: "",
+        challenge: "",
+        solution: "",
+        results: "",
+        technologies: [],
+        liveUrl: "",
+        featured: project.featured,
+        isActive: project.isActive,
+      });
+      setShowProjectModal(true);
+    }
+  };
+
+  const closeProjectModal = () => {
+    setShowProjectModal(false);
+    setProjectError(null);
+    setEditingSlug(null);
+    resetForm();
+  };
+
   useEffect(() => {
     let active = true;
+
+    const applyProjects = (items: Project[]) => {
+      if (active) {
+        setProjects(items);
+      }
+    };
+
+    const readItems = (payload: unknown) => {
+      const data = payload as {
+        data?: {
+          items?: Project[];
+          projects?: { items?: Project[] };
+        };
+      };
+
+      return data?.data?.items ?? data?.data?.projects?.items ?? [];
+    };
 
     const loadProjects = async () => {
       try {
         setLoading(true);
         setError(null);
-        const response = await fetch("/api/admin/projects?limit=100", {
+        const response = await adminFetch("/api/admin/projects?limit=100", {
           headers: getAdminAuthHeaders(),
         });
 
-        if (!response.ok) {
-          const fallback = await fetch("/api/admin/dev-seed");
-          if (fallback.ok) {
-            const fp = await fallback.json();
-            setProjects(fp.data?.projects?.items ?? []);
+        if (response.ok) {
+          const payload = await response.json();
+          if (payload.success) {
+            applyProjects(readItems(payload));
             return;
           }
-          const payload = await response.json().catch(() => ({}));
-          throw new Error(payload.message || "Failed to load projects");
         }
 
-        const payload = await response.json();
-        if (!payload.success) {
-          throw new Error(payload.message || "Failed to load projects");
-        }
-
-        if (active) {
-          setProjects(payload.data?.items ?? []);
-        }
+        const payload = await response.json().catch(() => ({}));
+        throw new Error(payload.message || "Failed to load projects");
       } catch (loadError) {
         if (active) {
-          try {
-            const fallback = await fetch("/api/admin/dev-seed");
-            if (fallback.ok) {
-              const fp = await fallback.json();
-              setProjects(fp.data?.projects?.items ?? []);
-              setError(null);
-            } else {
-              setError(loadError instanceof Error ? loadError.message : "Failed to load projects");
-              setProjects([]);
-            }
-          } catch {
-            setError(loadError instanceof Error ? loadError.message : "Failed to load projects");
-            setProjects([]);
-          }
+          setError(loadError instanceof Error ? loadError.message : "Failed to load projects");
+          applyProjects([]);
         }
       } finally {
         if (active) {
@@ -124,7 +219,7 @@ export default function AdminProjectsPage() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const original = document.body.style.overflow;
-    if (showCreateModal) {
+    if (showProjectModal) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = original || "";
@@ -133,7 +228,7 @@ export default function AdminProjectsPage() {
     return () => {
       document.body.style.overflow = original || "";
     };
-  }, [showCreateModal]);
+  }, [showProjectModal]);
 
   const filteredProjects = useMemo(
     () =>
@@ -153,33 +248,46 @@ export default function AdminProjectsPage() {
     [projects, searchTerm, statusFilter]
   );
 
-  const handleDelete = async (slug: string) => {
-    const confirmed = window.confirm("Delete this project?");
-    if (!confirmed) {
-      return;
-    }
-
-    const response = await fetch(`/api/projects/${slug}`, {
-      method: "DELETE",
-      headers: getAdminAuthHeaders(),
-    });
-
-    if (!response.ok) {
-      const payload = await response.json().catch(() => null);
-      throw new Error(payload?.message || "Failed to delete project");
-    }
-
-    setRefreshIndex((value) => value + 1);
+  const handleDelete = (slug: string) => {
+    const project = projects.find((p) => p.slug === slug);
+    if (!project) return;
+    setDeleteTarget(project);
   };
 
-  const handleCreateProject = async (e: React.FormEvent) => {
+  const confirmDelete = useCallback(async () => {
+    if (!deleteTarget) return;
+    setDeleteLoading(true);
+    try {
+      const response = await fetch(`/api/admin/projects/${deleteTarget._id}`, {
+        method: "DELETE",
+        headers: getAdminAuthHeaders(),
+      });
+
+      if (!response.ok) {
+        const payload = await response.json().catch(() => null);
+        throw new Error(payload?.message || "Failed to delete project");
+      }
+
+      addToast("success", `"${deleteTarget.title}" has been deleted`);
+      setDeleteTarget(null);
+      setRefreshIndex((value) => value + 1);
+    } catch (deleteError) {
+      addToast("error", deleteError instanceof Error ? deleteError.message : "Failed to delete project");
+      setDeleteTarget(null);
+    } finally {
+      setDeleteLoading(false);
+    }
+  }, [deleteTarget, addToast]);
+
+  const handleProjectSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setCreateError(null);
-    setCreateLoading(true);
+    setProjectError(null);
+    setProjectLoading(true);
 
     try {
-      const response = await fetch("/api/projects", {
-        method: "POST",
+      const isEditMode = modalMode === "edit" && Boolean(editingSlug);
+      const response = await adminFetch(isEditMode ? `/api/admin/projects/${editingSlug}` : "/api/admin/projects", {
+        method: isEditMode ? "PUT" : "POST",
         headers: {
           ...Object.fromEntries(getAdminAuthHeaders()),
           "Content-Type": "application/json",
@@ -193,28 +301,12 @@ export default function AdminProjectsPage() {
         throw new Error(payload.message || "Failed to create project");
       }
 
-      setShowCreateModal(false);
-      setFormData({
-        title: "",
-        slug: "",
-        client: "",
-        category: "web",
-        shortDescription: "",
-        description: "",
-        coverImage: "",
-        challenge: "",
-        solution: "",
-        results: "",
-        technologies: [],
-        liveUrl: "",
-        featured: false,
-        isActive: true,
-      });
+      closeProjectModal();
       setRefreshIndex((value) => value + 1);
     } catch (err) {
-      setCreateError(err instanceof Error ? err.message : "Failed to create project");
+      setProjectError(err instanceof Error ? err.message : "Failed to save project");
     } finally {
-      setCreateLoading(false);
+      setProjectLoading(false);
     }
   };
 
@@ -233,7 +325,7 @@ export default function AdminProjectsPage() {
           <p className="text-[#999996] text-sm mt-1">Manage your portfolio projects</p>
         </div>
         <button
-          onClick={() => setShowCreateModal(true)}
+          onClick={openCreateProjectModal}
           className="flex items-center gap-2 px-4 py-2 bg-[#EB7416] text-black font-semibold rounded-lg hover:bg-[#FF8C2E] transition-colors"
         >
           <Plus className="w-5 h-5" />
@@ -312,11 +404,15 @@ export default function AdminProjectsPage() {
                       <td className="px-6 py-4 text-[#999996] text-sm">{new Date(project.createdAt).toISOString().slice(0, 10)}</td>
                       <td className="px-6 py-4 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <button className="p-2 hover:bg-blue-500/10 rounded-lg text-blue-400 transition-colors" title="Edit coming soon">
+                          <button
+                            onClick={() => openEditProjectModal(project)}
+                            className="p-2 hover:bg-blue-500/10 rounded-lg text-blue-400 transition-colors"
+                            title="Edit project"
+                          >
                             <Edit className="w-4 h-4" />
                           </button>
                           <button
-                            onClick={() => void handleDelete(project.slug)}
+                            onClick={() => handleDelete(project.slug)}
                             className="p-2 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -345,11 +441,11 @@ export default function AdminProjectsPage() {
       </div>
 
       {/* Create Project Modal */}
-      {showCreateModal && (
+      {showProjectModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center overflow-y-auto z-50 p-4">
           <div
             className="bg-[#0a0a0a] border border-[#282926] rounded-xl p-6 w-full max-w-3xl max-h-[90vh] overflow-y-auto admin-modal-scrollbar"
-            style={{ WebkitOverflowScrolling: "touch", overscrollBehavior: "contain" as any }}
+            style={{ WebkitOverflowScrolling: "touch", overscrollBehavior: "contain" }}
             data-lenis-prevent
             data-lenis-prevent-wheel
             data-lenis-prevent-touch
@@ -362,19 +458,21 @@ export default function AdminProjectsPage() {
             `}</style>
           <div className="bg-[#0a0a0a] border border-[#282926] rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="sticky top-0 flex items-center justify-between p-6 border-b border-[#282926] bg-[#0a0a0a]">
-              <h3 className="text-2xl font-bold text-white">Create New Project</h3>
+              <h3 className="text-2xl font-bold text-white">
+                {modalMode === "edit" ? "Edit Project" : "Create New Project"}
+              </h3>
               <button
-                onClick={() => setShowCreateModal(false)}
+                onClick={closeProjectModal}
                 className="p-1 hover:bg-[#282926] rounded-lg transition-colors"
               >
                 <X className="w-5 h-5 text-[#999996]" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateProject} className="p-6 space-y-6">
-              {createError && (
+            <form onSubmit={handleProjectSubmit} className="p-6 space-y-6">
+              {projectError && (
                 <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm">
-                  {createError}
+                  {projectError}
                 </div>
               )}
 
@@ -549,14 +647,14 @@ export default function AdminProjectsPage() {
               <div className="flex gap-3 pt-4">
                 <button
                   type="submit"
-                  disabled={createLoading}
+                  disabled={projectLoading}
                   className="flex-1 px-4 py-2 bg-[#EB7416] text-black font-semibold rounded-lg hover:bg-[#FF8C2E] disabled:opacity-50 transition-colors"
                 >
-                  {createLoading ? "Creating..." : "Create Project"}
+                  {projectLoading ? "Saving..." : modalMode === "edit" ? "Update Project" : "Create Project"}
                 </button>
                 <button
                   type="button"
-                  onClick={() => setShowCreateModal(false)}
+                  onClick={closeProjectModal}
                   className="flex-1 px-4 py-2 bg-[#282926] text-[#bcbdb9] font-semibold rounded-lg hover:bg-[#1a1a1a] transition-colors"
                 >
                   Cancel
@@ -567,6 +665,19 @@ export default function AdminProjectsPage() {
         </div>
       </div>
       )}
+
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Delete Project"
+        message={`Are you sure you want to delete "${deleteTarget?.title}"? This action cannot be undone.`}
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        variant="danger"
+        loading={deleteLoading}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

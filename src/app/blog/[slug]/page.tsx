@@ -735,33 +735,38 @@ async function getBlogPostData(slug: string) {
   const fallback = blogPostsData[slug];
 
   try {
-    const response = await fetch(`/api/blog/${slug}`);
-    if (!response.ok) {
-      return fallback;
-    }
+    // Use dynamic import for server-side DB access
+    const { connectDB } = await import("@/lib/db/connect");
+    const { BlogPost } = await import("@/lib/db/models");
 
-    const payload = await response.json();
-    const post = payload?.data?.post;
+    await connectDB();
+    const post = await BlogPost.findOne({ slug, published: true }).populate("author", "name image role").lean();
 
     if (!post) {
-      return fallback;
+      return fallback || null;
     }
 
+    const authorName = typeof post.author === "object" && post.author ? (post.author as { name?: string }).name || "Admin" : "Admin";
+    const authorImage = typeof post.author === "object" && post.author ? (post.author as { image?: string }).image || "/images/team/team-1.webp" : "/images/team/team-1.webp";
+
     return {
-      ...fallback,
       slug: post.slug,
       title: post.title,
-      excerpt: post.excerpt,
-      content: post.content,
-      image: post.coverImage || fallback?.image,
-      category: post.category || fallback?.category,
-      author: typeof post.author === "object" && post.author ? post.author.name : fallback?.author,
-      authorImage: typeof post.author === "object" && post.author ? post.author.image || fallback?.authorImage : fallback?.authorImage,
+      excerpt: post.excerpt || "",
+      content: post.content || "",
+      image: post.coverImage || fallback?.image || "/images/hero/hero-bg-1.webp",
+      category: post.category || fallback?.category || "Technology",
+      categoryLabel: post.category || fallback?.categoryLabel || "Technology",
+      author: authorName,
+      authorRole: fallback?.authorRole || "",
+      authorImage,
+      authorBio: fallback?.authorBio || "",
+      date: post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : fallback?.date || "",
       readTime: `${post.readTime || 5} min read`,
-      tags: post.tags || fallback?.tags,
+      tags: post.tags || fallback?.tags || [],
     };
   } catch {
-    return fallback;
+    return fallback || null;
   }
 }
 

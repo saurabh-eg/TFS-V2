@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const createTeamSchema = z.object({
   name: z.string().min(1, "Name is required").max(100, "Name cannot exceed 100 characters"),
-  slug: z.string().min(1, "Slug is required").regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens"),
+  slug: z.string().regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens").optional(),
   position: z.string().optional().default(""),
   bio: z.string().optional().default(""),
   image: z.string().optional().default(""),
@@ -12,7 +12,8 @@ export const createTeamSchema = z.object({
     twitter: z.string().optional().default(""),
     linkedin: z.string().optional().default(""),
     github: z.string().optional().default(""),
-  }).optional().default({ twitter: "", linkedin: "", github: "" }),
+    portfolio: z.string().optional().default(""),
+  }).optional().default({ twitter: "", linkedin: "", github: "", portfolio: "" }),
   order: z.number().optional().default(0),
   isActive: z.boolean().optional().default(true),
   seo: z.object({

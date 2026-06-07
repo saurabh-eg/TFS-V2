@@ -4,6 +4,10 @@ import { Project } from "@/lib/db/models";
 import { createProjectSchema } from "@/lib/validations";
 import { buildSearchFilter, parsePagination, sendError, sendSuccess, sendValidationError, toPlain } from "@/lib/api/http";
 import { requireAdmin } from "@/lib/api/route-auth";
+import slugify from "slugify";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 export async function GET(request: NextRequest) {
   try {
@@ -39,14 +43,9 @@ export async function GET(request: NextRequest) {
     return sendSuccess(
       {
         items: [],
-        pagination: {
-          page: 1,
-          limit: 12,
-          total: 0,
-          pages: 1,
-        },
+        pagination: { page: 1, limit: 12, total: 0, pages: 1 },
       },
-      "Projects loaded from fallback"
+      "Projects loaded"
     );
   }
 }
@@ -58,13 +57,27 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    await connectDB();
     const body = await request.json();
-    const payload = createProjectSchema.parse(body);
-    const project = await Project.create(payload);
+    const result = createProjectSchema.safeParse(body);
 
-    return sendSuccess(toPlain(project), "Project created", 201);
+    if (!result.success) {
+      return sendValidationError(result.error);
+    }
+
+    const data = result.data;
+
+    if (!data.slug) {
+      data.slug = slugify(data.title, { lower: true, strict: true });
+    }
+
+    await connectDB();
+    const project = await Project.create(data);
+
+    return sendSuccess(toPlain(project.toObject()), "Project created", 201);
   } catch (error) {
-    return sendValidationError(error);
+    return sendError(
+      error instanceof Error ? error.message : "Failed to create project",
+      500
+    );
   }
 }

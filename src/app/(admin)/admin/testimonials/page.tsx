@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Plus, Edit, Trash2, Search, Star, X } from "lucide-react";
 import { getAdminAuthHeaders } from "@/lib/admin/client";
+import { ConfirmModal } from "@/components/admin/ConfirmModal";
+import { ToastContainer, useToast } from "@/components/admin/Toast";
 
 interface Testimonial {
   _id: string;
@@ -36,6 +38,11 @@ export default function AdminTestimonialsPage() {
   const [error, setError] = useState<string | null>(null);
   const [refreshIndex, setRefreshIndex] = useState(0);
 
+  // Delete confirmation state
+  const [deleteTarget, setDeleteTarget] = useState<Testimonial | null>(null);
+  const [deleteLoading, setDeleteLoading] = useState(false);
+  const { toasts, addToast, dismissToast } = useToast();
+
   // Modal state
   const [showModal, setShowModal] = useState(false);
   const [editingTestimonial, setEditingTestimonial] = useState<Testimonial | null>(null);
@@ -64,12 +71,6 @@ export default function AdminTestimonialsPage() {
         });
 
         if (!response.ok) {
-          const fallback = await fetch("/api/admin/dev-seed");
-          if (fallback.ok) {
-            const fp = await fallback.json();
-            setTestimonials(fp.data?.testimonials?.items ?? []);
-            return;
-          }
           const payload = await response.json().catch(() => ({}));
           throw new Error(payload.message || "Failed to load testimonials");
         }
@@ -84,20 +85,8 @@ export default function AdminTestimonialsPage() {
         }
       } catch (loadError) {
         if (active) {
-          try {
-            const fallback = await fetch("/api/admin/dev-seed");
-            if (fallback.ok) {
-              const fp = await fallback.json();
-              setTestimonials(fp.data?.testimonials?.items ?? []);
-              setError(null);
-            } else {
-              setError(loadError instanceof Error ? loadError.message : "Failed to load testimonials");
-              setTestimonials([]);
-            }
-          } catch {
-            setError(loadError instanceof Error ? loadError.message : "Failed to load testimonials");
-            setTestimonials([]);
-          }
+          setError(loadError instanceof Error ? loadError.message : "Failed to load testimonials");
+          setTestimonials([]);
         }
       } finally {
         if (active) {
@@ -188,7 +177,7 @@ export default function AdminTestimonialsPage() {
     setFormLoading(true);
 
     try {
-      const url = editingTestimonial ? `/api/testimonials/${editingTestimonial._id}` : "/api/testimonials";
+      const url = editingTestimonial ? `/api/admin/testimonials/${editingTestimonial._id}` : "/api/admin/testimonials";
       const method = editingTestimonial ? "PUT" : "POST";
 
       const payload = {
@@ -206,7 +195,7 @@ export default function AdminTestimonialsPage() {
         method,
         headers: {
           "Content-Type": "application/json",
-          ...getAdminAuthHeaders(),
+          ...Object.fromEntries(getAdminAuthHeaders()),
         },
         body: JSON.stringify(payload),
       });
@@ -242,14 +231,17 @@ export default function AdminTestimonialsPage() {
     [searchTerm, testimonials, statusFilter]
   );
 
-  const handleDelete = async (id: string) => {
-    const confirmed = window.confirm("Delete this testimonial?");
-    if (!confirmed) {
-      return;
-    }
+  const handleDelete = (id: string) => {
+    const testimonial = testimonials.find((t) => t._id === id);
+    if (!testimonial) return;
+    setDeleteTarget(testimonial);
+  };
 
+  const confirmDelete = useCallback(async () => {
+    if (!deleteTarget) return;
+    setDeleteLoading(true);
     try {
-      const response = await fetch(`/api/testimonials/${id}`, {
+      const response = await fetch(`/api/admin/testimonials/${deleteTarget._id}`, {
         method: "DELETE",
         headers: getAdminAuthHeaders(),
       });
@@ -259,11 +251,16 @@ export default function AdminTestimonialsPage() {
         throw new Error(payload?.message || "Failed to delete testimonial");
       }
 
+      addToast("success", `"${deleteTarget.clientName}" has been deleted`);
+      setDeleteTarget(null);
       setRefreshIndex((value) => value + 1);
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Failed to delete testimonial");
+      addToast("error", err instanceof Error ? err.message : "Failed to delete testimonial");
+      setDeleteTarget(null);
+    } finally {
+      setDeleteLoading(false);
     }
-  };
+  }, [deleteTarget, addToast]);
 
   return (
     <div className="space-y-6">
@@ -361,7 +358,7 @@ export default function AdminTestimonialsPage() {
                             <Edit className="w-4 h-4" />
                           </button>
                           <button
-                            onClick={() => void handleDelete(testimonial._id)}
+                            onClick={() => handleDelete(testimonial._id)}
                             className="p-2 hover:bg-red-500/10 rounded-lg text-red-400 transition-colors"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -394,7 +391,7 @@ export default function AdminTestimonialsPage() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center overflow-y-auto z-50 p-4">
           <div
             className="bg-[#0a0a0a] border border-[#282926] rounded-xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto admin-modal-scrollbar"
-            style={{ WebkitOverflowScrolling: "touch", overscrollBehavior: "contain" as any }}
+            style={{ WebkitOverflowScrolling: "touch", overscrollBehavior: "contain" }}
             data-lenis-prevent
             data-lenis-prevent-wheel
             data-lenis-prevent-touch
@@ -539,6 +536,19 @@ export default function AdminTestimonialsPage() {
           </div>
         </div>
       )}
+
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Delete Testimonial"
+        message={`Are you sure you want to delete "${deleteTarget?.clientName}"? This action cannot be undone.`}
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        variant="danger"
+        loading={deleteLoading}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

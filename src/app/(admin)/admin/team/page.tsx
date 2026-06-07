@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useCallback } from "react";
 import { Plus, Edit, Trash2, Search, X } from "lucide-react";
 import { getAdminAuthHeaders } from "@/lib/admin/client";
+import { ConfirmModal } from "@/components/admin/ConfirmModal";
+import { ToastContainer, useToast } from "@/components/admin/Toast";
 
 interface TeamMember {
   _id: string;
@@ -13,6 +15,12 @@ interface TeamMember {
   email?: string;
   image?: string;
   phone?: string;
+  social?: {
+    twitter: string;
+    linkedin: string;
+    github: string;
+    portfolio: string;
+  };
   isActive: boolean;
   order?: number;
   createdAt: string;
@@ -28,6 +36,12 @@ interface CreateTeamForm {
   image: string;
   isActive: boolean;
   order: number;
+  social: {
+    twitter: string;
+    linkedin: string;
+    github: string;
+    portfolio: string;
+  };
 }
 
 export default function AdminTeamPage() {
@@ -43,6 +57,12 @@ export default function AdminTeamPage() {
   const [editingMember, setEditingMember] = useState<TeamMember | null>(null);
   const [formLoading, setFormLoading] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+
+  // Confirm delete modal state
+  const [deleteTarget, setDeleteTarget] = useState<TeamMember | null>(null);
+  const [deleteLoading, setDeleteLoading] = useState(false);
+  const { toasts, addToast, dismissToast } = useToast();
+
   const [formData, setFormData] = useState<CreateTeamForm>({
     name: "",
     slug: "",
@@ -53,6 +73,12 @@ export default function AdminTeamPage() {
     image: "",
     isActive: true,
     order: 1,
+    social: {
+      twitter: "",
+      linkedin: "",
+      github: "",
+      portfolio: "",
+    },
   });
 
   useEffect(() => {
@@ -67,12 +93,6 @@ export default function AdminTeamPage() {
         });
 
         if (!response.ok) {
-          const fallback = await fetch("/api/admin/dev-seed");
-          if (fallback.ok) {
-            const fp = await fallback.json();
-            setTeam(fp.data?.team?.items ?? []);
-            return;
-          }
           const payload = await response.json().catch(() => ({}));
           throw new Error(payload.message || "Failed to load team members");
         }
@@ -87,20 +107,8 @@ export default function AdminTeamPage() {
         }
       } catch (loadError) {
         if (active) {
-          try {
-            const fallback = await fetch("/api/admin/dev-seed");
-            if (fallback.ok) {
-              const fp = await fallback.json();
-              setTeam(fp.data?.team?.items ?? []);
-              setError(null);
-            } else {
-              setError(loadError instanceof Error ? loadError.message : "Failed to load team members");
-              setTeam([]);
-            }
-          } catch {
-            setError(loadError instanceof Error ? loadError.message : "Failed to load team members");
-            setTeam([]);
-          }
+          setError(loadError instanceof Error ? loadError.message : "Failed to load team members");
+          setTeam([]);
         }
       } finally {
         if (active) {
@@ -143,6 +151,12 @@ export default function AdminTeamPage() {
       image: "",
       isActive: true,
       order: 1,
+      social: {
+        twitter: "",
+        linkedin: "",
+        github: "",
+        portfolio: "",
+      },
     });
     setFormError(null);
     setShowModal(true);
@@ -160,6 +174,12 @@ export default function AdminTeamPage() {
       image: member.image || "",
       isActive: member.isActive,
       order: member.order || 1,
+      social: {
+        twitter: member.social?.twitter || "",
+        linkedin: member.social?.linkedin || "",
+        github: member.social?.github || "",
+        portfolio: member.social?.portfolio || "",
+      },
     });
     setFormError(null);
     setShowModal(true);
@@ -178,6 +198,29 @@ export default function AdminTeamPage() {
       }
       return updated;
     });
+  };
+
+  const handleSocialChange = (field: keyof CreateTeamForm["social"], value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      social: { ...prev.social, [field]: value },
+    }));
+  };
+
+  const handleImageUpload = async (file: File) => {
+    const uploadData = new FormData();
+    uploadData.set("file", file);
+    uploadData.set("category", "team");
+
+    const response = await fetch("/api/admin/media", {
+      method: "POST",
+      headers: getAdminAuthHeaders(),
+      body: uploadData,
+    });
+
+    if (!response.ok) throw new Error("Upload failed");
+    const result = await response.json();
+    return result.data.url;
   };
 
   const handleSaveTeam = async (e: React.FormEvent) => {
@@ -200,7 +243,7 @@ export default function AdminTeamPage() {
     setFormLoading(true);
 
     try {
-      const url = editingMember ? `/api/team/${editingMember.slug}` : "/api/team";
+      const url = editingMember ? `/api/admin/team/${editingMember._id}` : "/api/admin/team";
       const method = editingMember ? "PUT" : "POST";
 
       const payload = {
@@ -213,13 +256,14 @@ export default function AdminTeamPage() {
         image: formData.image,
         isActive: formData.isActive,
         order: formData.order,
+        social: formData.social,
       };
 
       const response = await fetch(url, {
         method,
         headers: {
           "Content-Type": "application/json",
-          ...getAdminAuthHeaders(),
+          ...Object.fromEntries(getAdminAuthHeaders()),
         },
         body: JSON.stringify(payload),
       });
@@ -256,13 +300,17 @@ export default function AdminTeamPage() {
   );
 
   const handleDelete = async (slug: string) => {
-    const confirmed = window.confirm("Delete this team member?");
-    if (!confirmed) {
-      return;
-    }
+    const member = team.find((m) => m.slug === slug);
+    if (!member) return;
+    setDeleteTarget(member);
+  };
+
+  const confirmDelete = useCallback(async () => {
+    if (!deleteTarget) return;
+    setDeleteLoading(true);
 
     try {
-      const response = await fetch(`/api/team/${slug}`, {
+      const response = await fetch(`/api/admin/team/${deleteTarget._id}`, {
         method: "DELETE",
         headers: getAdminAuthHeaders(),
       });
@@ -272,11 +320,16 @@ export default function AdminTeamPage() {
         throw new Error(payload?.message || "Failed to delete team member");
       }
 
+      addToast("success", `"${deleteTarget.name}" has been deleted successfully.`);
+      setDeleteTarget(null);
       setRefreshIndex((value) => value + 1);
     } catch (err) {
-      alert(err instanceof Error ? err.message : "Failed to delete team member");
+      addToast("error", err instanceof Error ? err.message : "Failed to delete team member");
+      setDeleteTarget(null);
+    } finally {
+      setDeleteLoading(false);
     }
-  };
+  }, [deleteTarget, addToast]);
 
   return (
     <div className="space-y-6">
@@ -399,7 +452,7 @@ export default function AdminTeamPage() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center overflow-y-auto z-50 p-4">
           <div
             className="bg-[#0a0a0a] border border-[#282926] rounded-xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto admin-modal-scrollbar"
-            style={{ WebkitOverflowScrolling: "touch", overscrollBehavior: "contain" as any }}
+            style={{ WebkitOverflowScrolling: "touch", overscrollBehavior: "contain" }}
             data-lenis-prevent
             data-lenis-prevent-wheel
             data-lenis-prevent-touch
@@ -495,15 +548,102 @@ export default function AdminTeamPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#bcbdb9] mb-2">Image URL</label>
-                <input
-                  type="text"
-                  value={formData.image}
-                  onChange={(e) => handleFormChange("image", e.target.value)}
-                  className="w-full px-4 py-2 bg-[#0a0a0a] border border-[#282926] rounded-lg text-white focus:outline-none focus:border-[#EB7416]"
-                  disabled={formLoading}
-                  placeholder="/images/team/member.jpg"
-                />
+                <label className="block text-sm font-medium text-[#bcbdb9] mb-2">Image</label>
+                <div className="space-y-3">
+                  {formData.image && (
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={formData.image}
+                        alt="Preview"
+                        className="w-16 h-16 rounded-lg object-cover border border-[#282926]"
+                      />
+                      <span className="text-xs text-[#999996] truncate flex-1">{formData.image}</span>
+                    </div>
+                  )}
+                  <div className="flex gap-2">
+                    <label className="px-4 py-2 bg-[#282926] text-[#bcbdb9] rounded-lg hover:bg-[#383835] transition-colors cursor-pointer text-sm">
+                      Upload Image
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        disabled={formLoading}
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          try {
+                            setFormLoading(true);
+                            const url = await handleImageUpload(file);
+                            handleFormChange("image", url);
+                          } catch {
+                            setFormError("Image upload failed. Please try again.");
+                          } finally {
+                            setFormLoading(false);
+                          }
+                        }}
+                      />
+                    </label>
+                  </div>
+                  <input
+                    type="text"
+                    value={formData.image}
+                    onChange={(e) => handleFormChange("image", e.target.value)}
+                    className="w-full px-4 py-2 bg-[#0a0a0a] border border-[#282926] rounded-lg text-white focus:outline-none focus:border-[#EB7416] text-sm"
+                    disabled={formLoading}
+                    placeholder="Or enter image URL manually"
+                  />
+                </div>
+              </div>
+
+              {/* Social Links Section */}
+              <div className="border-t border-[#282926] pt-4">
+                <label className="block text-sm font-medium text-[#bcbdb9] mb-3">Social Links</label>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs text-[#999996] mb-1">LinkedIn URL</label>
+                    <input
+                      type="text"
+                      value={formData.social.linkedin}
+                      onChange={(e) => handleSocialChange("linkedin", e.target.value)}
+                      className="w-full px-4 py-2 bg-[#0a0a0a] border border-[#282926] rounded-lg text-white focus:outline-none focus:border-[#EB7416] text-sm"
+                      disabled={formLoading}
+                      placeholder="https://linkedin.com/in/..."
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-[#999996] mb-1">GitHub URL</label>
+                    <input
+                      type="text"
+                      value={formData.social.github}
+                      onChange={(e) => handleSocialChange("github", e.target.value)}
+                      className="w-full px-4 py-2 bg-[#0a0a0a] border border-[#282926] rounded-lg text-white focus:outline-none focus:border-[#EB7416] text-sm"
+                      disabled={formLoading}
+                      placeholder="https://github.com/..."
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-[#999996] mb-1">Twitter/X URL</label>
+                    <input
+                      type="text"
+                      value={formData.social.twitter}
+                      onChange={(e) => handleSocialChange("twitter", e.target.value)}
+                      className="w-full px-4 py-2 bg-[#0a0a0a] border border-[#282926] rounded-lg text-white focus:outline-none focus:border-[#EB7416] text-sm"
+                      disabled={formLoading}
+                      placeholder="https://x.com/..."
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-[#999996] mb-1">Portfolio URL</label>
+                    <input
+                      type="text"
+                      value={formData.social.portfolio}
+                      onChange={(e) => handleSocialChange("portfolio", e.target.value)}
+                      className="w-full px-4 py-2 bg-[#0a0a0a] border border-[#282926] rounded-lg text-white focus:outline-none focus:border-[#EB7416] text-sm"
+                      disabled={formLoading}
+                      placeholder="https://portfolio.dev"
+                    />
+                  </div>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
@@ -551,6 +691,22 @@ export default function AdminTeamPage() {
           </div>
         </div>
       )}
+
+      {/* Delete Confirmation Modal */}
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Delete Team Member"
+        message={`Are you sure you want to delete "${deleteTarget?.name}"? This action cannot be undone.`}
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
+        variant="danger"
+        loading={deleteLoading}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
+
+      {/* Toast Notifications */}
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
     </div>
   );
 }

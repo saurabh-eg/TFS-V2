@@ -61,7 +61,10 @@ export async function POST(request: NextRequest) {
     await connectDB();
     const body = await request.json();
     const payload = createBlogPostSchema.parse(body);
-    const post = await BlogPost.create(payload);
+    const post = await BlogPost.create({
+      ...payload,
+      author: access.userId,
+    });
 
     return sendSuccess(toPlain(post), "Blog post created", 201);
   } catch (error) {

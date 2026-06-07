@@ -3,7 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import {
   Calendar,
   Clock,
@@ -20,7 +20,6 @@ import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { Card, CardImage } from "@/components/ui/card";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import ReactMarkdown from "react-markdown";
 import type { BlogPostData } from "./page";
 
 // ===========================================
@@ -30,14 +29,9 @@ import type { BlogPostData } from "./page";
 function useScrollAnimation() {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   const { scrollYProgress } = useScroll({
-    target: isMounted ? ref : undefined,
+    target: ref,
     offset: ["start end", "start 0.7"],
   });
 
@@ -130,20 +124,34 @@ function ArticleContent({ post }: { post: BlogPostData }) {
         style={prefersReducedMotion ? {} : { opacity, y }}
         className="max-w-3xl mx-auto"
       >
-        <article className="prose prose-lg prose-invert max-w-none 
-          prose-headings:font-heading prose-headings:font-bold
-          prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-6
-          prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-4
-          prose-p:text-muted-foreground prose-p:leading-relaxed
-          prose-strong:text-foreground prose-strong:font-semibold
-          prose-a:text-accent prose-a:no-underline hover:prose-a:underline
-          prose-ul:text-muted-foreground prose-ol:text-muted-foreground
-          prose-li:marker:text-accent
-          prose-code:text-accent prose-code:bg-card-dark prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
-          prose-pre:bg-card-dark prose-pre:border prose-pre:border-white/5
-        ">
-          <ReactMarkdown>{post.content}</ReactMarkdown>
-        </article>
+        <style>{`
+          .blog-content h1 { font-size: 2.25rem; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; color: #fff; font-family: var(--font-heading, inherit); line-height: 1.2; }
+          .blog-content h2 { font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 0.75rem; color: #fff; font-family: var(--font-heading, inherit); line-height: 1.3; }
+          .blog-content h3 { font-size: 1.375rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.5rem; color: #fff; font-family: var(--font-heading, inherit); line-height: 1.4; }
+          .blog-content p { color: #999996; line-height: 1.8; margin-bottom: 1.25rem; font-size: 1.05rem; }
+          .blog-content strong, .blog-content b { color: #fff; font-weight: 600; }
+          .blog-content a { color: #EB7416; text-decoration: underline; }
+          .blog-content a:hover { color: #FF8C2E; }
+          .blog-content ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1.25rem; color: #999996; }
+          .blog-content ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 1.25rem; color: #999996; }
+          .blog-content li { margin-bottom: 0.5rem; line-height: 1.7; }
+          .blog-content li::marker { color: #EB7416; }
+          .blog-content blockquote { border-left: 4px solid #EB7416; padding: 1rem 1.5rem; margin: 1.5rem 0; background: rgba(235, 116, 22, 0.05); border-radius: 0 8px 8px 0; }
+          .blog-content blockquote p { color: #bcbdb9; font-style: italic; margin-bottom: 0; }
+          .blog-content pre { background: #0a0a0a; border: 1px solid rgba(255,255,255,0.1); padding: 1.25rem; border-radius: 8px; overflow-x: auto; margin: 1.5rem 0; }
+          .blog-content code { color: #EB7416; background: #0a0a0a; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.9em; }
+          .blog-content pre code { background: none; padding: 0; color: #bcbdb9; }
+          .blog-content img { max-width: 100%; height: auto; border-radius: 12px; margin: 1.5rem 0; border: 1px solid rgba(255,255,255,0.1); }
+          .blog-content hr { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 2rem 0; }
+          .blog-content table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+          .blog-content th, .blog-content td { padding: 0.75rem 1rem; border: 1px solid rgba(255,255,255,0.1); text-align: left; }
+          .blog-content th { background: #0a0a0a; color: #fff; font-weight: 600; }
+          .blog-content td { color: #999996; }
+        `}</style>
+        <article
+          className="blog-content max-w-none"
+          dangerouslySetInnerHTML={{ __html: post.content }}
+        />
 
         {/* Tags */}
         <div className="mt-12 pt-8 border-t border-white/10">
@@ -233,15 +241,19 @@ function AuthorSection({ post }: { post: BlogPostData }) {
 // ===========================================
 
 function RelatedPostsSection({ posts }: { posts: BlogPostData[] }) {
-  const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
 
   if (posts.length === 0) return null;
 
   return (
     <Section background="secondary" spacing="lg">
       <motion.div
-        ref={ref}
-        style={prefersReducedMotion ? {} : { opacity, y }}
+        ref={sectionRef}
+        initial={{ opacity: 0, y: 40 }}
+        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+        transition={{ duration: prefersReducedMotion ? 0.1 : 0.6 }}
       >
         <div className="text-center mb-12">
           <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">

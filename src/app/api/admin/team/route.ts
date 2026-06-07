@@ -1,82 +1,13 @@
 import { NextRequest } from "next/server";
 import { connectDB } from "@/lib/db/connect";
 import { Team } from "@/lib/db/models";
-import { buildSearchFilter, parsePagination, sendError, sendSuccess, toPlain } from "@/lib/api/http";
+import { buildSearchFilter, parsePagination, sendError, sendSuccess, sendValidationError, toPlain } from "@/lib/api/http";
 import { requireAdmin } from "@/lib/api/route-auth";
+import { createTeamSchema } from "@/lib/validations/team";
+import slugify from "slugify";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-
-const defaultTeamMembers = [
-  {
-    name: "John Developer",
-    slug: "john-developer",
-    position: "Lead Full Stack Developer",
-    bio: "Expert in Next.js, Node.js, and Cloud Technologies with 8+ years of experience.",
-    image: "/images/team/member-1.jpg",
-    email: "john@techfieldsolution.com",
-    socialLinks: {
-      linkedin: "https://linkedin.com/in/johndeveloper",
-      github: "https://github.com/johndeveloper",
-      twitter: "https://twitter.com/johndeveloper",
-    },
-    isActive: true,
-    order: 1,
-  },
-  {
-    name: "Sarah Designer",
-    slug: "sarah-designer",
-    position: "Senior UI/UX Designer",
-    bio: "Creative designer specialized in user experience and modern design systems.",
-    image: "/images/team/member-2.jpg",
-    email: "sarah@techfieldsolution.com",
-    socialLinks: {
-      linkedin: "https://linkedin.com/in/sarahdesigner",
-      dribbble: "https://dribbble.com/sarahdesigner",
-      twitter: "https://twitter.com/sarahdesigner",
-    },
-    isActive: true,
-    order: 2,
-  },
-  {
-    name: "Alex Manager",
-    slug: "alex-manager",
-    position: "Project Manager",
-    bio: "Experienced project manager ensuring timely delivery of high-quality solutions.",
-    image: "/images/team/member-3.jpg",
-    email: "alex@techfieldsolution.com",
-    socialLinks: {
-      linkedin: "https://linkedin.com/in/alexmanager",
-      twitter: "https://twitter.com/alexmanager",
-    },
-    isActive: true,
-    order: 3,
-  },
-  {
-    name: "Maria DevOps",
-    slug: "maria-devops",
-    position: "DevOps Engineer",
-    bio: "Cloud infrastructure expert specializing in AWS, Docker, and Kubernetes.",
-    image: "/images/team/member-4.jpg",
-    email: "maria@techfieldsolution.com",
-    socialLinks: {
-      linkedin: "https://linkedin.com/in/mariadevops",
-      github: "https://github.com/mariadevops",
-    },
-    isActive: true,
-    order: 4,
-  },
-];
-
-async function ensureDefaultTeamMembers() {
-  const teamCount = await Team.countDocuments({});
-
-  if (teamCount > 0) {
-    return;
-  }
-
-  await Team.insertMany(defaultTeamMembers, { ordered: false });
-}
 
 export async function GET(request: NextRequest) {
   const access = await requireAdmin(request);
@@ -87,7 +18,6 @@ export async function GET(request: NextRequest) {
 
   try {
     await connectDB();
-    await ensureDefaultTeamMembers();
 
     const { page, limit, skip } = parsePagination(new URL(request.url));
     const search = request.nextUrl.searchParams.get("search");
@@ -115,17 +45,60 @@ export async function GET(request: NextRequest) {
       "Team members loaded"
     );
   } catch {
-    return sendSuccess(
-      {
-        items: [],
-        pagination: {
-          page: 1,
-          limit: 12,
-          total: 0,
-          pages: 1,
-        },
-      },
-      "Team members loaded from fallback"
+    return sendError("Failed to load team members", 500);
+  }
+}
+
+export async function POST(request: NextRequest) {
+  const access = await requireAdmin(request);
+
+  if (!access.ok) {
+    return sendError(access.message, access.status, access.errors);
+  }
+
+  try {
+    const body = await request.json();
+
+    const result = createTeamSchema.safeParse(body);
+
+    if (!result.success) {
+      return sendValidationError(result.error);
+    }
+
+    const data = result.data;
+
+    // Auto-generate slug from name if not provided
+    if (!data.slug) {
+      data.slug = slugify(data.name, { lower: true, strict: true });
+    }
+
+    // Auto-generate SEO fields if empty
+    if (!data.seo) {
+      data.seo = { metaTitle: "", metaDescription: "", ogImage: "" };
+    }
+    if (!data.seo.metaTitle) {
+      data.seo.metaTitle = `${data.name} - ${data.position || "Team Member"} | Tech Field Solution`;
+    }
+    if (!data.seo.metaDescription) {
+      const cleanBio = data.bio ? data.bio.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ") : "";
+      data.seo.metaDescription = cleanBio
+        ? `${data.name} is a ${data.position || "Team Member"} at Tech Field Solution. ${cleanBio.slice(0, 100)}`
+        : `${data.name} is a ${data.position || "Team Member"} at Tech Field Solution.`;
+      data.seo.metaDescription = data.seo.metaDescription.slice(0, 160);
+    }
+    if (!data.seo.ogImage && data.image) {
+      data.seo.ogImage = data.image;
+    }
+
+    await connectDB();
+
+    const member = await Team.create(data);
+
+    return sendSuccess(toPlain(member.toObject()), "Team member created", 201);
+  } catch (error) {
+    return sendError(
+      error instanceof Error ? error.message : "Failed to create team member",
+      500
     );
   }
 }

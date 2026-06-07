@@ -42,7 +42,7 @@ if (!cached) {
  *   return Response.json(data);
  * }
  */
-export async function connectDB(): Promise<typeof mongoose> {
+export async function connectDB(options: { silentFailure?: boolean } = {}): Promise<typeof mongoose> {
   if (cached?.conn) {
     return cached.conn;
   }
@@ -65,7 +65,9 @@ export async function connectDB(): Promise<typeof mongoose> {
     cached!.conn = await cached!.promise;
   } catch (e) {
     cached!.promise = null;
-    console.error("❌ MongoDB connection error:", e);
+    if (!options.silentFailure) {
+      console.error("❌ MongoDB connection error:", e);
+    }
     throw e;
   }
 

@@ -6,8 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-     "check": "npm run lint && npm run build",
-    "lint": "eslint"
+    "check": "npm run lint && npm run build",
+    "lint": "eslint",
+    "seed:db": "node scripts/seed-all.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

@@ -2,11 +2,27 @@
 
 import Link from "next/link";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { ChevronRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+
+// ===========================================
+// Service type from API
+// ===========================================
+
+interface ServiceItem {
+  _id: string;
+  title: string;
+  shortDescription?: string;
+  description?: string;
+  slug?: string;
+  icon?: string;
+  href?: string;
+  order?: number;
+  isActive?: boolean;
+}
 
 // ===========================================
 // Services Section Component
@@ -16,6 +32,24 @@ export function ServicesSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.2 });
   const prefersReducedMotion = useReducedMotion();
+  const [services, setServices] = useState<ServiceItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchServices() {
+      try {
+        const res = await fetch("/api/services");
+        if (!res.ok) throw new Error("Failed to fetch services");
+        const json = await res.json();
+        setServices(json.data?.items ?? []);
+      } catch {
+        setServices([]);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchServices();
+  }, []);
 
   return (
     <Section
@@ -59,14 +93,29 @@ export function ServicesSection() {
         ref={containerRef}
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
       >
-        {services.map((service, index) => (
-          <ServiceCard
-            key={service.title}
-            service={service}
-            index={index}
-            prefersReducedMotion={prefersReducedMotion}
-          />
-        ))}
+        {loading ? (
+          // Loading skeleton
+          Array.from({ length: 6 }).map((_, index) => (
+            <div
+              key={index}
+              className="h-full min-h-70 bg-card-dark rounded-2xl border border-white/5 animate-pulse p-6 lg:p-8"
+            >
+              <div className="h-6 w-16 bg-white/10 rounded mb-6 mt-6" />
+              <div className="h-5 w-3/4 bg-white/10 rounded mb-4" />
+              <div className="h-4 w-full bg-white/5 rounded mb-2" />
+              <div className="h-4 w-2/3 bg-white/5 rounded" />
+            </div>
+          ))
+        ) : (
+          services.map((service, index) => (
+            <ServiceCard
+              key={service._id || service.title}
+              service={service}
+              index={index}
+              prefersReducedMotion={prefersReducedMotion}
+            />
+          ))
+        )}
       </div>
     </Section>
   );
@@ -77,7 +126,7 @@ export function ServicesSection() {
 // ===========================================
 
 interface ServiceCardProps {
-  service: (typeof services)[0];
+  service: ServiceItem;
   index: number;
   prefersReducedMotion: boolean;
 }
@@ -85,6 +134,8 @@ interface ServiceCardProps {
 function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps) {
   const cardIndex = String(index + 1).padStart(2, "0");
   const cardRef = useRef<HTMLDivElement>(null);
+  const serviceHref = service.href || (service.slug ? `/services/${service.slug}` : "/services");
+  const description = service.shortDescription || service.description || "";
 
   const { scrollYProgress } = useScroll({
     target: cardRef,
@@ -100,7 +151,7 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
       style={prefersReducedMotion ? {} : { opacity, y }}
       className="h-full"
     >
-      <Link href={service.href} className="block h-full">
+      <Link href={serviceHref} className="block h-full">
         <div className={`group h-full min-h-70 bg-card-dark rounded-2xl border border-white/5 transition-all duration-300 relative overflow-hidden ${index === 0 ? 'first-card-active' : ''}`}>
           {/* Animated Background Overlay (Center Sweep) - Active by default for first card */}
           <div className={`absolute inset-0 bg-gold z-0 transform transition-transform duration-500 ease-out origin-center rounded-2xl ${index === 0 ? 'scale-100' : 'scale-0 group-hover:scale-100'}`} />
@@ -121,7 +172,7 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
 
             {/* Description */}
             <p className={`text-sm lg:text-base leading-relaxed grow mb-6 transition-colors duration-300 ${index === 0 ? 'text-black/80' : 'text-muted-foreground group-hover:text-black/80'}`}>
-              {service.description}
+              {description}
             </p>
 
             {/* Learn More Link */}
@@ -135,48 +186,5 @@ function ServiceCard({ service, index, prefersReducedMotion }: ServiceCardProps)
     </motion.div>
   );
 }
-
-// ===========================================
-// Services Data
-// ===========================================
-
-const services = [
-  {
-    title: "Web Development",
-    description:
-      "Custom web applications built with modern technologies like Next.js, React, and Node.js for optimal performance and scalability.",
-    href: "/services/web-development",
-  },
-  {
-    title: "Mobile App Development",
-    description:
-      "Native and cross-platform mobile apps for iOS and Android that deliver exceptional user experiences.",
-    href: "/services/mobile-development",
-  },
-  {
-    title: "UI/UX Design",
-    description:
-      "User-centered design that combines aesthetics with functionality to create engaging digital experiences.",
-    href: "/services/ui-ux-design",
-  },
-  {
-    title: "Cloud Solutions",
-    description:
-      "Scalable cloud infrastructure and DevOps services on AWS, Azure, and Google Cloud Platform.",
-    href: "/services/cloud-solutions",
-  },
-  {
-    title: "AI & Machine Learning",
-    description:
-      "Intelligent solutions powered by AI and ML to automate processes and derive insights from your data.",
-    href: "/services/ai-ml",
-  },
-  {
-    title: "Cybersecurity",
-    description:
-      "Comprehensive security solutions to protect your digital assets and ensure compliance with industry standards.",
-    href: "/services/cybersecurity",
-  },
-];
 
 export default ServicesSection;

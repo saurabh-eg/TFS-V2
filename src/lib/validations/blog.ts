@@ -10,20 +10,21 @@ export const createBlogPostSchema = z.object({
     .max(150, "Title cannot exceed 150 characters"),
   slug: z
     .string()
-    .min(1, "Slug is required")
-    .regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens"),
+    .regex(/^[a-z0-9-]+$/, "Slug can only contain lowercase letters, numbers, and hyphens")
+    .optional(),
   excerpt: z
     .string()
     .min(1, "Excerpt is required")
     .max(300, "Excerpt cannot exceed 300 characters"),
   content: z.string().min(1, "Content is required"),
   coverImage: z.string().min(1, "Cover image is required"),
-  author: z.string().min(1, "Author is required"),
+  author: z.string().optional(),
   category: z.string().min(1, "Category is required"),
   tags: z.array(z.string()).optional().default([]),
   readTime: z.number().optional().default(5),
+  featured: z.boolean().optional().default(false),
   published: z.boolean().optional().default(false),
-  publishedAt: z.date().optional().nullable(),
+  publishedAt: z.coerce.date().optional().nullable(),
   seo: z
     .object({
       metaTitle: z.string().optional().default(""),

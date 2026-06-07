@@ -13,6 +13,7 @@ export interface ITestimonial extends Document {
   image: string;
   featured: boolean;
   isActive: boolean;
+  order: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -55,6 +56,10 @@ const TestimonialSchema = new Schema<ITestimonial>(
     featured: {
       type: Boolean,
       default: false,
+    },
+    order: {
+      type: Number,
+      default: 0,
     },
     isActive: {
       type: Boolean,

@@ -54,7 +54,9 @@ export async function PUT(request: NextRequest, context: { params: Promise<{ slu
 
     const body = await request.json();
     const payload = updateBlogPostSchema.parse(body);
-    Object.assign(post, payload);
+    const editablePayload = { ...payload };
+    delete editablePayload.author;
+    Object.assign(post, editablePayload);
     await post.save();
 
     return sendSuccess(toPlain(post), "Blog post updated");
