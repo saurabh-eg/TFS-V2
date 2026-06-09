@@ -14,7 +14,8 @@ import {
   Linkedin,
   Github,
   Facebook,
-  Instagram
+  Instagram,
+  Youtube
 } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
@@ -500,46 +501,55 @@ function ContactInfo() {
             href={siteConfig.social.twitter}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center hover:text-accent transition-colors duration-300"
+            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center border border-white/10 hover:bg-accent hover:border-transparent transition-all duration-300 group"
             aria-label="Follow us on Twitter"
           >
-            <Twitter className="w-5 h-5 text-muted-foreground hover:text-accent" />
+            <Twitter className="w-5 h-5 text-muted-foreground group-hover:text-black transition-colors duration-300" />
           </a>
           <a
             href={siteConfig.social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center hover:text-accent transition-colors duration-300"
+            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center border border-white/10 hover:bg-accent hover:border-transparent transition-all duration-300 group"
             aria-label="Follow us on LinkedIn"
           >
-            <Linkedin className="w-5 h-5 text-muted-foreground hover:text-accent" />
+            <Linkedin className="w-5 h-5 text-muted-foreground group-hover:text-black transition-colors duration-300" />
           </a>
           <a
             href={siteConfig.social.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center hover:text-accent transition-colors duration-300"
+            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center border border-white/10 hover:bg-accent hover:border-transparent transition-all duration-300 group"
             aria-label="Follow us on GitHub"
           >
-            <Github className="w-5 h-5 text-muted-foreground hover:text-accent" />
+            <Github className="w-5 h-5 text-muted-foreground group-hover:text-black transition-colors duration-300" />
           </a>
           <a
             href={siteConfig.social.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center hover:text-accent transition-colors duration-300"
+            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center border border-white/10 hover:bg-accent hover:border-transparent transition-all duration-300 group"
             aria-label="Follow us on Facebook"
           >
-            <Facebook className="w-5 h-5 text-muted-foreground hover:text-accent" />
+            <Facebook className="w-5 h-5 text-muted-foreground group-hover:text-black transition-colors duration-300" />
           </a>
           <a
             href={siteConfig.social.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center hover:text-accent transition-colors duration-300"
+            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center border border-white/10 hover:bg-accent hover:border-transparent transition-all duration-300 group"
             aria-label="Follow us on Instagram"
           >
-            <Instagram className="w-5 h-5 text-muted-foreground hover:text-accent" />
+            <Instagram className="w-5 h-5 text-muted-foreground group-hover:text-black transition-colors duration-300" />
+          </a>
+          <a
+            href={siteConfig.social.youtube}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-10 h-10 rounded-lg bg-card-dark flex items-center justify-center border border-white/10 hover:bg-accent hover:border-transparent transition-all duration-300 group"
+            aria-label="Follow us on YouTube"
+          >
+            <Youtube className="w-5 h-5 text-muted-foreground group-hover:text-black transition-colors duration-300" />
           </a>
         </div>
       </div>
