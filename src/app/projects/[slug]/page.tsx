@@ -322,29 +322,42 @@ async function getProjectData(slug: string) {
   const fallback = projectsData[slug as ProjectSlug];
 
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || ""}/api/projects/${slug}`);
-    if (!response.ok) {
-      return fallback;
-    }
+    const { connectDB } = await import("@/lib/db/connect");
+    const { Project } = await import("@/lib/db/models");
 
-    const payload = await response.json();
-    const project = payload?.data;
+    await connectDB();
+    const project = await Project.findOne({ slug, isActive: true }).lean();
 
     if (!project) {
-      return fallback;
+      return fallback || null;
     }
 
     return {
-      ...fallback,
       slug: project.slug,
       title: project.title,
-      category: project.category || fallback?.category,
-      client: project.client || fallback?.client,
-      heroImage: project.coverImage || fallback?.heroImage,
-      liveUrl: project.liveUrl || fallback?.liveUrl,
+      category: project.category || "Web Development",
+      client: project.client || "",
+      year: project.year || new Date(project.createdAt).getFullYear().toString(),
+      duration: project.duration || "",
+      heroImage: project.coverImage || "/images/projects/project-1.webp",
+      overview: project.overview || project.description || project.shortDescription || "",
+      challenge: project.challenge || "",
+      solution: project.solution || "",
+      results: Array.isArray(project.details?.resultsMetrics) && project.details.resultsMetrics.length > 0
+        ? project.details.resultsMetrics
+        : project.results
+          ? typeof project.results === "string"
+            ? []
+            : project.results
+          : [],
+      technologies: project.technologies || [],
+      features: project.details?.features || [],
+      liveUrl: project.liveUrl || "",
+      testimonial: project.details?.testimonial || null,
+      gallery: project.details?.gallery || project.images || [],
     };
   } catch {
-    return fallback;
+    return fallback || null;
   }
 }
 

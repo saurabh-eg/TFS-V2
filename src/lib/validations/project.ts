@@ -43,9 +43,13 @@ export const createProjectSchema = z.object({
         .optional()
         .default({ quote: "", author: "", role: "" }),
       gallery: z.array(z.string()).optional().default([]),
+      resultsMetrics: z.array(z.object({
+        metric: z.string(),
+        label: z.string(),
+      })).optional().default([]),
     })
     .optional()
-    .default({ features: [], testimonial: { quote: "", author: "", role: "" }, gallery: [] }),
+    .default({ features: [], testimonial: { quote: "", author: "", role: "" }, gallery: [], resultsMetrics: [] }),
   seo: z
     .object({
       metaTitle: z.string().optional().default(""),

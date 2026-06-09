@@ -58,6 +58,36 @@ export async function PUT(request: NextRequest, context: { params: Promise<{ id:
     }
 
     const data = result.data;
+
+    // Auto-generate SEO if empty
+    if (data.seo || !project.seo?.metaTitle) {
+      const seo = data.seo ?? { metaTitle: "", metaDescription: "", ogImage: "" };
+      const title = data.title || project.title;
+      const desc = data.shortDescription || data.description || project.shortDescription || project.description || "";
+      const img = data.coverImage || project.coverImage;
+      
+      if (!seo.metaTitle && !project.seo?.metaTitle) {
+        seo.metaTitle = `${title} | Tech Field Solution Projects`;
+      }
+      if (!seo.metaDescription && !project.seo?.metaDescription) {
+        seo.metaDescription = desc.slice(0, 160);
+      }
+      if (!seo.ogImage && !project.seo?.ogImage && img) {
+        seo.ogImage = img;
+      }
+      data.seo = seo;
+    }
+
+    // For nested objects like details, we need to deep merge
+    if (data.details) {
+      const existingDetails = project.details ? JSON.parse(JSON.stringify(project.details)) : {};
+      project.details = {
+        ...existingDetails,
+        ...data.details,
+      };
+      delete (data as Record<string, unknown>).details;
+    }
+
     Object.assign(project, data);
 
     if (data.featured !== undefined) {

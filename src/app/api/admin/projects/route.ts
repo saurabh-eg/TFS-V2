@@ -74,6 +74,20 @@ export async function POST(request: NextRequest) {
       data.slug = slugify(data.title, { lower: true, strict: true });
     }
 
+    // Auto-generate SEO fields if empty
+    if (!data.seo) {
+      data.seo = { metaTitle: "", metaDescription: "", ogImage: "" };
+    }
+    if (!data.seo.metaTitle) {
+      data.seo.metaTitle = `${data.title} | Tech Field Solution Projects`;
+    }
+    if (!data.seo.metaDescription) {
+      data.seo.metaDescription = (data.shortDescription || data.description || "").slice(0, 160);
+    }
+    if (!data.seo.ogImage && data.coverImage) {
+      data.seo.ogImage = data.coverImage;
+    }
+
     await connectDB();
 
     const project = await Project.create(data);

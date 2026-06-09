@@ -31,6 +31,7 @@ export interface IProject extends Document {
       role: string;
     };
     gallery: string[];
+    resultsMetrics: Array<{ metric: string; label: string }>;
   };
   seo: {
     metaTitle: string;
@@ -132,6 +133,10 @@ const ProjectSchema = new Schema<IProject>(
         role: { type: String, default: "" },
       },
       gallery: { type: [String], default: [] },
+      resultsMetrics: {
+        type: [{ metric: { type: String }, label: { type: String } }],
+        default: [],
+      },
     },
     seo: {
       metaTitle: { type: String, default: "" },
