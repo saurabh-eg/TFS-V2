@@ -8,11 +8,7 @@ import {
   ArrowLeft,
   Terminal,
   RefreshCw,
-  Search,
-  AlertTriangle,
   Cpu,
-  Layers,
-  Sparkles,
   HelpCircle,
   CornerDownLeft
 } from "lucide-react";
@@ -212,7 +208,6 @@ export default function NotFound() {
             <div className="space-y-4">
               {/* Eyebrow */}
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full">
-                <AlertTriangle className="w-4 h-4 text-accent animate-bounce" />
                 <span className="text-xs font-mono text-accent tracking-widest uppercase">
                   ERROR_CODE: 404_ROUTE_LOST
                 </span>
@@ -273,8 +268,8 @@ export default function NotFound() {
                     }}
                     onClick={() => inspectPacket(pkt)}
                     className={`absolute flex items-center justify-center p-2 rounded-full cursor-pointer transition-all duration-300 ${selectedPacket?.id === pkt.id
-                        ? "ring-2 ring-white scale-110 shadow-lg shadow-white/10"
-                        : "hover:scale-105"
+                      ? "ring-2 ring-white scale-110 shadow-lg shadow-white/10"
+                      : "hover:scale-105"
                       }`}
                   >
                     <span className={`w-3 h-3 rounded-full ${pkt.color}`} />
@@ -333,10 +328,10 @@ export default function NotFound() {
                   <div
                     key={idx}
                     className={`leading-relaxed whitespace-pre-wrap ${item.type === "input" ? "text-foreground font-semibold" :
-                        item.type === "error" ? "text-accent font-medium" :
-                          item.type === "success" ? "text-gold font-medium" :
-                            item.type === "info" ? "text-muted-foreground/90" :
-                              "text-muted-foreground"
+                      item.type === "error" ? "text-accent font-medium" :
+                        item.type === "success" ? "text-gold font-medium" :
+                          item.type === "info" ? "text-muted-foreground/90" :
+                            "text-muted-foreground"
                       }`}
                   >
                     {item.text}
