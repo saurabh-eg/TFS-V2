@@ -13,6 +13,7 @@ import {
   Github,
   Facebook,
   Instagram,
+  Youtube,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { FadeIn, SlideIn } from "@/components/animations";
@@ -234,6 +235,7 @@ function getSocialIcon(platform: string) {
     github: Github,
     facebook: Facebook,
     instagram: Instagram,
+    youtube: Youtube,
   };
   return icons[platform.toLowerCase()] || Linkedin;
 }
