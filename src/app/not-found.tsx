@@ -195,9 +195,7 @@ export default function NotFound() {
         }}
       />
 
-      {/* Floating Neon Orbs */}
-      <div className="absolute top-1/4 left-1/10 w-96 h-96 rounded-full bg-accent/5 blur-3xl pointer-events-none animate-pulse-slow" />
-      <div className="absolute bottom-1/4 right-1/10 w-96 h-96 rounded-full bg-gold/5 blur-3xl pointer-events-none animate-pulse-slow" />
+
 
       {/* Main Container */}
       <div className="w-full max-w-1320 mx-auto px-6 md:px-12 xl:px-16 relative z-10">
@@ -207,7 +205,7 @@ export default function NotFound() {
           <div className="lg:col-span-5 flex flex-col space-y-8">
             <div className="space-y-4">
               {/* Eyebrow */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full">
+              <div className="inline-flex items-center gap-2 px-3 py-1">
                 <span className="text-xs font-mono text-accent tracking-widest uppercase">
                   ERROR_CODE: 404_ROUTE_LOST
                 </span>
