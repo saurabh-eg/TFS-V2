@@ -23,6 +23,7 @@ interface ProjectItem {
   description?: string;
   technologies?: string[];
   image?: string;
+  coverImage?: string;
   featured?: boolean;
   href?: string;
   isActive?: boolean;
@@ -193,7 +194,7 @@ interface ProjectCardProps {
 function ProjectCard({ project, index, prefersReducedMotion }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const projectHref = project.href || (project.slug ? `/projects/${project.slug}` : "/projects");
-  const projectImage = project.image || "/images/projects/project-1.webp";
+  const projectImage = project.coverImage || project.image || "/images/projects/project-1.webp";
   const projectDescription = project.shortDescription || project.description || "";
   const projectTechnologies = project.technologies || [];
 

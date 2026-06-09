@@ -134,7 +134,11 @@ const ProjectSchema = new Schema<IProject>(
       },
       gallery: { type: [String], default: [] },
       resultsMetrics: {
-        type: [{ metric: { type: String }, label: { type: String } }],
+        type: [{ 
+          metric: { type: String }, 
+          label: { type: String },
+          _id: false,
+        }],
         default: [],
       },
     },
@@ -153,7 +157,12 @@ const ProjectSchema = new Schema<IProject>(
 ProjectSchema.index({ isActive: 1, featured: -1, createdAt: -1 });
 ProjectSchema.index({ category: 1, isActive: 1 });
 
+// Delete cached model to ensure schema changes take effect (Next.js hot reload fix)
+if (mongoose.models.Project) {
+  delete mongoose.models.Project;
+}
+
 export const Project: Model<IProject> =
-  mongoose.models.Project || mongoose.model<IProject>("Project", ProjectSchema);
+  mongoose.model<IProject>("Project", ProjectSchema);
 
 export default Project;

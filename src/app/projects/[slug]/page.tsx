@@ -318,6 +318,12 @@ const projectsData = {
 // ===========================================
 
 type ProjectSlug = keyof typeof projectsData;
+
+// Strip MongoDB ObjectIds and convert to plain serializable objects
+function toPlainObject<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value));
+}
+
 async function getProjectData(slug: string) {
   const fallback = projectsData[slug as ProjectSlug];
 
@@ -326,34 +332,64 @@ async function getProjectData(slug: string) {
     const { Project } = await import("@/lib/db/models");
 
     await connectDB();
-    const project = await Project.findOne({ slug, isActive: true }).lean();
+    const projectDoc = await Project.findOne({ slug, isActive: true }).lean();
 
-    if (!project) {
+    if (!projectDoc) {
       return fallback || null;
     }
+
+    // Convert to plain object first to strip MongoDB ObjectIds
+    const project = toPlainObject(projectDoc) as unknown as {
+      slug: string;
+      title: string;
+      category?: string;
+      client?: string;
+      year?: string;
+      duration?: string;
+      coverImage?: string;
+      overview?: string;
+      description?: string;
+      shortDescription?: string;
+      challenge?: string;
+      solution?: string;
+      results?: string | Array<{ metric: string; label: string }>;
+      technologies?: string[];
+      images?: string[];
+      liveUrl?: string;
+      createdAt?: string;
+      details?: {
+        features?: string[];
+        gallery?: string[];
+        testimonial?: { quote: string; author: string; role: string } | null;
+        resultsMetrics?: Array<{ metric: string; label: string; _id?: string }>;
+      };
+    };
+
+    // Strip _id from resultsMetrics array items
+    const cleanedMetrics = Array.isArray(project.details?.resultsMetrics)
+      ? project.details.resultsMetrics.map((m) => ({ metric: m.metric, label: m.label }))
+      : [];
 
     return {
       slug: project.slug,
       title: project.title,
       category: project.category || "Web Development",
       client: project.client || "",
-      year: project.year || new Date(project.createdAt).getFullYear().toString(),
+      year: project.year || (project.createdAt ? new Date(project.createdAt).getFullYear().toString() : ""),
       duration: project.duration || "",
       heroImage: project.coverImage || "/images/projects/project-1.webp",
       overview: project.overview || project.description || project.shortDescription || "",
       challenge: project.challenge || "",
       solution: project.solution || "",
-      results: Array.isArray(project.details?.resultsMetrics) && project.details.resultsMetrics.length > 0
-        ? project.details.resultsMetrics
-        : project.results
-          ? typeof project.results === "string"
-            ? []
-            : project.results
+      results: cleanedMetrics.length > 0
+        ? cleanedMetrics
+        : Array.isArray(project.results)
+          ? project.results
           : [],
       technologies: project.technologies || [],
       features: project.details?.features || [],
       liveUrl: project.liveUrl || "",
-      testimonial: project.details?.testimonial || null,
+      testimonial: project.details?.testimonial || { quote: "", author: "", role: "" },
       gallery: project.details?.gallery || project.images || [],
     };
   } catch {
