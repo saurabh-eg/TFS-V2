@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import Image from "next/image";
 import { Quote, ChevronLeft, ChevronRight, Star, Play, X } from "lucide-react";
@@ -103,10 +104,40 @@ export function TestimonialsSection() {
   const prefersReducedMotion = useReducedMotion();
   const [isPlayerOpen, setIsPlayerOpen] = useState(false);
   const [isVideoLoading, setIsVideoLoading] = useState(true);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (isPlayerOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isPlayerOpen]);
 
   const handlePlayVideo = () => {
     setIsVideoLoading(true);
     setIsPlayerOpen(true);
+  };
+
+  const handlePrevVideo = () => {
+    if (testimonials.length === 0) return;
+    const prevIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
+    goToSlide(prevIndex);
+    setIsVideoLoading(true);
+  };
+
+  const handleNextVideo = () => {
+    if (testimonials.length === 0) return;
+    const nextIndex = (currentIndex + 1) % testimonials.length;
+    goToSlide(nextIndex);
+    setIsVideoLoading(true);
   };
 
   useEffect(() => {
@@ -140,14 +171,29 @@ export function TestimonialsSection() {
 
   // Auto-advance testimonials
   useEffect(() => {
-    if (prefersReducedMotion || testimonials.length === 0) return;
+    if (prefersReducedMotion || testimonials.length === 0 || isPlayerOpen) return;
     const interval = setInterval(() => {
       paginate(1);
     }, 8000);
     return () => clearInterval(interval);
-  }, [paginate, prefersReducedMotion, testimonials.length]);
+  }, [paginate, prefersReducedMotion, testimonials.length, isPlayerOpen]);
 
   const currentTestimonial = testimonials[currentIndex];
+
+  const isPortraitVideo = (url?: string) => {
+    if (!url) return false;
+    const lowerUrl = url.toLowerCase();
+    return (
+      lowerUrl.includes("shorts") ||
+      lowerUrl.includes("reel") ||
+      lowerUrl.includes("tiktok") ||
+      lowerUrl.includes("portrait") ||
+      lowerUrl.includes("vertical") ||
+      lowerUrl.includes("instagram.com/reel")
+    );
+  };
+
+  const isPortrait = currentTestimonial ? isPortraitVideo(currentTestimonial.videoUrl) : false;
 
   // Loading state
 
@@ -370,46 +416,163 @@ export function TestimonialsSection() {
         </motion.div>
       </div>
 
-      {/* Video Player Modal */}
-      <AnimatePresence>
-        {isPlayerOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 md:p-6"
-            onClick={() => setIsPlayerOpen(false)}
-          >
+      {/* Video Player Modal ported to body */}
+      {mounted && typeof window !== "undefined" && createPortal(
+        <AnimatePresence>
+          {isPlayerOpen && (
             <motion.div
-              initial={{ scale: 0.9, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 20 }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="relative w-full max-w-4xl aspect-video bg-black rounded-2xl overflow-hidden border border-white/10"
-              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/95 backdrop-blur-md z-[9999] flex flex-col justify-between items-center py-6 px-4 md:py-8"
+              onClick={() => setIsPlayerOpen(false)}
             >
-              {/* Close button */}
-              <button
-                onClick={() => setIsPlayerOpen(false)}
-                className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-black/80 hover:text-[#EB7416] transition-colors"
-                aria-label="Close video player"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              {/* Video Content */}
-              <div className="w-full h-full relative">
-                {isVideoLoading && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/80 z-20">
-                    <div className="w-12 h-12 border-4 border-[#EB7416]/20 border-t-[#EB7416] rounded-full animate-spin"></div>
-                  </div>
-                )}
-                {renderVideoContent(currentTestimonial.videoUrl, () => setIsVideoLoading(false))}
+              {/* Modal Top Header - Close button */}
+              <div className="w-full max-w-6xl flex justify-end px-4">
+                <motion.button
+                  onClick={() => setIsPlayerOpen(false)}
+                  className="group flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#EB7416] text-white border border-[#EB7416]/30 font-semibold text-sm shadow-[0_4px_20px_rgba(235,116,22,0.35)] hover:bg-[#FF8C2E] hover:shadow-[0_4px_25px_rgba(235,116,22,0.5)] transition-all duration-300"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  aria-label="Close video player"
+                >
+                  <span className="tracking-wide">Close</span>
+                  <X className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300 text-white" />
+                </motion.button>
               </div>
+
+              {/* Modal Main Content - Player & Chevrons */}
+              <div className="flex-1 flex items-center justify-center w-full max-w-4xl relative" onClick={(e) => e.stopPropagation()}>
+                {/* Prev Button (Left Chevron) */}
+                {testimonials.length > 1 && (
+                  <motion.button
+                    onClick={handlePrevVideo}
+                    className="absolute left-1 md:left-4 lg:-left-20 z-10 w-12 h-12 rounded-full bg-black/60 backdrop-blur-md border border-white/10 hover:border-[#EB7416]/50 hover:text-[#EB7416] hover:bg-[#EB7416]/5 flex items-center justify-center text-white/80 transition-all duration-300 shadow-xl"
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                    aria-label="Previous video testimonial"
+                  >
+                    <ChevronLeft className="w-6 h-6" />
+                  </motion.button>
+                )}
+
+                {/* Video Player Container Card */}
+                <motion.div
+                  initial={{ scale: 0.9, y: 20 }}
+                  animate={{ scale: 1, y: 0 }}
+                  exit={{ scale: 0.9, y: 20 }}
+                  transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                  className={`relative bg-[#0c0d0a] rounded-3xl overflow-hidden border border-white/10 shadow-2xl flex flex-col transition-all duration-500 ease-in-out ${
+                    isPortrait
+                      ? "w-[calc(100vw-110px)] xs:w-[calc(100vw-120px)] sm:w-[320px] md:w-[360px] aspect-[9/16]"
+                      : "w-[calc(100vw-110px)] xs:w-[calc(100vw-120px)] sm:w-[540px] md:w-[720px] lg:w-[840px] aspect-video"
+                  }`}
+                >
+                  {/* Client Overlay Title Header */}
+                  <div className="absolute top-0 inset-x-0 p-6 bg-gradient-to-b from-black/95 via-black/80 to-transparent z-10 flex flex-col text-left">
+                    <span className="text-white font-bold text-lg md:text-xl tracking-tight leading-tight">
+                      {currentTestimonial.clientName}
+                    </span>
+                    {(currentTestimonial.company || currentTestimonial.clientRole) && (
+                      <span className="text-[#EB7416] text-xs font-semibold uppercase mt-1 tracking-wider">
+                        {currentTestimonial.clientRole}
+                        {currentTestimonial.clientRole && currentTestimonial.company && " • "}
+                        {currentTestimonial.company}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Video Content */}
+                  <div className="w-full h-full relative z-0 flex items-center justify-center">
+                    {currentTestimonial.videoUrl ? (
+                      <>
+                        {isVideoLoading && (
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/85 z-20">
+                            <div className="w-12 h-12 border-4 border-[#EB7416]/20 border-t-[#EB7416] rounded-full animate-spin"></div>
+                          </div>
+                        )}
+                        {renderVideoContent(currentTestimonial.videoUrl, () => setIsVideoLoading(false))}
+                      </>
+                    ) : (
+                      <div className="w-full h-full p-8 flex flex-col justify-center bg-gradient-to-b from-[#181915] to-[#0d0e0c] text-left relative">
+                        <Quote className="w-10 h-10 text-[#EB7416]/40 mb-4" />
+                        <p className="text-[#e2e3df] text-base md:text-lg font-light leading-relaxed mb-6 italic">
+                          &ldquo;{currentTestimonial.content}&rdquo;
+                        </p>
+                        <div className="mt-auto pt-4 border-t border-white/5">
+                          <span className="text-white font-bold text-sm tracking-tight block">
+                            {currentTestimonial.clientName}
+                          </span>
+                          {currentTestimonial.company && (
+                            <span className="text-[#EB7416] text-xs font-semibold block">
+                              {currentTestimonial.company}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+
+                {/* Next Button (Right Chevron) */}
+                {testimonials.length > 1 && (
+                  <motion.button
+                    onClick={handleNextVideo}
+                    className="absolute right-1 md:right-4 lg:-right-20 z-10 w-12 h-12 rounded-full bg-black/60 backdrop-blur-md border border-white/10 hover:border-[#EB7416]/50 hover:text-[#EB7416] hover:bg-[#EB7416]/5 flex items-center justify-center text-white/80 transition-all duration-300 shadow-xl"
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                    aria-label="Next video testimonial"
+                  >
+                    <ChevronRight className="w-6 h-6" />
+                  </motion.button>
+                )}
+              </div>
+
+              {/* Modal Bottom Content - Avatar Navigation */}
+              {testimonials.length > 1 && (
+                <div className="w-full flex flex-col items-center gap-2 mt-4" onClick={(e) => e.stopPropagation()}>
+                  <span className="text-xs text-[#bcbdb9] tracking-wider uppercase opacity-60">Watch Client Stories</span>
+                  <div className="flex items-center justify-center gap-3 overflow-x-auto py-2 max-w-full px-4 scrollbar-none">
+                    {testimonials.map((item, index) => {
+                      const isActive = index === currentIndex;
+                      return (
+                        <button
+                          key={item._id}
+                          onClick={() => {
+                            goToSlide(index);
+                            setIsVideoLoading(true);
+                          }}
+                          className={`relative w-14 h-14 rounded-xl overflow-hidden border-2 flex-shrink-0 transition-all duration-300 ${
+                            isActive
+                              ? "border-[#EB7416] scale-110 shadow-[0_0_15px_rgba(235,116,22,0.5)]"
+                              : "border-white/10 opacity-50 hover:opacity-100 hover:scale-105"
+                          }`}
+                          aria-label={`Switch to story from ${item.clientName}`}
+                        >
+                          {item.image ? (
+                            <Image
+                              src={item.image}
+                              alt={item.clientName}
+                              fill
+                              sizes="56px"
+                              className="object-cover"
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-[#191a18] flex items-center justify-center text-[#e2e3df] font-bold text-sm">
+                              {item.clientName.charAt(0)}
+                            </div>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       <style jsx>{`
         .border-text-accent {
