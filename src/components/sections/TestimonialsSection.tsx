@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
-import { Quote, ChevronLeft, ChevronRight, Star } from "lucide-react";
+import Image from "next/image";
+import { Quote, ChevronLeft, ChevronRight, Star, Play, X } from "lucide-react";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Card } from "@/components/ui/card";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -19,6 +20,7 @@ interface TestimonialItem {
   company?: string;
   rating?: number;
   image?: string;
+  videoUrl?: string;
   featured?: boolean;
   isActive?: boolean;
   order?: number;
@@ -99,6 +101,13 @@ export function TestimonialsSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [[page, direction], setPage] = useState([0, 0]);
   const prefersReducedMotion = useReducedMotion();
+  const [isPlayerOpen, setIsPlayerOpen] = useState(false);
+  const [isVideoLoading, setIsVideoLoading] = useState(true);
+
+  const handlePlayVideo = () => {
+    setIsVideoLoading(true);
+    setIsPlayerOpen(true);
+  };
 
   useEffect(() => {
     async function fetchTestimonials() {
@@ -201,7 +210,7 @@ export function TestimonialsSection() {
         </motion.div>
       </div>
 
-      <div className="max-w-4xl mx-auto relative">
+      <div className="max-w-5xl mx-auto relative">
         {/* Background Marquee Text */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] pointer-events-none select-none overflow-hidden z-0 opacity-[0.03]">
           <div className="flex whitespace-nowrap gap-20 animate-marquee-slow">
@@ -220,25 +229,9 @@ export function TestimonialsSection() {
         >
           <div className="relative">
             {/* Main Card */}
-            <Card variant="glass" padding="lg" className="relative overflow-hidden min-h-96 bg-card-dark/40 border border-white/5 backdrop-blur-md">
-              {/* Decorative Quote Icon */}
-              <motion.div
-                className="absolute top-6 left-6 opacity-10"
-                animate={{
-                  rotate: [0, 5, 0],
-                  scale: [1, 1.05, 1],
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
-                <Quote className="w-20 h-20 text-accent" />
-              </motion.div>
-
+            <Card variant="glass" padding="none" className="relative overflow-hidden bg-card-dark/30 border border-white/5 backdrop-blur-md rounded-3xl">
               {/* Testimonial Content */}
-              <div className="relative z-10">
+              <div className="relative z-10 w-full">
                 <AnimatePresence mode="wait" custom={direction}>
                   <motion.div
                     key={currentIndex}
@@ -247,63 +240,84 @@ export function TestimonialsSection() {
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className="text-center px-6 md:px-12 py-6 md:py-8"
+                    className="w-full"
                   >
-                    {/* Stars with staggered animation */}
-                    <div className="flex items-center justify-center gap-1 mb-6">
-                      {[...Array(currentTestimonial.rating || 5)].map((_, i) => (
-                        <motion.div
-                          key={i}
-                          custom={i}
-                          variants={prefersReducedMotion ? {} : starVariants}
-                          initial="hidden"
-                          animate="visible"
-                        >
-                          <Star className="w-5 h-5 fill-accent text-accent" />
-                        </motion.div>
-                      ))}
-                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-12 items-stretch text-left">
+                      {/* Left Side: Client Image/Video (Col 5) */}
+                      <div className="md:col-span-5 relative min-h-[320px] md:min-h-[480px] overflow-hidden">
+                        {currentTestimonial.image ? (
+                          <Image
+                            src={currentTestimonial.image}
+                            alt={currentTestimonial.clientName}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            priority={currentIndex === 0}
+                            className="object-cover"
+                          />
+                        ) : (
+                          /* Fallback clean neutral dark background with initial letter */
+                          <div className="absolute inset-0 bg-[#0e0f0c] flex flex-col items-center justify-center p-6 border-r border-white/5">
+                            <span className="text-9xl font-heading font-black text-[#bcbdb9]/10 select-none uppercase">
+                              {currentTestimonial.clientName.charAt(0)}
+                            </span>
+                          </div>
+                        )}
+                        
+                        {/* Video play overlay if videoUrl is present */}
+                        {currentTestimonial.videoUrl && (
+                          <div 
+                            className="absolute inset-0 bg-black/30 hover:bg-black/45 transition-colors duration-300 flex items-center justify-center cursor-pointer group/play"
+                            onClick={handlePlayVideo}
+                          >
+                            <motion.button 
+                              className="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center shadow-2xl relative"
+                              whileHover={{ scale: 1.1 }}
+                              whileTap={{ scale: 0.95 }}
+                              aria-label="Play video testimonial"
+                            >
+                              {/* Subtle white pulse ring */}
+                              <span className="absolute inset-0 rounded-full bg-white/40 animate-ping duration-1000 opacity-75"></span>
+                              <Play className="w-6 h-6 fill-black ml-1 relative z-10 text-black" />
+                            </motion.button>
+                          </div>
+                        )}
+                      </div>
 
-                    {/* Quote */}
-                    <motion.blockquote
-                      variants={prefersReducedMotion ? {} : quoteVariants}
-                      initial="hidden"
-                      animate="visible"
-                      className="text-lg md:text-xl lg:text-2xl text-foreground font-medium leading-relaxed mb-8"
-                    >
-                      &ldquo;{currentTestimonial.content}&rdquo;
-                    </motion.blockquote>
+                      {/* Right Side: Quote and Bio (Col 7) */}
+                      <div className="md:col-span-7 flex flex-col justify-between p-8 md:p-12 lg:p-14 xl:p-16 space-y-8 bg-black/20">
+                        {/* Quote Content */}
+                        <div className="space-y-6">
+                          {/* Stars rating (Optional, render if present) */}
+                          {currentTestimonial.rating && (
+                            <div className="flex items-center gap-1">
+                              {[...Array(currentTestimonial.rating)].map((_, i) => (
+                                <Star key={i} className="w-4 h-4 fill-[#EB7416] text-[#EB7416]" />
+                              ))}
+                            </div>
+                          )}
 
-                    {/* Author */}
-                    <div className="flex flex-col items-center">
-                      {/* Avatar with glow effect */}
-                      <motion.div
-                        variants={prefersReducedMotion ? {} : avatarVariants}
-                        initial="hidden"
-                        animate="visible"
-                        whileHover="hover"
-                        className="w-16 h-16 rounded-full bg-accent/20 border-2 border-accent flex items-center justify-center mb-4 cursor-pointer"
-                      >
-                        <span className="text-xl font-heading font-bold text-accent">
-                          {currentTestimonial.clientName.charAt(0)}
-                        </span>
-                      </motion.div>
-                      <motion.div
-                        className="text-foreground font-semibold text-lg"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.3 }}
-                      >
-                        {currentTestimonial.clientName}
-                      </motion.div>
-                      <motion.div
-                        className="text-muted-foreground text-sm"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.35 }}
-                      >
-                        {currentTestimonial.clientRole}{currentTestimonial.company ? `, ${currentTestimonial.company}` : ""}
-                      </motion.div>
+                          <blockquote className="text-lg md:text-xl lg:text-2xl text-[#e2e3df] font-light leading-relaxed font-sans">
+                            &ldquo;{currentTestimonial.content}&rdquo;
+                          </blockquote>
+                        </div>
+
+                        {/* Client Info Stack - Left Aligned */}
+                        <div className="space-y-1 pt-4 border-t border-white/5">
+                          <div className="text-white font-bold text-xl tracking-tight">
+                            {currentTestimonial.clientName}
+                          </div>
+                          {currentTestimonial.company && (
+                            <div className="text-[#EB7416] font-semibold text-sm">
+                              {currentTestimonial.company}
+                            </div>
+                          )}
+                          {currentTestimonial.clientRole && (
+                            <div className="text-[#bcbdb9] text-sm">
+                              {currentTestimonial.clientRole}
+                            </div>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   </motion.div>
                 </AnimatePresence>
@@ -355,6 +369,48 @@ export function TestimonialsSection() {
           </div>
         </motion.div>
       </div>
+
+      {/* Video Player Modal */}
+      <AnimatePresence>
+        {isPlayerOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 md:p-6"
+            onClick={() => setIsPlayerOpen(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.9, y: 20 }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              className="relative w-full max-w-4xl aspect-video bg-black rounded-2xl overflow-hidden border border-white/10"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close button */}
+              <button
+                onClick={() => setIsPlayerOpen(false)}
+                className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-black/80 hover:text-[#EB7416] transition-colors"
+                aria-label="Close video player"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              {/* Video Content */}
+              <div className="w-full h-full relative">
+                {isVideoLoading && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/80 z-20">
+                    <div className="w-12 h-12 border-4 border-[#EB7416]/20 border-t-[#EB7416] rounded-full animate-spin"></div>
+                  </div>
+                )}
+                {renderVideoContent(currentTestimonial.videoUrl, () => setIsVideoLoading(false))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <style jsx>{`
         .border-text-accent {
           -webkit-text-stroke: 2px var(--color-accent, #d3ed31);
@@ -369,6 +425,61 @@ export function TestimonialsSection() {
         }
       `}</style>
     </Section>
+  );
+}
+
+// Helper to render video content from YouTube, Vimeo, or direct link
+function renderVideoContent(url?: string, onLoad?: () => void) {
+  if (!url) return null;
+
+  const getYouTubeId = (url: string) => {
+    const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+    const match = url.match(regExp);
+    return match && match[2].length === 11 ? match[2] : null;
+  };
+
+  const getVimeoId = (url: string) => {
+    const regExp = /vimeo\.com\/(?:channels\/(?:\w+\/)?|groups\/([^\/]*)\/videos\/|album\/(\d+)\/video\/|video\/|)(\d+)(?:$|\/|\?)/;
+    const match = url.match(regExp);
+    return match ? match[3] : null;
+  };
+
+  const youtubeId = getYouTubeId(url);
+  if (youtubeId) {
+    return (
+      <iframe
+        src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1`}
+        title="YouTube video player"
+        className="w-full h-full border-0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        onLoad={onLoad}
+      />
+    );
+  }
+
+  const vimeoId = getVimeoId(url);
+  if (vimeoId) {
+    return (
+      <iframe
+        src={`https://player.vimeo.com/video/${vimeoId}?autoplay=1`}
+        title="Vimeo video player"
+        className="w-full h-full border-0"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowFullScreen
+        onLoad={onLoad}
+      />
+    );
+  }
+
+  return (
+    <video
+      src={url}
+      controls
+      autoPlay
+      className="w-full h-full object-contain"
+      onCanPlay={onLoad}
+    />
   );
 }
 

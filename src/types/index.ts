@@ -220,6 +220,8 @@ export interface Testimonial extends BaseEntity {
   company: string;
   companyLogo?: Image;
   clientImage?: Image;
+  image?: string;
+  videoUrl?: string;
   content: string;
   rating: number;
   projectId?: string;

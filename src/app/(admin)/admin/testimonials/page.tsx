@@ -13,6 +13,8 @@ interface Testimonial {
   company: string;
   content?: string;
   rating: number;
+  image?: string;
+  videoUrl?: string;
   featured: boolean;
   isActive: boolean;
   order?: number;
@@ -25,6 +27,8 @@ interface CreateTestimonialForm {
   company: string;
   content: string;
   rating: number;
+  image: string;
+  videoUrl: string;
   featured: boolean;
   isActive: boolean;
   order: number;
@@ -54,6 +58,8 @@ export default function AdminTestimonialsPage() {
     company: "",
     content: "",
     rating: 5,
+    image: "",
+    videoUrl: "",
     featured: false,
     isActive: true,
     order: 1,
@@ -125,6 +131,8 @@ export default function AdminTestimonialsPage() {
       company: "",
       content: "",
       rating: 5,
+      image: "",
+      videoUrl: "",
       featured: false,
       isActive: true,
       order: 1,
@@ -141,12 +149,30 @@ export default function AdminTestimonialsPage() {
       company: testimonial.company,
       content: testimonial.content || "",
       rating: testimonial.rating,
+      image: testimonial.image || "",
+      videoUrl: testimonial.videoUrl || "",
       featured: testimonial.featured,
       isActive: testimonial.isActive,
       order: testimonial.order || 1,
     });
     setFormError(null);
     setShowModal(true);
+  };
+
+  const handleImageUpload = async (file: File) => {
+    const uploadData = new FormData();
+    uploadData.set("file", file);
+    uploadData.set("category", "testimonials");
+
+    const response = await fetch("/api/admin/media", {
+      method: "POST",
+      headers: getAdminAuthHeaders(),
+      body: uploadData,
+    });
+
+    if (!response.ok) throw new Error("Upload failed");
+    const result = await response.json();
+    return result.data.url;
   };
 
   const handleFormChange = (field: keyof CreateTestimonialForm, value: unknown) => {
@@ -186,6 +212,8 @@ export default function AdminTestimonialsPage() {
         company: formData.company,
         content: formData.content,
         rating: formData.rating,
+        image: formData.image,
+        videoUrl: formData.videoUrl,
         featured: formData.featured,
         isActive: formData.isActive,
         order: formData.order,
@@ -461,6 +489,69 @@ export default function AdminTestimonialsPage() {
                   disabled={formLoading}
                   placeholder="Client's testimonial message"
                 />
+              </div>
+
+              {/* Cover Image/Client Photo */}
+              <div>
+                <label className="block text-sm font-medium text-[#bcbdb9] mb-2">Cover Image / Client Photo</label>
+                <div className="space-y-3">
+                  {formData.image && (
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={formData.image}
+                        alt="Preview"
+                        className="w-16 h-16 rounded-lg object-cover border border-[#282926]"
+                      />
+                      <span className="text-xs text-[#999996] truncate flex-1">{formData.image}</span>
+                    </div>
+                  )}
+                  <div className="flex gap-2">
+                    <label className="px-4 py-2 bg-[#282926] text-[#bcbdb9] rounded-lg hover:bg-[#383835] transition-colors cursor-pointer text-sm">
+                      Upload Image
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        disabled={formLoading}
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          try {
+                            setFormLoading(true);
+                            const url = await handleImageUpload(file);
+                            handleFormChange("image", url);
+                          } catch {
+                            setFormError("Image upload failed. Please try again.");
+                          } finally {
+                            setFormLoading(false);
+                          }
+                        }}
+                      />
+                    </label>
+                  </div>
+                  <input
+                    type="text"
+                    value={formData.image}
+                    onChange={(e) => handleFormChange("image", e.target.value)}
+                    className="w-full px-4 py-2 bg-[#0a0a0a] border border-[#282926] rounded-lg text-white focus:outline-none focus:border-[#EB7416] text-sm"
+                    disabled={formLoading}
+                    placeholder="Or enter image/thumbnail URL manually"
+                  />
+                </div>
+              </div>
+
+              {/* Video URL (Optional) */}
+              <div>
+                <label className="block text-sm font-medium text-[#bcbdb9] mb-2">Video URL (Optional)</label>
+                <input
+                  type="text"
+                  value={formData.videoUrl}
+                  onChange={(e) => handleFormChange("videoUrl", e.target.value)}
+                  className="w-full px-4 py-2 bg-[#0a0a0a] border border-[#282926] rounded-lg text-white focus:outline-none focus:border-[#EB7416]"
+                  disabled={formLoading}
+                  placeholder="e.g., https://youtube.com/watch?v=... or .mp4 link"
+                />
+                <p className="mt-1 text-xs text-[#999996]">Pasting a YouTube/Vimeo link or direct video file URL enables video testimonial layout.</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">

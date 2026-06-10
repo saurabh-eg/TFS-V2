@@ -164,6 +164,8 @@ export interface TestimonialDocument extends BaseDocument {
   company: string;
   companyLogo?: ImageDocument;
   clientImage?: ImageDocument;
+  image?: string;
+  videoUrl?: string;
   content: string;
   rating: number;
   projectId?: Types.ObjectId;

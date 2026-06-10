@@ -11,6 +11,7 @@ export interface ITestimonial extends Document {
   content: string;
   rating: number;
   image: string;
+  videoUrl?: string;
   featured: boolean;
   isActive: boolean;
   order: number;
@@ -50,6 +51,10 @@ const TestimonialSchema = new Schema<ITestimonial>(
       default: 5,
     },
     image: {
+      type: String,
+      default: "",
+    },
+    videoUrl: {
       type: String,
       default: "",
     },
