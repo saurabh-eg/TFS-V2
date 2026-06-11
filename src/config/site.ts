@@ -74,9 +74,9 @@ export const siteConfig = {
       children: [
         { label: "All Services", href: "/services" },
         { label: "Web Development", href: "/services/web-development" },
-        { label: "Mobile Apps", href: "/services/mobile-apps" },
-        { label: "AI Solutions", href: "/services/ai-solutions" },
-        { label: "Cloud Services", href: "/services/cloud-services" },
+        { label: "Mobile Development", href: "/services/mobile-development" },
+        { label: "AI & Machine Learning", href: "/services/ai-machine-learning" },
+        { label: "Cloud Solutions", href: "/services/cloud-solutions" },
         { label: "UI/UX Design", href: "/services/ui-ux-design" },
         { label: "Cybersecurity", href: "/services/cybersecurity" },
         { label: "SEO & Digital Marketing", href: "/services/seo-digital-marketing" },
@@ -99,9 +99,9 @@ export const siteConfig = {
   footerNav: {
     services: [
       { label: "Web Development", href: "/services/web-development" },
-      { label: "Mobile Apps", href: "/services/mobile-apps" },
-      { label: "AI & ML", href: "/services/ai-solutions" },
-      { label: "Cloud Solutions", href: "/services/cloud-services" },
+      { label: "Mobile Development", href: "/services/mobile-development" },
+      { label: "AI & Machine Learning", href: "/services/ai-machine-learning" },
+      { label: "Cloud Solutions", href: "/services/cloud-solutions" },
       { label: "UI/UX Design", href: "/services/ui-ux-design" },
       { label: "Cybersecurity", href: "/services/cybersecurity" },
       { label: "SEO & Marketing", href: "/services/seo-digital-marketing" },

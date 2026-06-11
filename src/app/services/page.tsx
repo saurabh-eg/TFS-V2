@@ -24,7 +24,7 @@ const services = [
     description: "We build fast, secure, and scalable web applications using cutting-edge technologies like Next.js, React, and Node.js.",
   },
   {
-    slug: "mobile-apps",
+    slug: "mobile-development",
     image: "/images/services/mobile-apps.png",
     number: "002",
     title: "Mobile App Development",
@@ -32,7 +32,7 @@ const services = [
     description: "Create powerful mobile experiences with our expert development team using React Native and native technologies.",
   },
   {
-    slug: "ai-solutions",
+    slug: "ai-machine-learning",
     image: "/images/services/ai-solutions.png",
     number: "003",
     title: "AI & Machine Learning",
@@ -40,7 +40,7 @@ const services = [
     description: "Harness the power of artificial intelligence to automate processes and gain competitive advantages.",
   },
   {
-    slug: "cloud-services",
+    slug: "cloud-solutions",
     image: "/images/services/cloud-services.png",
     number: "004",
     title: "Cloud Solutions",

@@ -1,6 +1,9 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServiceDetailClient from "./ServiceDetailClient";
+import { connectDB } from "@/lib/db/connect";
+import { Service } from "@/lib/db/models";
+import { findByIdentifier } from "@/lib/api/query";
 
 // ===========================================
 // Services Data (shared with listing page)
@@ -87,8 +90,8 @@ const servicesData = {
       },
     ],
   },
-  "mobile-apps": {
-    slug: "mobile-apps",
+  "mobile-development": {
+    slug: "mobile-development",
     title: "Mobile App Development",
     subtitle: "Native & Cross-Platform Mobile Solutions",
     description: "Create powerful mobile experiences with our expert development team. We build iOS and Android applications using React Native and native technologies that engage users, drive retention, and accelerate business growth.",
@@ -167,8 +170,8 @@ const servicesData = {
       },
     ],
   },
-  "ai-solutions": {
-    slug: "ai-solutions",
+  "ai-machine-learning": {
+    slug: "ai-machine-learning",
     title: "AI & Machine Learning",
     subtitle: "Intelligent Solutions for Smart Businesses",
     description: "Harness the power of artificial intelligence and machine learning to automate processes, gain insights, and create competitive advantages. From predictive analytics to natural language processing, we build AI solutions that transform businesses.",
@@ -247,8 +250,8 @@ const servicesData = {
       },
     ],
   },
-  "cloud-services": {
-    slug: "cloud-services",
+  "cloud-solutions": {
+    slug: "cloud-solutions",
     title: "Cloud Solutions",
     subtitle: "Scalable Infrastructure for Modern Businesses",
     description: "Modernize your infrastructure with our cloud expertise. We design, implement, and manage cloud solutions on AWS, Azure, and Google Cloud that scale with your business needs while optimizing costs and ensuring security.",
@@ -658,27 +661,30 @@ async function getServiceData(slug: string) {
   const fallback = servicesData[slug as ServiceSlug];
 
   try {
-    const response = await fetch(`/api/services/${slug}`);
-    if (!response.ok) {
-      return fallback;
-    }
-
-    const payload = await response.json();
-    const service = payload?.data;
+    await connectDB();
+    const service = await findByIdentifier(Service, slug, { isActive: true });
 
     if (!service) {
       return fallback;
     }
 
+    const dbFeatures = service.features && service.features.length > 0
+      ? service.features.map((f: string) => ({ title: f, description: "" }))
+      : fallback?.features || [];
+
     return {
-      ...fallback,
       slug: service.slug,
       title: service.title,
       subtitle: fallback?.subtitle || service.title,
-      description: service.description || fallback?.description,
-      heroImage: service.image || fallback?.heroImage,
+      description: service.description || service.shortDescription || fallback?.description || "",
+      heroImage: service.image || fallback?.heroImage || "/images/services/web-development.webp",
+      features: dbFeatures,
+      technologies: fallback?.technologies || [],
+      process: fallback?.process || [],
+      faqs: fallback?.faqs || [],
     };
-  } catch {
+  } catch (error) {
+    console.error("Error fetching service from database:", error);
     return fallback;
   }
 }

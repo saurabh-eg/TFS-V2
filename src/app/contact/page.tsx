@@ -94,9 +94,9 @@ const contactInfo = [
 const serviceOptions = [
   { value: "", label: "Select a service" },
   { value: "web-development", label: "Web Development" },
-  { value: "mobile-apps", label: "Mobile App Development" },
-  { value: "ai-solutions", label: "AI & Machine Learning" },
-  { value: "cloud-services", label: "Cloud Solutions" },
+  { value: "mobile-development", label: "Mobile App Development" },
+  { value: "ai-machine-learning", label: "AI & Machine Learning" },
+  { value: "cloud-solutions", label: "Cloud Solutions" },
   { value: "ui-ux-design", label: "UI/UX Design" },
   { value: "cybersecurity", label: "Cybersecurity" },
   { value: "seo-digital-marketing", label: "SEO & Digital Marketing" },

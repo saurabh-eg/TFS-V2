@@ -29,9 +29,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Service pages
     const servicePages = [
         "/services/web-development",
-        "/services/mobile-apps",
-        "/services/ai-solutions",
-        "/services/cloud-services",
+        "/services/mobile-development",
+        "/services/ai-machine-learning",
+        "/services/cloud-solutions",
         "/services/digital-marketing",
         "/services/seo",
         "/services/ecommerce",

@@ -63,9 +63,9 @@ interface ServiceDetailClientProps {
 
 const iconMap: Record<string, typeof Code2> = {
   "web-development": Code2,
-  "mobile-apps": Smartphone,
-  "ai-solutions": Brain,
-  "cloud-services": Cloud,
+  "mobile-development": Smartphone,
+  "ai-machine-learning": Brain,
+  "cloud-solutions": Cloud,
   "ui-ux-design": Palette,
   "cybersecurity": Shield,
 };
