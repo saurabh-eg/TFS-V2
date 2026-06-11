@@ -61,3 +61,11 @@ export {
   type ResetPasswordInput,
   type ChangePasswordInput,
 } from "./user";
+
+// FAQ validations
+export {
+  createFAQSchema,
+  updateFAQSchema,
+  type CreateFAQInput,
+  type UpdateFAQInput,
+} from "./faq";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useInView, useScroll, useTransform } from "framer-motion";
 import { Section } from "@/components/layout/Section";
 import { Plus, Minus } from "lucide-react";
@@ -75,7 +75,7 @@ function FAQItem({
         <motion.div
             ref={itemRef}
             style={prefersReducedMotion ? {} : { opacity, y, scale }}
-            className="bg-transparent rounded-2xl p-6 md:p-8 transition-all duration-300"
+            className="bg-transparent rounded-2xl py-3 px-4 transition-all duration-300"
         >
             <button
                 onClick={onToggle}
@@ -127,9 +127,27 @@ function FAQItem({
 
 export function FAQSection() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
+    const [faqList, setFaqList] = useState<any[]>(faqData);
     const sectionRef = useRef<HTMLDivElement>(null);
     const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
     const prefersReducedMotion = useReducedMotion();
+
+    useEffect(() => {
+        async function loadFAQs() {
+            try {
+                const res = await fetch("/api/faqs");
+                if (res.ok) {
+                    const payload = await res.json();
+                    if (payload.success && payload.data?.items?.length > 0) {
+                        setFaqList(payload.data.items);
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to load FAQs:", err);
+            }
+        }
+        void loadFAQs();
+    }, []);
 
     const handleToggle = (index: number) => {
         setOpenIndex(openIndex === index ? null : index);
@@ -141,7 +159,7 @@ export function FAQSection() {
             spacing="md"
             className="relative z-10 bg-background"
         >
-            <div ref={sectionRef} className="max-w-4xl mx-auto">
+            <div ref={sectionRef} className="max-w-6xl mx-auto">
                 {/* Section Header */}
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
@@ -161,20 +179,45 @@ export function FAQSection() {
                     </h2>
                 </motion.div>
 
-                {/* FAQ Items */}
-                <div className="space-y-4 md:space-y-6">
-                    {isInView &&
-                        faqData.map((faq, index) => (
-                            <FAQItem
-                                key={index}
-                                question={faq.question}
-                                answer={faq.answer}
-                                isOpen={openIndex === index}
-                                onToggle={() => handleToggle(index)}
-                                index={index}
-                                prefersReducedMotion={prefersReducedMotion}
-                            />
-                        ))}
+                {/* FAQ Items Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-0 items-start">
+                    {/* Left Column */}
+                    <div className="space-y-2 md:space-y-3">
+                        {isInView &&
+                            faqList.map((faq, index) => {
+                                if (index % 2 !== 0) return null;
+                                return (
+                                    <FAQItem
+                                        key={faq._id || index}
+                                        question={faq.question}
+                                        answer={faq.answer}
+                                        isOpen={openIndex === index}
+                                        onToggle={() => handleToggle(index)}
+                                        index={index}
+                                        prefersReducedMotion={prefersReducedMotion}
+                                    />
+                                );
+                            })}
+                    </div>
+
+                    {/* Right Column */}
+                    <div className="space-y-2 md:space-y-3">
+                        {isInView &&
+                            faqList.map((faq, index) => {
+                                if (index % 2 === 0) return null;
+                                return (
+                                    <FAQItem
+                                        key={faq._id || index}
+                                        question={faq.question}
+                                        answer={faq.answer}
+                                        isOpen={openIndex === index}
+                                        onToggle={() => handleToggle(index)}
+                                        index={index}
+                                        prefersReducedMotion={prefersReducedMotion}
+                                    />
+                                );
+                            })}
+                    </div>
                 </div>
             </div>
         </Section>
