@@ -20,6 +20,10 @@ const defaultSettings = {
   notifications: true,
   emailNotifications: true,
   twoFactorAuth: false,
+  statsProjects: 150,
+  statsSatisfaction: 98,
+  statsExperience: 12,
+  statsTeam: 50,
 };
 
 async function readSettings() {

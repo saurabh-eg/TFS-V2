@@ -7,5 +7,9 @@
   "timezone": "UTC",
   "notifications": true,
   "emailNotifications": false,
-  "twoFactorAuth": false
+  "twoFactorAuth": false,
+  "statsProjects": 25,
+  "statsSatisfaction": 98,
+  "statsExperience": 3,
+  "statsTeam": 15
 }

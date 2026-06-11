@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Save, Bell, Lock, Globe } from "lucide-react";
+import { Save, Bell, Lock, Globe, BarChart3 } from "lucide-react";
 import { getAdminAuthHeaders } from "@/lib/admin/client";
 
 interface AdminSettings {
@@ -14,6 +14,10 @@ interface AdminSettings {
   notifications: boolean;
   emailNotifications: boolean;
   twoFactorAuth: boolean;
+  statsProjects: number;
+  statsSatisfaction: number;
+  statsExperience: number;
+  statsTeam: number;
 }
 
 export default function AdminSettingsPage() {
@@ -188,6 +192,52 @@ export default function AdminSettingsPage() {
               type="text"
               value={settings.address}
               onChange={(e) => setSettings({ ...settings, address: e.target.value })}
+              className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#282926] rounded-lg text-white focus:outline-none focus:border-[#EB7416]"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Statistics Settings */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2 mb-6">
+          <BarChart3 className="w-5 h-5 text-[#EB7416]" />
+          <h3 className="text-xl font-semibold text-white">Statistics Management</h3>
+        </div>
+        <div className="bg-[#0a0a0a] border border-[#282926] rounded-xl p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-[#bcbdb9] mb-2">Projects Completed</label>
+            <input
+              type="number"
+              value={settings.statsProjects ?? 0}
+              onChange={(e) => setSettings({ ...settings, statsProjects: parseInt(e.target.value) || 0 })}
+              className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#282926] rounded-lg text-white focus:outline-none focus:border-[#EB7416]"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-[#bcbdb9] mb-2">Client Satisfaction (%)</label>
+            <input
+              type="number"
+              value={settings.statsSatisfaction ?? 0}
+              onChange={(e) => setSettings({ ...settings, statsSatisfaction: parseInt(e.target.value) || 0 })}
+              className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#282926] rounded-lg text-white focus:outline-none focus:border-[#EB7416]"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-[#bcbdb9] mb-2">Years Experience</label>
+            <input
+              type="number"
+              value={settings.statsExperience ?? 0}
+              onChange={(e) => setSettings({ ...settings, statsExperience: parseInt(e.target.value) || 0 })}
+              className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#282926] rounded-lg text-white focus:outline-none focus:border-[#EB7416]"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-[#bcbdb9] mb-2">Team Members</label>
+            <input
+              type="number"
+              value={settings.statsTeam ?? 0}
+              onChange={(e) => setSettings({ ...settings, statsTeam: parseInt(e.target.value) || 0 })}
               className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#282926] rounded-lg text-white focus:outline-none focus:border-[#EB7416]"
             />
           </div>

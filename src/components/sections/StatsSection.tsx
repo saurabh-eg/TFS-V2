@@ -36,9 +36,18 @@ const stats = [
 // Animated Counter Hook
 // ===========================================
 
-function useCountUp(end: number, duration = 2000, startOnView = true) {
+function useCountUp(end: number, duration = 2000) {
     const [count, setCount] = useState(0);
     const [hasStarted, setHasStarted] = useState(false);
+    const [currentEnd, setCurrentEnd] = useState(end);
+
+    useEffect(() => {
+        if (end !== currentEnd) {
+            setCurrentEnd(end);
+            setCount(0);
+            setHasStarted(false);
+        }
+    }, [end, currentEnd]);
 
     const start = () => {
         if (hasStarted) return;
@@ -125,6 +134,46 @@ function StatItem({ stat, index, prefersReducedMotion }: StatItemProps) {
 export function StatsSection() {
     const sectionRef = useRef<HTMLDivElement>(null);
     const prefersReducedMotion = useReducedMotion();
+    const [statsList, setStatsList] = useState(stats);
+
+    useEffect(() => {
+        async function fetchStats() {
+            try {
+                const res = await fetch("/api/settings");
+                if (res.ok) {
+                    const payload = await res.json();
+                    if (payload.success && payload.data) {
+                        const data = payload.data;
+                        setStatsList([
+                            {
+                                value: Number(data.statsProjects ?? 150),
+                                suffix: "+",
+                                label: "Projects Completed",
+                            },
+                            {
+                                value: Number(data.statsSatisfaction ?? 98),
+                                suffix: "%",
+                                label: "Client Satisfaction",
+                            },
+                            {
+                                value: Number(data.statsExperience ?? 12),
+                                suffix: "+",
+                                label: "Years Experience",
+                            },
+                            {
+                                value: Number(data.statsTeam ?? 50),
+                                suffix: "+",
+                                label: "Team Members",
+                            },
+                        ]);
+                    }
+                }
+            } catch (err) {
+                console.error("Failed to fetch dynamic stats:", err);
+            }
+        }
+        void fetchStats();
+    }, []);
 
     // Parallax effect for background
     const { scrollYProgress } = useScroll({
@@ -163,7 +212,7 @@ export function StatsSection() {
             <div className="relative z-10 w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
                 {/* Stats Grid */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-                    {stats.map((stat, index) => (
+                    {statsList.map((stat, index) => (
                         <StatItem
                             key={stat.label}
                             stat={stat}
