@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import Image from "next/image";
 import { Quote, ChevronLeft, ChevronRight, Star, Play, X } from "lucide-react";
-import { Section, SectionHeader } from "@/components/layout/Section";
+import { Section } from "@/components/layout/Section";
 import { Card } from "@/components/ui/card";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -57,40 +57,7 @@ const cardVariants = {
   }),
 } satisfies Variants;
 
-const starVariants = {
-  hidden: { scale: 0, opacity: 0 },
-  visible: (i: number) => ({
-    scale: 1,
-    opacity: 1,
-    transition: {
-      duration: 0.3,
-      delay: 0.1 + i * 0.08,
-      ease: "backOut" as const,
-    },
-  }),
-} satisfies Variants;
-
-const avatarVariants = {
-  hidden: { scale: 0.8, opacity: 0 },
-  visible: {
-    scale: 1,
-    opacity: 1,
-    transition: { duration: 0.4, ease: "backOut" as const },
-  },
-  hover: {
-    scale: 1.05,
-    transition: { duration: 0.2 },
-  },
-} satisfies Variants;
-
-const quoteVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] as const },
-  },
-} satisfies Variants;
+// Unused variants removed to clear ESLint warnings
 
 // ===========================================
 // Testimonials Section Component
@@ -100,7 +67,7 @@ export function TestimonialsSection() {
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [[page, direction], setPage] = useState([0, 0]);
+  const [[, direction], setPage] = useState([0, 0]);
   const prefersReducedMotion = useReducedMotion();
   const [isPlayerOpen, setIsPlayerOpen] = useState(false);
   const [isVideoLoading, setIsVideoLoading] = useState(true);
@@ -203,7 +170,7 @@ export function TestimonialsSection() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-12 lg:mb-16">
           <div>
             <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-              // Testimonials
+              {"// Testimonials"}
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
               What Our <span className="text-gold">Clients</span> Say.
@@ -244,14 +211,14 @@ export function TestimonialsSection() {
           transition={{ duration: prefersReducedMotion ? 0.1 : 0.6 }}
         >
           <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-            // Testimonials
+            {"// Testimonials"}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
             What Our{" "}
             <span className="text-gold">Clients</span> Say.
           </h2>
           <p className="text-muted-foreground text-base md:text-lg mt-4 max-w-2xl">
-            Don't just take our word for it. Here's what our clients have to say about working with us.
+            {"Don't just take our word for it. Here's what our clients have to say about working with us."}
           </p>
         </motion.div>
       </div>
@@ -424,20 +391,19 @@ export function TestimonialsSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/95 backdrop-blur-md z-[9999] flex flex-col justify-between items-center py-6 px-4 md:py-8"
+              className="fixed inset-0 bg-black/95 backdrop-blur-md z-[9999] flex flex-col justify-between items-center pt-6 pb-10 px-4 md:pt-8 md:pb-12"
               onClick={() => setIsPlayerOpen(false)}
             >
               {/* Modal Top Header - Close button */}
               <div className="w-full max-w-6xl flex justify-end px-4">
                 <motion.button
                   onClick={() => setIsPlayerOpen(false)}
-                  className="group flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#EB7416] text-white border border-[#EB7416]/30 font-semibold text-sm shadow-[0_4px_20px_rgba(235,116,22,0.35)] hover:bg-[#FF8C2E] hover:shadow-[0_4px_25px_rgba(235,116,22,0.5)] transition-all duration-300"
-                  whileHover={{ scale: 1.05 }}
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#EB7416] text-black border border-[#EB7416]/30 font-bold text-sm transition-colors duration-200 hover:bg-[#EB7416]/90"
                   whileTap={{ scale: 0.95 }}
                   aria-label="Close video player"
                 >
                   <span className="tracking-wide">Close</span>
-                  <X className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300 text-white" />
+                  <X className="w-5 h-5 text-black" />
                 </motion.button>
               </div>
 
@@ -464,8 +430,8 @@ export function TestimonialsSection() {
                   transition={{ type: "spring", damping: 25, stiffness: 200 }}
                   className={`relative bg-[#0c0d0a] rounded-3xl overflow-hidden border border-white/10 shadow-2xl flex flex-col transition-all duration-500 ease-in-out ${
                     isPortrait
-                      ? "w-[calc(100vw-110px)] xs:w-[calc(100vw-120px)] sm:w-[320px] md:w-[360px] aspect-[9/16]"
-                      : "w-[calc(100vw-110px)] xs:w-[calc(100vw-120px)] sm:w-[540px] md:w-[720px] lg:w-[840px] aspect-video"
+                      ? "max-h-[65vh] sm:max-h-[70vh] w-[calc(100vw-64px)] xs:w-[280px] sm:w-[320px] md:w-[360px] aspect-[9/16]"
+                      : "max-h-[50vh] sm:max-h-[55vh] md:max-h-[60vh] w-[calc(100vw-32px)] sm:w-[540px] md:w-[720px] lg:w-[840px] aspect-video"
                   }`}
                 >
                   {/* Client Overlay Title Header */}
@@ -486,12 +452,36 @@ export function TestimonialsSection() {
                   <div className="w-full h-full relative z-0 flex items-center justify-center">
                     {currentTestimonial.videoUrl ? (
                       <>
-                        {isVideoLoading && (
-                          <div className="absolute inset-0 flex items-center justify-center bg-black/85 z-20">
-                            <div className="w-12 h-12 border-4 border-[#EB7416]/20 border-t-[#EB7416] rounded-full animate-spin"></div>
-                          </div>
-                        )}
+                        {/* Video Player */}
                         {renderVideoContent(currentTestimonial.videoUrl, () => setIsVideoLoading(false))}
+
+                        {/* Image Placeholder Overlay (fades out when video is loaded) */}
+                        <AnimatePresence>
+                          {isVideoLoading && currentTestimonial.image && (
+                            <motion.div
+                              initial={{ opacity: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.4 }}
+                              className="absolute inset-0 z-10 bg-[#0c0d0a]"
+                            >
+                              <Image
+                                src={currentTestimonial.image}
+                                alt={currentTestimonial.clientName}
+                                fill
+                                sizes="(max-width: 768px) 100vw, 33vw"
+                                className="object-cover"
+                                priority
+                              />
+                              {/* Dark overlay for video-like feel and style */}
+                              <div className="absolute inset-0 bg-black/40" />
+                              
+                              {/* Loading spinner */}
+                              <div className="absolute inset-0 flex items-center justify-center">
+                                <div className="w-12 h-12 border-4 border-[#EB7416]/20 border-t-[#EB7416] rounded-full animate-spin"></div>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </>
                     ) : (
                       <div className="w-full h-full p-8 flex flex-col justify-center bg-gradient-to-b from-[#181915] to-[#0d0e0c] text-left relative">
