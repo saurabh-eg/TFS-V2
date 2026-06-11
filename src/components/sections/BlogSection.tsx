@@ -210,7 +210,7 @@ export function BlogSection() {
                 >
                     <div>
                         <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-                            // Latest Insights
+                            Latest Insights
                         </span>
                         <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
                             Read Latest Blog & News.

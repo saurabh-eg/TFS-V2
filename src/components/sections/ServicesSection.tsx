@@ -66,7 +66,7 @@ export function ServicesSection() {
           transition={{ duration: prefersReducedMotion ? 0.1 : 0.6 }}
         >
           <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-            // Our Services
+            Our Services
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
             Services That Drive{" "}

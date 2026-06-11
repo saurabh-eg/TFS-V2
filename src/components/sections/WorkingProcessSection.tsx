@@ -187,7 +187,7 @@ export function WorkingProcessSection() {
                         }}
                         className="inline-block text-gold text-sm font-medium tracking-wider uppercase mb-4"
                     >
-                        // Our Working Process
+                        Our Working Process
                     </motion.span>
 
                     {/* Title with word-by-word wave animation */}

@@ -2,16 +2,11 @@
 
 import { motion } from "framer-motion";
 import {
-    Compass,
-    GraduationCap,
-    Briefcase,
     Home,
-    Stethoscope,
     Atom,
-    MapPin,
     Repeat,
-    UtensilsCrossed,
-    Globe
+    Landmark,
+    Sigma,
 } from "lucide-react";
 import Image from "next/image";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -21,19 +16,16 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 // ===========================================
 
 const clients = [
-    { name: "DayTourGuides", icon: Compass },
-    {
-        name: "SemesterExam.com",
-        imageLogo: "/images/clients/semester-exam-logo.png"
-    },
-    { name: "EruditeEducare", icon: Globe },
-    { name: "WorkSani", icon: Briefcase },
+    { name: "Concept of Mathematics", icon: Sigma },
+    { name: "Chemistry Jee Classes", icon: Atom },
+    { name: "Visit Temple", icon: Landmark },
+    { name: "SemesterExam.com", imageLogo: "https://res.cloudinary.com/bhushancloud/image/upload/v1767044770/branding_assets/branding_LOGO_SemeterExam_%281%29_1767044767754_flzh0e.png" },
+    { name: "EruditeEducare LLC", imageLogo: "https://eruditeeducare.com/assets/img/Logos/Erudite-Educare_logo.svg" },
+    { name: "Day Tour Guides", imageLogo: "https://res.cloudinary.com/dbvmdhdjl/image/upload/v1781183905/Screenshot_2026-05-26_015112_mlmguv.png" },
+    { name: "WorkSani", imageLogo: "https://res.cloudinary.com/dbvmdhdjl/image/upload/v1781185447/Screenshot_2026-05-26_012047_g5fwke.png" },
+    { name: "Doctor Help", imageLogo: "https://res.cloudinary.com/dbvmdhdjl/image/upload/v1781184551/Screenshot_2026-06-11_185838_owqtxp.png" },
     { name: "FlatMate", icon: Home },
-    { name: "Doctor Help", icon: Stethoscope },
-    { name: "Chemistry JEE", icon: Atom },
-    { name: "Tour Hub", icon: MapPin },
     { name: "TaskSync", icon: Repeat },
-    { name: "Go Food", icon: UtensilsCrossed },
 ];
 
 // ===========================================
@@ -57,7 +49,7 @@ export function ClientsMarquee() {
                     <span className="text-foreground font-heading font-black italic tracking-tighter">20+</span>{" "}
                     Companies We&apos;ve Proudly Served
                 </motion.p>
-                <div className="h-px w-24 bg-accent/20 mx-auto mt-4" />
+                <div className="h-1 w-24 bg-accent mx-auto mt-4" />
             </div>
 
             {/* Marquee Container */}
@@ -68,19 +60,23 @@ export function ClientsMarquee() {
 
                 {/* Scrolling Track */}
                 <div
-                    className="flex gap-12 md:gap-24 items-center"
+                    className="flex w-max flex-nowrap"
                     style={{
-                        animation: prefersReducedMotion ? "none" : "marquee 20s linear infinite",
+                        animation: prefersReducedMotion ? "none" : "marquee 50s linear infinite",
                     }}
                 >
                     {/* First set of logos */}
-                    {clients.map((client, index) => (
-                        <ClientLogo key={`first-${index}`} client={client} />
-                    ))}
+                    <div className="flex gap-12 md:gap-24 items-center shrink-0 pr-12 md:pr-24">
+                        {clients.map((client, index) => (
+                            <ClientLogo key={`first-${index}`} client={client} />
+                        ))}
+                    </div>
                     {/* Duplicate for seamless loop */}
-                    {clients.map((client, index) => (
-                        <ClientLogo key={`second-${index}`} client={client} />
-                    ))}
+                    <div className="flex gap-12 md:gap-24 items-center shrink-0 pr-12 md:pr-24">
+                        {clients.map((client, index) => (
+                            <ClientLogo key={`second-${index}`} client={client} />
+                        ))}
+                    </div>
                 </div>
             </div>
 

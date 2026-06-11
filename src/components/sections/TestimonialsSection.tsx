@@ -170,7 +170,7 @@ export function TestimonialsSection() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-12 lg:mb-16">
           <div>
             <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-              {"// Testimonials"}
+              {"Testimonials"}
             </span>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
               What Our <span className="text-gold">Clients</span> Say.
@@ -211,7 +211,7 @@ export function TestimonialsSection() {
           transition={{ duration: prefersReducedMotion ? 0.1 : 0.6 }}
         >
           <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-            {"// Testimonials"}
+            {"Testimonials"}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
             What Our{" "}
