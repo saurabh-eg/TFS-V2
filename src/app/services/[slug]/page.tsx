@@ -15,7 +15,7 @@ const servicesData = {
     title: "Web Development",
     subtitle: "Custom Web Solutions for Modern Businesses",
     description: "We build fast, secure, and scalable web applications using cutting-edge technologies like Next.js, React, and Node.js. From simple landing pages to complex enterprise solutions, we deliver exceptional digital experiences that drive business growth.",
-    heroImage: "/images/services/web-development.webp",
+    heroImage: "/images/services/web-development.png",
     features: [
       {
         title: "Custom Web Applications",
@@ -95,7 +95,7 @@ const servicesData = {
     title: "Mobile App Development",
     subtitle: "Native & Cross-Platform Mobile Solutions",
     description: "Create powerful mobile experiences with our expert development team. We build iOS and Android applications using React Native and native technologies that engage users, drive retention, and accelerate business growth.",
-    heroImage: "/images/services/mobile-apps.webp",
+    heroImage: "/images/services/mobile-apps.png",
     features: [
       {
         title: "iOS Development",
@@ -175,7 +175,7 @@ const servicesData = {
     title: "AI & Machine Learning",
     subtitle: "Intelligent Solutions for Smart Businesses",
     description: "Harness the power of artificial intelligence and machine learning to automate processes, gain insights, and create competitive advantages. From predictive analytics to natural language processing, we build AI solutions that transform businesses.",
-    heroImage: "/images/services/ai-solutions.webp",
+    heroImage: "/images/services/ai-solutions.png",
     features: [
       {
         title: "Machine Learning Models",
@@ -255,7 +255,7 @@ const servicesData = {
     title: "Cloud Solutions",
     subtitle: "Scalable Infrastructure for Modern Businesses",
     description: "Modernize your infrastructure with our cloud expertise. We design, implement, and manage cloud solutions on AWS, Azure, and Google Cloud that scale with your business needs while optimizing costs and ensuring security.",
-    heroImage: "/images/services/cloud-services.webp",
+    heroImage: "/images/services/cloud-services.png",
     features: [
       {
         title: "Cloud Architecture",
@@ -335,7 +335,7 @@ const servicesData = {
     title: "UI/UX Design",
     subtitle: "Beautiful Designs That Convert",
     description: "Create exceptional user experiences with our design team. We craft intuitive interfaces that not only look stunning but also drive conversions, enhance engagement, and build brand loyalty.",
-    heroImage: "/images/services/ui-ux-design.webp",
+    heroImage: "/images/services/ui-ux-design.png",
     features: [
       {
         title: "User Research",
@@ -415,7 +415,7 @@ const servicesData = {
     title: "Cybersecurity",
     subtitle: "Protect Your Digital Assets",
     description: "Safeguard your business with comprehensive security solutions. From vulnerability assessments to incident response, we protect your digital assets against evolving threats and ensure compliance with industry regulations.",
-    heroImage: "/images/services/cybersecurity.webp",
+    heroImage: "/images/services/cybersecurity.png",
     features: [
       {
         title: "Security Audits",
@@ -662,11 +662,13 @@ async function getServiceData(slug: string) {
 
   try {
     await connectDB();
-    const service = await findByIdentifier(Service, slug, { isActive: true });
+    const serviceDoc = await findByIdentifier(Service, slug, { isActive: true });
 
-    if (!service) {
+    if (!serviceDoc) {
       return fallback;
     }
+
+    const service = JSON.parse(JSON.stringify(serviceDoc));
 
     const dbFeatures = service.features && service.features.length > 0
       ? service.features.map((f: string) => ({ title: f, description: "" }))
@@ -681,7 +683,7 @@ async function getServiceData(slug: string) {
       features: dbFeatures,
       technologies: fallback?.technologies || [],
       process: fallback?.process || [],
-      faqs: fallback?.faqs || [],
+      faqs: service.faqs && service.faqs.length > 0 ? service.faqs : fallback?.faqs || [],
     };
   } catch (error) {
     console.error("Error fetching service from database:", error);

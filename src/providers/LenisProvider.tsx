@@ -27,16 +27,22 @@ export function LenisProvider({ children }: LenisProviderProps) {
 
   // Check for reduced motion preference after mount to avoid hydration mismatch
   useEffect(() => {
-    setMounted(true);
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReducedMotion(mediaQuery.matches);
+    
+    const timer = setTimeout(() => {
+      setMounted(true);
+      setPrefersReducedMotion(mediaQuery.matches);
+    }, 0);
 
     const handleChange = (e: MediaQueryListEvent) => {
       setPrefersReducedMotion(e.matches);
     };
 
     mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
+    return () => {
+      clearTimeout(timer);
+      mediaQuery.removeEventListener("change", handleChange);
+    };
   }, []);
 
   // Scroll to top on route change

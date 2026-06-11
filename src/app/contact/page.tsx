@@ -121,7 +121,7 @@ function ContactHero() {
         className="text-center max-w-3xl mx-auto"
       >
         <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-          // Get in Touch
+          {"// Get in Touch"}
         </span>
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
           Let&apos;s Start a{" "}

@@ -80,7 +80,7 @@ function ProjectsHero() {
         className="text-center max-w-3xl mx-auto"
       >
         <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-          // Our Work
+          {" Our Work"}
         </span>
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
           Featured{" "}
@@ -378,14 +378,30 @@ export default function ProjectsPage() {
 
     async function loadProjects() {
       try {
-        const payload = await fetchApi<{ items: any[] }>("/api/projects?limit=100");
+        interface DBProjectItem {
+          slug: string;
+          title: string;
+          category: string;
+          shortDescription?: string;
+          description?: string;
+          coverImage?: string;
+          image?: string;
+          technologies?: string[];
+          client?: string;
+          year?: string;
+          createdAt?: string;
+          featured?: boolean;
+          liveUrl?: string;
+        }
 
-        const loadedProjects = payload.items.map((project: any, index: number) => ({
+        const payload = await fetchApi<{ items: DBProjectItem[] }>("/api/projects?limit=100");
+
+        const loadedProjects = payload.items.map((project, index: number) => ({
           slug: project.slug,
           title: project.title,
           category: project.category,
           categoryLabel: categoryLabelByValue[project.category] || project.category,
-          description: project.shortDescription || project.description,
+          description: project.shortDescription || project.description || "",
           image: project.coverImage || project.image || `/images/projects/project-${(index % 4) + 1}.webp`,
           technologies: project.technologies || [],
           client: project.client || "",

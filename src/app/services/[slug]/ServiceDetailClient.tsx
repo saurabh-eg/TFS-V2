@@ -359,12 +359,16 @@ function FAQSection({ faqs }: { faqs: FAQ[] }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
+  const handleToggle = (index: number) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
   return (
     <Section background="default" spacing="lg">
       <motion.div
         ref={ref}
         style={prefersReducedMotion ? {} : { opacity, y }}
-        className="max-w-3xl mx-auto"
+        className="max-w-6xl mx-auto"
       >
         <div className="text-center mb-12">
           <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
@@ -375,15 +379,39 @@ function FAQSection({ faqs }: { faqs: FAQ[] }) {
           </h2>
         </div>
 
-        <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <FAQItem
-              key={index}
-              faq={faq}
-              isOpen={openIndex === index}
-              onToggle={() => setOpenIndex(openIndex === index ? null : index)}
-            />
-          ))}
+        {/* FAQ Items Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-0 items-start">
+          {/* Left Column */}
+          <div className="space-y-2 md:space-y-3">
+            {faqs.map((faq, index) => {
+              if (index % 2 !== 0) return null;
+              return (
+                <FAQItem
+                  key={index}
+                  faq={faq}
+                  isOpen={openIndex === index}
+                  onToggle={() => handleToggle(index)}
+                  prefersReducedMotion={prefersReducedMotion}
+                />
+              );
+            })}
+          </div>
+
+          {/* Right Column */}
+          <div className="space-y-2 md:space-y-3">
+            {faqs.map((faq, index) => {
+              if (index % 2 === 0) return null;
+              return (
+                <FAQItem
+                  key={index}
+                  faq={faq}
+                  isOpen={openIndex === index}
+                  onToggle={() => handleToggle(index)}
+                  prefersReducedMotion={prefersReducedMotion}
+                />
+              );
+            })}
+          </div>
         </div>
       </motion.div>
     </Section>
@@ -393,47 +421,71 @@ function FAQSection({ faqs }: { faqs: FAQ[] }) {
 function FAQItem({
   faq,
   isOpen,
-  onToggle
+  onToggle,
+  prefersReducedMotion
 }: {
   faq: FAQ;
   isOpen: boolean;
   onToggle: () => void;
+  prefersReducedMotion: boolean;
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const itemRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: itemRef,
+    offset: ["start end", "start 0.7"],
+  });
+
+  const opacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
 
   return (
-    <div className="group bg-transparent rounded-xl overflow-hidden transition-all duration-300">
+    <motion.div
+      ref={itemRef}
+      style={prefersReducedMotion ? {} : { opacity, y, scale }}
+      className="bg-transparent rounded-2xl py-3 px-4 transition-all duration-300"
+    >
       <button
         onClick={onToggle}
-        className="w-full flex items-center justify-between p-6 text-left"
+        className="w-full flex items-center justify-between gap-4 text-left group"
+        aria-expanded={isOpen}
       >
-        <span className="font-heading font-semibold text-white pr-4">
+        <span className="text-base md:text-lg font-medium text-foreground group-hover:text-gold transition-colors duration-300">
           {faq.question}
         </span>
-        <span className="shrink-0 w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center group-hover:bg-gold group-hover:text-black transition-all duration-300">
+        <span
+          className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 ${isOpen
+            ? "bg-gold border-gold text-background"
+            : "border-white/20 text-foreground group-hover:border-gold group-hover:text-gold"
+            }`}
+        >
           {isOpen ? (
-            <Minus className="w-4 h-4 text-gold group-hover:text-black transition-colors duration-300" />
+            <Minus className="w-4 h-4" />
           ) : (
-            <Plus className="w-4 h-4 text-gold group-hover:text-black transition-colors duration-300" />
+            <Plus className="w-4 h-4" />
           )}
         </span>
       </button>
 
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {isOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0.1 : 0.3 }}
+            transition={{
+              height: { duration: prefersReducedMotion ? 0.1 : 0.3, ease: [0.16, 1, 0.3, 1] },
+              opacity: { duration: prefersReducedMotion ? 0.1 : 0.2 },
+            }}
+            className="overflow-hidden"
           >
-            <div className="px-6 pb-6">
-              <p className="text-white/70 leading-relaxed">{faq.answer}</p>
-            </div>
+            <p className="pt-4 text-muted-foreground text-sm md:text-base leading-relaxed">
+              {faq.answer}
+            </p>
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 }
 

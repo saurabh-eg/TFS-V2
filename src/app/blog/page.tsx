@@ -56,7 +56,7 @@ function BlogHero() {
         className="text-center max-w-3xl mx-auto"
       >
         <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-          // Our Blog
+          {"// Our Blog"}
         </span>
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
           Latest Insights &{" "}
@@ -357,7 +357,7 @@ function NewsletterSection() {
         className="max-w-2xl mx-auto text-center"
       >
         <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-          // Stay Updated
+          {"// Stay Updated"}
         </span>
         <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
           Subscribe to Our <span className="text-accent">Newsletter</span>
@@ -399,9 +399,25 @@ export default function BlogPage() {
 
     async function loadPosts() {
       try {
-        const payload = await fetchApi<{ items: any[] }>("/api/blog?limit=100");
+        interface DBAuthor {
+          name: string;
+          image?: string;
+        }
+        interface DBBlogPost {
+          slug: string;
+          title: string;
+          excerpt: string;
+          coverImage?: string;
+          category: string;
+          author?: string | DBAuthor;
+          publishedAt?: string;
+          createdAt?: string;
+          readTime?: number;
+          featured?: boolean;
+        }
+        const payload = await fetchApi<{ items: DBBlogPost[] }>("/api/blog?limit=100");
 
-        const loadedPosts = payload.items.map((post: any) => ({
+        const loadedPosts = payload.items.map((post) => ({
           slug: post.slug,
           title: post.title,
           excerpt: post.excerpt,

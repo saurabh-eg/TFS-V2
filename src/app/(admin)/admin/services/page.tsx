@@ -6,6 +6,11 @@ import { getAdminAuthHeaders } from "@/lib/admin/client";
 import { ConfirmModal } from "@/components/admin/ConfirmModal";
 import { ToastContainer, useToast } from "@/components/admin/Toast";
 
+interface ServiceFAQ {
+  question: string;
+  answer: string;
+}
+
 interface Service {
   _id: string;
   title: string;
@@ -14,6 +19,7 @@ interface Service {
   description?: string;
   isActive: boolean;
   order: number;
+  faqs?: ServiceFAQ[];
   createdAt: string;
 }
 
@@ -24,6 +30,7 @@ interface CreateServiceForm {
   description: string;
   isActive: boolean;
   order: number;
+  faqs: ServiceFAQ[];
 }
 
 export default function AdminServicesPage() {
@@ -47,6 +54,7 @@ export default function AdminServicesPage() {
     description: "",
     isActive: true,
     order: 1,
+    faqs: [],
   });
 
   const formatDate = (value: string | undefined) => {
@@ -159,6 +167,7 @@ export default function AdminServicesPage() {
       description: "",
       isActive: true,
       order: 1,
+      faqs: [],
     });
     setFormError(null);
     setShowModal(true);
@@ -173,6 +182,7 @@ export default function AdminServicesPage() {
       description: service.description || "",
       isActive: service.isActive,
       order: service.order,
+      faqs: service.faqs || [],
     });
     setFormError(null);
     setShowModal(true);
@@ -182,6 +192,27 @@ export default function AdminServicesPage() {
     setFormData((prev) => ({
       ...prev,
       [field]: value,
+    }));
+  };
+
+  const addFAQ = () => {
+    setFormData((prev) => ({
+      ...prev,
+      faqs: [...prev.faqs, { question: "", answer: "" }],
+    }));
+  };
+
+  const removeFAQ = (index: number) => {
+    setFormData((prev) => ({
+      ...prev,
+      faqs: prev.faqs.filter((_, i) => i !== index),
+    }));
+  };
+
+  const handleFAQChange = (index: number, field: "question" | "answer", value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      faqs: prev.faqs.map((faq, i) => (i === index ? { ...faq, [field]: value } : faq)),
     }));
   };
 
@@ -488,6 +519,63 @@ export default function AdminServicesPage() {
                   />
                   <span className="text-[#bcbdb9] text-sm">Published</span>
                 </label>
+              </div>
+
+              {/* Service FAQs Section */}
+              <div className="border-t border-[#282926] pt-6 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-lg font-semibold text-white">Service FAQs</h4>
+                  <button
+                    type="button"
+                    onClick={addFAQ}
+                    className="px-3 py-1.5 bg-[#282926] hover:bg-[#1a1a1a] text-xs font-semibold rounded-lg text-[#bcbdb9] border border-[#282926] hover:border-[#EB7416] transition-colors"
+                  >
+                    + Add FAQ
+                  </button>
+                </div>
+
+                {formData.faqs.length === 0 ? (
+                  <p className="text-[#999996] text-sm italic">No FAQs added yet. Custom FAQs added here will display on this service&apos;s details page.</p>
+                ) : (
+                  <div className="space-y-4">
+                    {formData.faqs.map((faq, index) => (
+                      <div key={index} className="p-4 bg-[#111] border border-[#282926] rounded-xl space-y-3 relative group">
+                        <button
+                          type="button"
+                          onClick={() => removeFAQ(index)}
+                          className="absolute top-4 right-4 p-1.5 bg-red-500/10 hover:bg-red-500/25 rounded-lg text-red-400 transition-colors"
+                          title="Remove FAQ"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                        
+                        <div>
+                          <label className="block text-[#bcbdb9] text-xs font-medium mb-1">Question {index + 1}</label>
+                          <input
+                            type="text"
+                            required
+                            value={faq.question}
+                            onChange={(e) => handleFAQChange(index, "question", e.target.value)}
+                            className="w-full px-3 py-1.5 bg-[#1a1a1a] border border-[#282926] rounded-lg text-white placeholder-[#999996] focus:outline-none focus:border-[#EB7416] text-sm"
+                            placeholder="e.g. Do you support cross-platform apps?"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-[#bcbdb9] text-xs font-medium mb-1">Answer {index + 1}</label>
+                          <textarea
+                            required
+                            value={faq.answer}
+                            onChange={(e) => handleFAQChange(index, "answer", e.target.value)}
+                            className="w-full px-3 py-1.5 bg-[#1a1a1a] border border-[#282926] rounded-lg text-white placeholder-[#999996] focus:outline-none focus:border-[#EB7416] text-sm resize-none"
+                            placeholder="Provide the answer..."
+                            rows={2}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="flex gap-3 pt-4">

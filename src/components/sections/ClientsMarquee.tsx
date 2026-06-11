@@ -7,6 +7,7 @@ import {
     Repeat,
     Landmark,
     Sigma,
+    type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -60,23 +61,23 @@ export function ClientsMarquee() {
 
                 {/* Scrolling Track */}
                 <div
-                    className="flex w-max flex-nowrap"
-                    style={{
-                        animation: prefersReducedMotion ? "none" : "marquee 50s linear infinite",
-                    }}
+                     className="flex w-max flex-nowrap"
+                     style={{
+                         animation: prefersReducedMotion ? "none" : "marquee 50s linear infinite",
+                     }}
                 >
-                    {/* First set of logos */}
-                    <div className="flex gap-12 md:gap-24 items-center shrink-0 pr-12 md:pr-24">
-                        {clients.map((client, index) => (
-                            <ClientLogo key={`first-${index}`} client={client} />
-                        ))}
-                    </div>
-                    {/* Duplicate for seamless loop */}
-                    <div className="flex gap-12 md:gap-24 items-center shrink-0 pr-12 md:pr-24">
-                        {clients.map((client, index) => (
-                            <ClientLogo key={`second-${index}`} client={client} />
-                        ))}
-                    </div>
+                     {/* First set of logos */}
+                     <div className="flex gap-12 md:gap-24 items-center shrink-0 pr-12 md:pr-24">
+                         {clients.map((client, index) => (
+                             <ClientLogo key={`first-${index}`} client={client} />
+                         ))}
+                     </div>
+                     {/* Duplicate for seamless loop */}
+                     <div className="flex gap-12 md:gap-24 items-center shrink-0 pr-12 md:pr-24">
+                         {clients.map((client, index) => (
+                             <ClientLogo key={`second-${index}`} client={client} />
+                         ))}
+                     </div>
                 </div>
             </div>
 
@@ -97,7 +98,7 @@ export function ClientsMarquee() {
 interface ClientLogoProps {
     client: {
         name: string;
-        icon?: any;
+        icon?: LucideIcon;
         imageLogo?: string;
     };
 }
@@ -120,9 +121,9 @@ function ClientLogo({ client }: ClientLogoProps) {
                             className="object-contain"
                         />
                     </div>
-                ) : (
+                ) : Icon ? (
                     <Icon size={24} className="md:w-7 md:h-7" />
-                )}
+                ) : null}
             </div>
             <span className="text-foreground font-heading font-bold text-lg md:text-xl tracking-tighter whitespace-nowrap group-hover:text-gold transition-colors duration-300">
                 {client.name}

@@ -94,7 +94,7 @@ export default function CareersPage() {
                                 className="inline-flex items-center gap-2 mb-8"
                             >
                                 <span className="text-[#e5b941] font-medium tracking-widest uppercase text-sm">
-                                    // Our Services
+                                    {" Our Services"}
                                 </span>
                             </motion.div>
 

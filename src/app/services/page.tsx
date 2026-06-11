@@ -307,16 +307,27 @@ export default function ServicesPage() {
 
     async function loadServices() {
       try {
-        const payload = await fetchApi<{ items: any[] }>("/api/services?limit=100");
+        interface DBServiceItem {
+          slug: string;
+          title: string;
+          image?: string;
+          shortDescription: string;
+          description: string;
+        }
 
-        const loadedServices = payload.items.map((service: any, index: number) => ({
-          slug: service.slug,
-          image: service.image || `/images/services/service-${index + 1}.png`,
-          number: String(index + 1).padStart(3, "0"),
-          title: service.title,
-          shortDesc: service.shortDescription,
-          description: service.description,
-        }));
+        const payload = await fetchApi<{ items: DBServiceItem[] }>("/api/services?limit=100");
+
+        const loadedServices = payload.items.map((service, index: number) => {
+          const matchedFallback = services.find(s => s.slug === service.slug);
+          return {
+            slug: service.slug,
+            image: service.image || matchedFallback?.image || `/images/services/${service.slug}.png`,
+            number: String(index + 1).padStart(3, "0"),
+            title: service.title,
+            shortDesc: service.shortDescription,
+            description: service.description,
+          };
+        });
 
         if (isMounted && loadedServices.length > 0) {
           setServiceItems(loadedServices);

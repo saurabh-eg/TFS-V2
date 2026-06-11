@@ -157,7 +157,7 @@ export function JobDetailClient({ job }: { job: Job }) {
                             <div className="prose prose-invert prose-lg text-muted-foreground leading-relaxed max-w-none">
                                 <p>{job.description}</p>
                                 <p>
-                                    We believe in building products that matter. As a {job.title}, you'll play a crucial role in shaping our technology and culture. You will work with a team of passionate individuals who are dedicated to excellence.
+                                    We believe in building products that matter. As a {job.title}, you&apos;ll play a crucial role in shaping our technology and culture. You will work with a team of passionate individuals who are dedicated to excellence.
                                 </p>
                             </div>
                         </section>

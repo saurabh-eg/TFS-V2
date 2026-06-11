@@ -40,23 +40,11 @@ export function TextReveal({
   amount = 0.5,
   as: Component = "div",
 }: TextRevealProps) {
-  // If children is not a string, render it directly with fade animation
-  if (typeof children !== "string") {
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once, amount }}
-        transition={{ duration, delay, ease: easings.smooth }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    );
-  }
+  const isString = typeof children === "string";
 
   // Split text based on variant
   const elements = useMemo(() => {
+    if (!isString) return [];
     const text = children as string;
     switch (variant) {
       case "chars":
@@ -77,7 +65,22 @@ export function TextReveal({
       default:
         return [{ key: "text", content: text }];
     }
-  }, [children, variant]);
+  }, [children, variant, isString]);
+
+  // If children is not a string, render it directly with fade animation
+  if (!isString) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once, amount }}
+        transition={{ duration, delay, ease: easings.smooth }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
+  }
 
   const containerVariants = {
     hidden: { opacity: 1 },

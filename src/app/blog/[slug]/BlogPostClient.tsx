@@ -257,7 +257,7 @@ function RelatedPostsSection({ posts }: { posts: BlogPostData[] }) {
       >
         <div className="text-center mb-12">
           <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-            // Keep Reading
+            {"// Keep Reading"}
           </span>
           <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground">
             Related <span className="text-accent">Articles</span>
@@ -314,7 +314,7 @@ function BlogCTA() {
         className="text-center max-w-3xl mx-auto"
       >
         <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-          // Let's Talk
+          {"// Let's Talk"}
         </span>
         <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
           Ready to Start Your <span className="text-accent">Project</span>?

@@ -21,6 +21,15 @@ export const createServiceSchema = z.object({
   image: z.string().optional().default(""),
   features: z.array(z.string()).optional().default([]),
   benefits: z.array(z.string()).optional().default([]),
+  faqs: z
+    .array(
+      z.object({
+        question: z.string().min(1, "Question is required"),
+        answer: z.string().min(1, "Answer is required"),
+      })
+    )
+    .optional()
+    .default([]),
   order: z.number().optional().default(0),
   isActive: z.boolean().optional().default(true),
   seo: z

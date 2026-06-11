@@ -125,9 +125,15 @@ function FAQItem({
 // FAQ Section Component
 // ===========================================
 
+interface FAQType {
+    _id?: string;
+    question: string;
+    answer: string;
+}
+
 export function FAQSection() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
-    const [faqList, setFaqList] = useState<any[]>(faqData);
+    const [faqList, setFaqList] = useState<FAQType[]>(faqData);
     const sectionRef = useRef<HTMLDivElement>(null);
     const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
     const prefersReducedMotion = useReducedMotion();

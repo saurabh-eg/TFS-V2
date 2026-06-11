@@ -25,7 +25,6 @@ function useCounter(end: number, duration: number, isInView: boolean, prefersRed
 
     useEffect(() => {
         if (!isInView || hasAnimated.current || prefersReducedMotion) {
-            if (prefersReducedMotion) setCount(end);
             return;
         }
 
@@ -46,7 +45,7 @@ function useCounter(end: number, duration: number, isInView: boolean, prefersRed
         requestAnimationFrame(animate);
     }, [isInView, end, duration, prefersReducedMotion]);
 
-    return count;
+    return prefersReducedMotion ? end : count;
 }
 
 // ===========================================

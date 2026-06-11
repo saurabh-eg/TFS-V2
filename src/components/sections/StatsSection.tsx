@@ -39,15 +39,13 @@ const stats = [
 function useCountUp(end: number, duration = 2000) {
     const [count, setCount] = useState(0);
     const [hasStarted, setHasStarted] = useState(false);
-    const [currentEnd, setCurrentEnd] = useState(end);
+    const [prevEnd, setPrevEnd] = useState(end);
 
-    useEffect(() => {
-        if (end !== currentEnd) {
-            setCurrentEnd(end);
-            setCount(0);
-            setHasStarted(false);
-        }
-    }, [end, currentEnd]);
+    if (end !== prevEnd) {
+        setPrevEnd(end);
+        setCount(0);
+        setHasStarted(false);
+    }
 
     const start = () => {
         if (hasStarted) return;

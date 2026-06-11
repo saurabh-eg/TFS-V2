@@ -224,7 +224,7 @@ function ResultsSection({ results }: { results: Result[] }) {
       >
         <div className="text-center mb-12">
           <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-            // Results
+            {"// Results"}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
             Impact & <span className="text-accent">Outcomes</span>

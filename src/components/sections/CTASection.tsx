@@ -71,7 +71,7 @@ export function CTASection() {
       orbitItems.forEach((_, idx) => {
         const itemAngle = idx * step;
         const totalAngle = (currentRot + itemAngle) % 360;
-        let dist = Math.min(Math.abs(totalAngle), Math.abs(totalAngle - 360));
+        const dist = Math.min(Math.abs(totalAngle), Math.abs(totalAngle - 360));
         if (dist < minDist) {
           minDist = dist;
           closestIndex = idx;

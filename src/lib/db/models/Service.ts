@@ -20,6 +20,10 @@ export interface IService extends Document {
     metaDescription: string;
     ogImage: string;
   };
+  faqs: {
+    question: string;
+    answer: string;
+  }[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -80,6 +84,15 @@ const ServiceSchema = new Schema<IService>(
       metaDescription: { type: String, default: "" },
       ogImage: { type: String, default: "" },
     },
+    faqs: {
+      type: [
+        {
+          question: { type: String, required: true },
+          answer: { type: String, required: true },
+        }
+      ],
+      default: [],
+    },
   },
   {
     timestamps: true,
@@ -90,7 +103,9 @@ const ServiceSchema = new Schema<IService>(
 ServiceSchema.index({ isActive: 1, order: 1 });
 
 // Prevent model recompilation in development
-export const Service: Model<IService> =
-  mongoose.models.Service || mongoose.model<IService>("Service", ServiceSchema);
+if (mongoose.models && mongoose.models.Service) {
+  delete mongoose.models.Service;
+}
+export const Service: Model<IService> = mongoose.model<IService>("Service", ServiceSchema);
 
 export default Service;

@@ -142,7 +142,7 @@ function TeamSection() {
       <Section background="default" spacing="lg">
         <div className="text-center mb-12 md:mb-16">
           <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-            // Our Team
+            {"// Our Team"}
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
             Meet the <span className="text-accent">Founders</span>
@@ -175,7 +175,7 @@ function TeamSection() {
           transition={{ duration: 0.5 }}
           className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block"
         >
-          // Our Team
+          {"// Our Team"}
         </motion.span>
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
