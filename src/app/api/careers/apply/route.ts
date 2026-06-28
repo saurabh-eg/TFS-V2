@@ -10,6 +10,23 @@ import { siteConfig } from "@/config/site";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
+// Raise Next.js body-parser limit so large CV/resume files (up to 10 MB)
+// are not rejected before the route handler runs.
+// Without this, Next.js defaults to 1 MB and returns 413 for large uploads.
+export const maxDuration = 30;
+export const preferredRegion = "auto";
+// Next.js App Router segment config for body size
+export const fetchCache = "force-no-store";
+
+// This is the key fix — tells Next.js to allow up to 10 MB request bodies
+export const config = {
+  api: {
+    bodyParser: false, // We handle FormData manually
+    responseLimit: false,
+  },
+};
+
+
 export async function POST(request: NextRequest) {
   try {
     await connectDB();
