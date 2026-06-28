@@ -5,66 +5,119 @@ import { loginSchema } from "@/lib/validations";
 import { sendError, sendSuccess, sendValidationError } from "@/lib/api/http";
 import { getTokenPair, buildUserResponse } from "@/lib/api/auth";
 
-// Development test user (for when MongoDB is not available)
-const DEV_TEST_USER = {
-  _id: "dev-test-user-id",
-  email: "shashi.bkumar21@gmail.com",
-  password: "Shashi@123",
-  name: "Shashi Kumar",
-  role: "admin" as const,
-  image: "/images/team/shashi.jpg",
-};
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
+// ---------------------------------------------------------------------------
+// In-memory rate limiter  (per-IP, resets on server restart)
+// Max 5 failed attempts per IP within a 15-minute window → 429
+// ---------------------------------------------------------------------------
+interface RateBucket {
+  attempts: number;
+  lockedUntil: number; // Unix timestamp ms
+}
+
+const rateLimitMap = new Map<string, RateBucket>();
+const MAX_ATTEMPTS = 5;
+const WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const LOCK_MS = 15 * 60 * 1000;   // lock for 15 minutes after breach
+
+function getClientIp(request: NextRequest): string {
+  return (
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    "unknown"
+  );
+}
+
+function checkRateLimit(ip: string): { blocked: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const bucket = rateLimitMap.get(ip);
+
+  if (bucket) {
+    // Still locked
+    if (bucket.lockedUntil > now) {
+      return { blocked: true, retryAfterSec: Math.ceil((bucket.lockedUntil - now) / 1000) };
+    }
+    // Window expired — reset
+    if (bucket.attempts >= MAX_ATTEMPTS && bucket.lockedUntil <= now) {
+      rateLimitMap.delete(ip);
+    }
+  }
+
+  return { blocked: false, retryAfterSec: 0 };
+}
+
+function recordFailedAttempt(ip: string): void {
+  const now = Date.now();
+  const bucket = rateLimitMap.get(ip) ?? { attempts: 0, lockedUntil: 0 };
+  bucket.attempts += 1;
+
+  if (bucket.attempts >= MAX_ATTEMPTS) {
+    bucket.lockedUntil = now + LOCK_MS;
+  }
+
+  rateLimitMap.set(ip, bucket);
+}
+
+function resetAttempts(ip: string): void {
+  rateLimitMap.delete(ip);
+}
+
+// Periodic cleanup to prevent unbounded memory growth (runs at most every 5 min)
+let lastCleanup = 0;
+function maybeCleanup() {
+  const now = Date.now();
+  if (now - lastCleanup < 5 * 60 * 1000) return;
+  lastCleanup = now;
+  for (const [ip, bucket] of rateLimitMap.entries()) {
+    if (bucket.lockedUntil < now && bucket.attempts < MAX_ATTEMPTS) {
+      rateLimitMap.delete(ip);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// POST /api/auth/login
+// ---------------------------------------------------------------------------
 export async function POST(request: NextRequest) {
   try {
+    const ip = getClientIp(request);
+    maybeCleanup();
+
+    // 1. Rate-limit check
+    const limit = checkRateLimit(ip);
+    if (limit.blocked) {
+      return sendError(
+        `Too many login attempts. Try again in ${Math.ceil(limit.retryAfterSec / 60)} minute(s).`,
+        429,
+        { retryAfterSeconds: limit.retryAfterSec }
+      );
+    }
+
+    // 2. Parse & validate body
     const body = await request.json();
     const payload = loginSchema.parse(body);
 
-    // Try to connect to database
-    try {
-      await connectDB();
-    } catch (dbError) {
-      // Database connection failed - use dev fallback if credentials match
-      if (process.env.NODE_ENV === "development") {
-        if (
-          payload.email === DEV_TEST_USER.email &&
-          payload.password === DEV_TEST_USER.password
-        ) {
-          const tokens = getTokenPair({
-            sub: DEV_TEST_USER._id,
-            email: DEV_TEST_USER.email,
-            name: DEV_TEST_USER.name,
-            role: DEV_TEST_USER.role,
-            image: DEV_TEST_USER.image,
-          });
+    // 3. Connect to DB
+    await connectDB();
 
-          return sendSuccess(
-            {
-              user: {
-                id: DEV_TEST_USER._id,
-                email: DEV_TEST_USER.email,
-                name: DEV_TEST_USER.name,
-                role: DEV_TEST_USER.role,
-                image: DEV_TEST_USER.image,
-              },
-              ...tokens,
-            },
-            "Login successful (dev mode)"
-          );
-        } else {
-          return sendError("Invalid email or password", 401);
-        }
-      } else {
-        return sendError("Database connection failed", 503);
-      }
-    }
-
-    // Database is connected - authenticate normally
+    // 4. Find user
     const user = await User.findOne({ email: payload.email }).select("+password");
 
     if (!user || !(await user.comparePassword(payload.password))) {
+      recordFailedAttempt(ip);
+      // Generic message — don't reveal whether email exists
       return sendError("Invalid email or password", 401);
     }
+
+    if (!user.isActive) {
+      recordFailedAttempt(ip);
+      return sendError("Account is disabled. Contact your administrator.", 403);
+    }
+
+    // 5. Success — reset rate limit
+    resetAttempts(ip);
 
     user.lastLogin = new Date();
     await user.save();

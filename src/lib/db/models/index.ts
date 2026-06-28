@@ -8,4 +8,6 @@ export { Contact, type IContact, type ContactStatus } from "./Contact";
 export { FAQ, type IFAQ } from "./FAQ";
 export { Job, type IJob } from "./Job";
 export { JobApplication, type IJobApplication, type JobApplicationStatus } from "./JobApplication";
+export { RevokedToken, type IRevokedToken } from "./RevokedToken";
+
 
