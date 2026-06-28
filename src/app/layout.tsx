@@ -60,6 +60,9 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
+  alternates: {
+    canonical: siteConfig.url,
+  },
 };
 
 /**
@@ -84,9 +87,99 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Define schemas
+  const orgSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${siteConfig.url}/#organization`,
+    "name": siteConfig.name,
+    "url": siteConfig.url,
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${siteConfig.url}/favicon-32x32.png`,
+      "width": 32,
+      "height": 32
+    },
+    "sameAs": [
+      siteConfig.social.twitter,
+      siteConfig.social.linkedin,
+      siteConfig.social.github,
+      siteConfig.social.facebook,
+      siteConfig.social.instagram,
+      siteConfig.social.youtube
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": siteConfig.contact.phone,
+      "contactType": "sales",
+      "email": siteConfig.contact.email,
+      "areaServed": "Worldwide"
+    }
+  };
+
+  const businessSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${siteConfig.url}/#service`,
+    "name": siteConfig.name,
+    "image": `${siteConfig.url}/images/og/og-default.jpg`,
+    "url": siteConfig.url,
+    "telephone": siteConfig.contact.phone,
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Techno city, Garia",
+      "addressLocality": "Kolkata",
+      "addressRegion": "West Bengal",
+      "postalCode": "700152",
+      "addressCountry": "IN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 22.4649,
+      "longitude": 88.3844
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    }
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    "url": siteConfig.url,
+    "name": siteConfig.name,
+    "publisher": {
+      "@id": `${siteConfig.url}/#organization`
+    }
+  };
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="antialiased" suppressHydrationWarning>
+        {/* Inject JSON-LD structured data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
         <LenisProvider>
           <LayoutWrapper>{children}</LayoutWrapper>
         </LenisProvider>
