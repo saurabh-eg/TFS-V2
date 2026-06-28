@@ -8,9 +8,11 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { toast } from "sonner";
 
-interface Job {
+export interface Job {
     id: string;
+    _id?: string;
     title: string;
     type: string;
     location: string;
@@ -23,6 +25,14 @@ interface Job {
 }
 
 export function JobDetailClient({ job }: { job: Job }) {
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [phone, setPhone] = useState("");
+    const [linkedin, setLinkedin] = useState("");
+    const [cvFile, setCvFile] = useState<File | null>(null);
+    const [coverLetter, setCoverLetter] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
     const containerRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -36,6 +46,73 @@ export function JobDetailClient({ job }: { job: Job }) {
     const cardsY = useTransform(scrollYProgress, [0, 0.3], ["0%", "100%"]);
     const cardsOpacity = useTransform(scrollYProgress, [0, 0.2, 0.3], [1, 0.5, 0]);
     const cardsScale = useTransform(scrollYProgress, [0, 0.3], [1, 0.8]);
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        
+        if (!name.trim() || !email.trim()) {
+            toast.error("Please fill in Name and Email fields.");
+            return;
+        }
+
+        if (!phone.trim()) {
+            toast.error("Please enter your phone number.");
+            return;
+        }
+
+        if (!linkedin.trim()) {
+            toast.error("Please enter your LinkedIn or Portfolio URL.");
+            return;
+        }
+
+        if (!cvFile) {
+            toast.error("Please upload your CV/Resume.");
+            return;
+        }
+
+        if (!coverLetter.trim()) {
+            toast.error("Please tell us why you want to join us.");
+            return;
+        }
+
+        setIsSubmitting(true);
+        const toastId = toast.loading("Submitting your application...");
+
+        try {
+            const formData = new FormData();
+            formData.append("jobId", job._id || job.id);
+            formData.append("name", name);
+            formData.append("email", email);
+            formData.append("phone", phone);
+            formData.append("linkedin", linkedin);
+            formData.append("coverLetter", coverLetter);
+            formData.append("file", cvFile);
+
+            const res = await fetch("/api/careers/apply", {
+                method: "POST",
+                body: formData,
+            });
+
+            const result = await res.json();
+
+            if (res.ok && result.success) {
+                toast.success("Application submitted successfully!", { id: toastId });
+                setName("");
+                setEmail("");
+                setPhone("");
+                setLinkedin("");
+                setCvFile(null);
+                setCoverLetter("");
+            } else {
+                toast.error(result.message || "Failed to submit application.", { id: toastId });
+            }
+        } catch (error) {
+            console.error("Error submitting application:", error);
+            toast.error("Something went wrong. Please try again.", { id: toastId });
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
 
 
     return (
@@ -208,48 +285,50 @@ export function JobDetailClient({ job }: { job: Job }) {
                                         Ready to make an impact? Fill out the form below and we&apos;ll get back to you within 48 hours.
                                     </p>
 
-                                    <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+                                    <form className="space-y-6" onSubmit={handleSubmit}>
                                         <div className="grid md:grid-cols-2 gap-6">
                                             <div className="space-y-2">
                                                 <label className="text-sm font-medium text-white ml-1">Full Name <span className="text-gold">*</span></label>
-                                                <Input placeholder="John Doe" className="bg-black/30 border-white/10 text-white placeholder:text-white/20 focus:border-gold/50 h-14 rounded-xl px-5 transition-all focus:bg-black/50" />
+                                                <Input required value={name} onChange={(e) => setName(e.target.value)} placeholder="John Doe" className="bg-black/30 border-white/10 text-white placeholder:text-white/20 focus:border-gold/50 h-14 rounded-xl px-5 transition-all focus:bg-black/50" />
                                             </div>
                                             <div className="space-y-2">
                                                 <label className="text-sm font-medium text-white ml-1">Email <span className="text-gold">*</span></label>
-                                                <Input type="email" placeholder="john@example.com" className="bg-black/30 border-white/10 text-white placeholder:text-white/20 focus:border-gold/50 h-14 rounded-xl px-5 transition-all focus:bg-black/50" />
+                                                <Input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="john@example.com" className="bg-black/30 border-white/10 text-white placeholder:text-white/20 focus:border-gold/50 h-14 rounded-xl px-5 transition-all focus:bg-black/50" />
                                             </div>
                                         </div>
 
                                         <div className="grid md:grid-cols-2 gap-6">
                                             <div className="space-y-2">
-                                                <label className="text-sm font-medium text-white ml-1">Phone</label>
-                                                <Input placeholder="+1 (555) 000-0000" className="bg-black/30 border-white/10 text-white placeholder:text-white/20 focus:border-gold/50 h-14 rounded-xl px-5 transition-all focus:bg-black/50" />
+                                                <label className="text-sm font-medium text-white ml-1">Phone <span className="text-gold">*</span></label>
+                                                <Input required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+1 (555) 000-0000" className="bg-black/30 border-white/10 text-white placeholder:text-white/20 focus:border-gold/50 h-14 rounded-xl px-5 transition-all focus:bg-black/50" />
                                             </div>
                                             <div className="space-y-2">
-                                                <label className="text-sm font-medium text-white ml-1">LinkedIn / Portfolio</label>
-                                                <Input placeholder="https://..." className="bg-black/30 border-white/10 text-white placeholder:text-white/20 focus:border-gold/50 h-14 rounded-xl px-5 transition-all focus:bg-black/50" />
+                                                <label className="text-sm font-medium text-white ml-1">LinkedIn / Portfolio <span className="text-gold">*</span></label>
+                                                <Input required value={linkedin} onChange={(e) => setLinkedin(e.target.value)} placeholder="https://..." className="bg-black/30 border-white/10 text-white placeholder:text-white/20 focus:border-gold/50 h-14 rounded-xl px-5 transition-all focus:bg-black/50" />
                                             </div>
                                         </div>
 
                                         <div className="space-y-2">
                                             <label className="text-sm font-medium text-white ml-1">Resume/CV <span className="text-gold">*</span></label>
                                             <label className="block border-2 border-dashed border-white/10 rounded-2xl p-10 text-center bg-white/[0.02] hover:bg-white/[0.05] hover:border-gold/30 transition-all cursor-pointer group">
-                                                <input type="file" className="hidden" />
+                                                <input type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={(e) => setCvFile(e.target.files?.[0] || null)} />
                                                 <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:bg-gold/10 transition-all duration-300">
-                                                    <Upload className="w-6 h-6 text-muted-foreground group-hover:text-gold transition-colors" />
+                                                    <Upload className={`w-6 h-6 ${cvFile ? "text-gold" : "text-muted-foreground"} group-hover:text-gold transition-colors`} />
                                                 </div>
-                                                <p className="text-base text-white font-medium mb-1 group-hover:text-gold transition-colors">Click to upload or drag and drop</p>
+                                                <p className="text-base text-white font-medium mb-1 group-hover:text-gold transition-colors">
+                                                    {cvFile ? cvFile.name : "Click to upload or drag and drop"}
+                                                </p>
                                                 <p className="text-sm text-muted-foreground">PDF, DOC, DOCX up to 10MB</p>
                                             </label>
                                         </div>
 
                                         <div className="space-y-2">
-                                            <label className="text-sm font-medium text-white ml-1">Why do you want to join us?</label>
-                                            <Textarea placeholder="Tell us about yourself..." className="bg-black/30 border-white/10 text-white placeholder:text-white/20 focus:border-gold/50 min-h-[160px] rounded-xl px-5 py-4 transition-all focus:bg-black/50 resize-none" />
+                                            <label className="text-sm font-medium text-white ml-1">Why do you want to join us? <span className="text-gold">*</span></label>
+                                            <Textarea required value={coverLetter} onChange={(e) => setCoverLetter(e.target.value)} placeholder="Tell us about yourself..." className="bg-black/30 border-white/10 text-white placeholder:text-white/20 focus:border-gold/50 min-h-[160px] rounded-xl px-5 py-4 transition-all focus:bg-black/50 resize-none" />
                                         </div>
 
-                                        <Button className="w-full bg-[#e5b941] hover:bg-[#e5b941] text-black font-bold text-lg h-14 rounded-xl shadow-none hover:shadow-none hover:translate-y-0 transition-none mt-4">
-                                            Submit Application <ArrowUpRight className="ml-2 w-5 h-5" />
+                                        <Button type="submit" disabled={isSubmitting} className="w-full bg-[#e5b941] hover:bg-[#e5b941]/80 disabled:opacity-50 text-black font-bold text-lg h-14 rounded-xl shadow-none hover:shadow-none hover:translate-y-0 transition-all mt-4">
+                                            {isSubmitting ? "Submitting..." : "Submit Application"} <ArrowUpRight className="ml-2 w-5 h-5" />
                                         </Button>
                                     </form>
                                 </div>
@@ -282,7 +361,7 @@ export function JobDetailClient({ job }: { job: Job }) {
                             <div className="bg-card-dark border border-white/5 rounded-2xl p-6">
                                 <h4 className="font-semibold text-white mb-2 text-sm">Have Questions?</h4>
                                 <p className="text-xs text-muted-foreground mb-4">Contact our recruiting team for more information.</p>
-                                <a href="mailto:careers@techfield.com" className="text-sm text-gold hover:underline">careers@techfield.com</a>
+                                <a href="mailto:careers@techfieldsolution.com" className="text-sm text-gold hover:underline">careers@techfieldsolution.com</a>
                             </div>
                         </div>
                     </div>

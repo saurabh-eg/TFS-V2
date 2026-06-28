@@ -25,6 +25,8 @@ const navItems = [
   { href: "/admin/team", label: "Team", icon: Users },
   { href: "/admin/testimonials", label: "Testimonials", icon: Star },
   { href: "/admin/faqs", label: "FAQs", icon: HelpCircle },
+  { href: "/admin/careers", label: "Job Openings", icon: Briefcase },
+  { href: "/admin/careers/applications", label: "Applications", icon: FileText },
   { href: "/admin/media", label: "Media", icon: Image },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];

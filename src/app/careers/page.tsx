@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Briefcase, MapPin, Clock, ArrowUpRight, Sparkles, TrendingUp, Shield, Laptop } from "lucide-react";
 import Link from "next/link";
@@ -49,11 +49,37 @@ const perks = [
 ];
 
 export default function CareersPage() {
+    const [jobs, setJobs] = useState<Array<{ id: string; title: string; type: string; location: string; department: string; experience: string }>>(jobOpenings);
     const containerRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const fetchJobs = async () => {
+            try {
+                const res = await fetch("/api/careers");
+                const data = await res.json();
+                if (data.success && data.data?.items?.length > 0) {
+                    const mapped = data.data.items.map((item: { slug?: string; _id: string; title: string; type: string; location: string; department: string; experience: string }) => ({
+                        id: item.slug || item._id,
+                        title: item.title,
+                        type: item.type,
+                        location: item.location,
+                        department: item.department,
+                        experience: item.experience,
+                    }));
+                    setJobs(mapped);
+                }
+            } catch (error) {
+                console.error("Error fetching jobs:", error);
+            }
+        };
+        fetchJobs();
+    }, []);
+
     const { scrollYProgress } = useScroll({
         target: containerRef,
         offset: ["start start", "end start"],
     });
+
 
     const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
     const scale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
@@ -213,7 +239,7 @@ export default function CareersPage() {
                     </motion.div>
 
                     <div className="space-y-3">
-                        {jobOpenings.map((job, index) => (
+                        {jobs.map((job, index) => (
                             <motion.div
                                 key={job.id}
                                 initial={{ opacity: 0, x: -20 }}

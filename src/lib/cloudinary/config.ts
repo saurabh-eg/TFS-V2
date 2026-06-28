@@ -22,8 +22,10 @@ export const cloudinaryFolders = {
   blog: "techfieldsolution/blog",
   team: "techfieldsolution/team",
   testimonials: "techfieldsolution/testimonials",
+  cvs: "techfieldsolution/cvs",
   general: "techfieldsolution/general",
 } as const;
+
 
 /**
  * Image transformation presets

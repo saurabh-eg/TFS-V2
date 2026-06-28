@@ -69,3 +69,14 @@ export {
   type CreateFAQInput,
   type UpdateFAQInput,
 } from "./faq";
+
+// Job validations
+export {
+  createJobSchema,
+  updateJobSchema,
+  jobApplicationSchema,
+  type CreateJobInput,
+  type UpdateJobInput,
+  type JobApplicationInput,
+} from "./job";
+
