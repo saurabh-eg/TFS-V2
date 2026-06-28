@@ -26,7 +26,9 @@
 # BEGIN Cloudflare Managed content
 
 User-Agent: *
-Content-signal: search=yes,ai-train=no
+# Content-signal is a Cloudflare-specific bot signal but not a standard robots.txt syntax directive.
+# Commenting out to pass search engine strict parsers (e.g. Bingbot).
+# Content-signal: search=yes,ai-train=no
 Allow: /
 
 User-agent: Amazonbot
