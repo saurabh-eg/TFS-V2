@@ -862,6 +862,59 @@ export default async function BlogPostPage({
     }
   } catch (e) {}
 
+  // Helper to extract FAQ questions and answers from markdown
+  const faqs: Array<{ question: string; answer: string }> = [];
+  if (post.content) {
+    const lines = post.content.split("\n");
+    let currentQuestion = "";
+    let currentAnswerLines: string[] = [];
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      // Detect Markdown headers or bold Qs ending with a question mark
+      if ((trimmed.startsWith("##") || trimmed.startsWith("###") || trimmed.startsWith("**")) && trimmed.endsWith("?")) {
+        if (currentQuestion && currentAnswerLines.length > 0) {
+          faqs.push({
+            question: currentQuestion,
+            answer: currentAnswerLines.join(" ").replace(/\s+/g, " ").trim()
+          });
+          currentAnswerLines = [];
+        }
+        currentQuestion = trimmed.replace(/^#+\s*/, "").replace(/^\*\*Q:\s*/, "").replace(/^\*\*\s*/, "").replace(/\*\*$/, "").trim();
+      } else if (currentQuestion && trimmed.length > 0 && !trimmed.startsWith("-") && !trimmed.startsWith("*") && !trimmed.startsWith("#")) {
+        currentAnswerLines.push(trimmed);
+      }
+    }
+    if (currentQuestion && currentAnswerLines.length > 0) {
+      faqs.push({
+        question: currentQuestion,
+        answer: currentAnswerLines.join(" ").replace(/\s+/g, " ").trim()
+      });
+    }
+  }
+
+  // Fallback category-specific FAQs if no explicit questions were found in content
+  if (faqs.length === 0) {
+    const cat = (post.category || "").toLowerCase();
+    if (cat.includes("ai") || cat.includes("machine")) {
+      faqs.push(
+        { question: `What is the focus of this article on ${post.categoryLabel}?`, answer: `This post explains how businesses can leverage artificial intelligence and machine learning to automate operations, gain key analytical insights, and achieve a competitive advantage.` },
+        { question: "How does AI-driven automation improve business productivity?", answer: "By handling repetitive, rules-based tasks, AI automation allows employees to focus on creative, strategic work that yields higher business value." },
+        { question: "What is the best way to start an AI integration project?", answer: "Start with a well-defined pilot project, prepare clean data sets, measure success with target KPIs, and scale dynamically across the organization." }
+      );
+    } else if (cat.includes("cloud") || cat.includes("infrastructure")) {
+      faqs.push(
+        { question: "What is the key takeaway of this cloud computing guide?", answer: "Successful cloud migration requires assessing legacy IT architectures, choosing a specific strategy (such as Rehost or Refactor), and onboarding team skills." },
+        { question: "Why should a business migrate to the cloud?", answer: "Migrating to the cloud optimizes IT infrastructure costs, improves operational scalability, enhances cybersecurity defenses, and provides built-in disaster recovery." }
+      );
+    } else {
+      faqs.push(
+        { question: `What are the key insights discussed in this ${post.categoryLabel} article?`, answer: `This article presents industry best practices, implementation guides, and strategic recommendations to succeed in modern ${post.categoryLabel} projects.` },
+        { question: "How often are these industry best practices updated?", answer: "Our technical team constantly reviews and updates our resource articles to align with the latest software development releases and design frameworks." }
+      );
+    }
+  }
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -886,6 +939,19 @@ export default async function BlogPostPage({
       "@type": "WebPage",
       "@id": `https://techfieldsolution.com/blog/${slug}`
     }
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(item => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer
+      }
+    }))
   };
 
   const breadcrumbSchema = {
@@ -918,6 +984,10 @@ export default async function BlogPostPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <script
         type="application/ld+json"

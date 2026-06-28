@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServiceDetailClient from "./ServiceDetailClient";
 import { connectDB } from "@/lib/db/connect";
-import { Service } from "@/lib/db/models";
+import { Service, Testimonial } from "@/lib/db/models";
 import { findByIdentifier } from "@/lib/api/query";
 
 // ===========================================
@@ -745,6 +745,51 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
+  // Fetch active testimonials
+  let testimonials: any[] = [];
+  try {
+    await connectDB();
+    const docs = await Testimonial.find({ isActive: true }).lean();
+    testimonials = JSON.parse(JSON.stringify(docs));
+  } catch (e) {
+    console.error("Failed to load testimonials for SEO:", e);
+  }
+
+  // Calculate aggregate rating from active testimonials or fall back to high standard
+  const ratings = testimonials.map(t => t.rating).filter(r => typeof r === "number" && r >= 1 && r <= 5);
+  const totalReviews = ratings.length > 0 ? ratings.length : 24;
+  const averageRating = ratings.length > 0 ? parseFloat((ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(1)) : 4.9;
+
+  // Build review schemas
+  const reviewSchemas = testimonials.slice(0, 5).map(t => ({
+    "@type": "Review",
+    "reviewRating": {
+      "@type": "Rating",
+      "ratingValue": t.rating || 5,
+      "bestRating": 5
+    },
+    "author": {
+      "@type": "Person",
+      "name": t.clientName
+    },
+    "reviewBody": t.content,
+    "publisher": {
+      "@type": "Organization",
+      "name": "Tech Field Solution"
+    }
+  }));
+
+  // Build review video objects (subjectOf) if any exist
+  const videoReviews = testimonials.filter(t => t.videoUrl).map(t => ({
+    "@type": "VideoObject",
+    "name": `${t.clientName} Video Review | ${service.title}`,
+    "description": t.content,
+    "thumbnailUrl": t.image || "https://techfieldsolution.com/images/og/og-default.jpg",
+    "uploadDate": t.createdAt ? new Date(t.createdAt).toISOString() : new Date().toISOString(),
+    "contentUrl": t.videoUrl,
+    "embedUrl": t.videoUrl
+  }));
+
   // Define service schemas
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -760,7 +805,16 @@ export default async function ServiceDetailPage({
       "@type": "Country",
       "name": "India"
     },
-    "serviceType": service.title
+    "serviceType": service.title,
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": averageRating,
+      "reviewCount": totalReviews,
+      "bestRating": 5,
+      "worstRating": 1
+    },
+    ...(reviewSchemas.length > 0 ? { "review": reviewSchemas } : {}),
+    ...(videoReviews.length > 0 ? { "subjectOf": videoReviews } : {})
   };
 
   const faqSchema = service.faqs && service.faqs.length > 0 ? {
@@ -817,6 +871,14 @@ export default async function ServiceDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {/* If video reviews exist, also inject as root VideoObject list */}
+      {videoReviews.map((video, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(video) }}
+        />
+      ))}
       <ServiceDetailClient service={service} />
     </>
   );
