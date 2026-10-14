@@ -427,6 +427,9 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: project.overview,
+    alternates: {
+      canonical: `https://techfieldsolution.com/projects/${project.slug}`,
+    },
     openGraph: {
       title: `${project.title} | Tech Field Solution`,
       description: project.overview,

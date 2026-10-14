@@ -27,6 +27,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         return {
             title: `${job.title} - Careers at Tech Field Solution`,
             description: job.description,
+            alternates: {
+                canonical: `https://techfieldsolution.com/careers/${job.slug || slug}`,
+            },
         };
     } catch {
         return {

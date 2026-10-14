@@ -2852,14 +2852,25 @@ async function getBlogMetadata(slug: string): Promise<Metadata> {
     };
   }
 
+  const title = `${post.title} | Tech Field Solution`;
+  const seoTitle = title.length > 60
+    ? `${title.slice(0, 57).trimEnd()}...`
+    : title;
+  const description = post.excerpt.length > 155
+    ? `${post.excerpt.slice(0, 152).trimEnd()}...`
+    : post.excerpt;
+
   return {
-    title: `${post.title} | Tech Field Solution Blog`,
-    description: post.excerpt,
+    title: { absolute: seoTitle },
+    description,
+    alternates: {
+      canonical: `https://techfieldsolution.com/blog/${post.slug}`,
+    },
     keywords: post.tags,
     authors: [{ name: post.author }],
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title: seoTitle,
+      description,
       type: "article",
       publishedTime: post.date,
       authors: [post.author],
