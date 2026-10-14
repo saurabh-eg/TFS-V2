@@ -54,7 +54,7 @@ function posts(authorId) {
   title: "Mobile App Development Cost in India 2026: Complete Pricing Guide",
   slug: "mobile-app-development-cost-india-2026",
   excerpt: "Planning to build a mobile app in India? This detailed pricing guide breaks down real costs for Android, iOS and cross-platform apps with timelines and hidden fees to watch for.",
-  coverImage: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&q=80",
+  coverImage: "/images/services/mobile-apps.png",
   category: "development",
   tags: ["Mobile App Development", "App Cost India", "React Native", "Flutter", "Android", "iOS"],
   readTime: 8,
@@ -62,7 +62,7 @@ function posts(authorId) {
   seo: {
     metaTitle: "Mobile App Development Cost in India 2026 — Full Pricing Guide",
     metaDescription: "How much does it cost to build a mobile app in India in 2026? Real price breakdowns for Android, iOS, and cross-platform apps from a Kolkata software company.",
-    ogImage: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&q=80",
+    ogImage: "/images/services/mobile-apps.png",
   },
   content: `## How Much Does It Cost to Build a Mobile App in India in 2026?
 
@@ -140,7 +140,7 @@ Mobile app development in India offers exceptional value for money when you work
   title: "How to Choose the Right Software Company in Kolkata: 2026 Buyer's Guide",
   slug: "how-to-choose-software-company-kolkata",
   excerpt: "With hundreds of IT companies in Kolkata, picking the right one is challenging. This guide gives you 8 concrete criteria to evaluate any software company before signing a contract.",
-  coverImage: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80",
+  coverImage: "/images/hero/hero-bg-2.webp",
   category: "business",
   tags: ["Software Company Kolkata", "IT Company Kolkata", "Hire Developers India", "Tech Partner"],
   readTime: 7,
@@ -148,7 +148,7 @@ Mobile app development in India offers exceptional value for money when you work
   seo: {
     metaTitle: "How to Choose the Right Software Company in Kolkata (2026 Guide)",
     metaDescription: "Looking for a reliable software company in Kolkata? Use these 8 proven criteria to evaluate IT companies and avoid costly mistakes.",
-    ogImage: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80",
+    ogImage: "/images/hero/hero-bg-2.webp",
   },
   content: `## How to Choose the Right Software Company in Kolkata
 
@@ -242,7 +242,7 @@ Ready to see how Tech Field Solution measures up against these criteria? Book a 
   title: "Next.js vs React: Which Should Your Business Choose in 2026?",
   slug: "nextjs-vs-react-which-to-choose-2026",
   excerpt: "Next.js and React are not the same thing — and choosing the wrong one can cost you months of rework. This non-technical guide helps business owners understand the difference and make the right call.",
-  coverImage: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=1200&q=80",
+  coverImage: "/images/services/web-development.png",
   category: "development",
   tags: ["Next.js", "React", "Web Development India", "Full Stack Development", "JavaScript"],
   readTime: 6,
@@ -250,7 +250,7 @@ Ready to see how Tech Field Solution measures up against these criteria? Book a 
   seo: {
     metaTitle: "Next.js vs React for Business in 2026 — Which Should You Choose?",
     metaDescription: "Next.js and React explained for business owners — not developers. Understand the real difference, when to use each, and which gives better SEO and performance.",
-    ogImage: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=1200&q=80",
+    ogImage: "/images/services/web-development.png",
   },
   content: `## Next.js vs React: What Every Business Owner Should Know
 
@@ -332,7 +332,7 @@ Next.js is not just a newer version of React — it is a complete, production-re
   title: "Custom Software vs Off-the-Shelf Software: What's Right for Indian Businesses?",
   slug: "custom-software-vs-off-the-shelf-india",
   excerpt: "Should you buy ready-made software or build custom? This guide breaks down the real costs, benefits, and decision criteria for Indian businesses considering both options.",
-  coverImage: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80",
+  coverImage: "/images/services/data-analytics.png",
   category: "business",
   tags: ["Custom Software Development", "Business Software India", "ERP India", "SaaS India", "Software Development"],
   readTime: 7,
@@ -340,7 +340,7 @@ Next.js is not just a newer version of React — it is a complete, production-re
   seo: {
     metaTitle: "Custom Software vs Off-the-Shelf: The Right Choice for Indian Businesses",
     metaDescription: "Custom software vs ready-made solutions — which is better for your Indian business? Real cost analysis, pros, cons, and decision framework from Tech Field Solution, Kolkata.",
-    ogImage: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=80",
+    ogImage: "/images/services/data-analytics.png",
   },
   content: `## Custom Software vs Off-the-Shelf: Making the Right Choice for Your Business
 
@@ -434,7 +434,7 @@ The best software for your business is the one that fits your specific needs, bu
   title: "React Native vs Flutter in 2026: The Complete Guide for App Owners",
   slug: "react-native-vs-flutter-2026",
   excerpt: "React Native or Flutter — which cross-platform framework should you choose for your mobile app? A business-focused comparison covering cost, performance, talent availability, and long-term risk.",
-  coverImage: "https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?w=1200&q=80",
+  coverImage: "/images/services/mobile-apps.png",
   category: "development",
   tags: ["React Native", "Flutter", "Cross Platform Development", "Mobile App India", "App Development"],
   readTime: 8,
@@ -442,7 +442,7 @@ The best software for your business is the one that fits your specific needs, bu
   seo: {
     metaTitle: "React Native vs Flutter 2026: Complete Business Guide",
     metaDescription: "Choosing between React Native and Flutter for your mobile app? This 2026 guide compares both frameworks on cost, performance, developer availability, and India-specific factors.",
-    ogImage: "https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?w=1200&q=80",
+    ogImage: "/images/services/mobile-apps.png",
   },
   content: `## React Native vs Flutter: Which Is Right for Your App in 2026?
 
@@ -533,7 +533,7 @@ React Native and Flutter are both world-class tools for building cross-platform 
   title: "How to Add AI Features to Your Business Website or App in 2026",
   slug: "how-to-add-ai-features-business-website-app",
   excerpt: "AI is not just for tech giants. This practical guide shows 7 specific AI features Indian businesses can add to their website or app today — with realistic costs and implementation timelines.",
-  coverImage: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1200&q=80",
+  coverImage: "/images/services/ai-solutions.png",
   category: "ai",
   tags: ["AI Integration", "Artificial Intelligence India", "Chatbot India", "Machine Learning Business", "AI Features Website"],
   readTime: 7,
@@ -541,7 +541,7 @@ React Native and Flutter are both world-class tools for building cross-platform 
   seo: {
     metaTitle: "How to Add AI Features to Your Business Website or App in 2026",
     metaDescription: "7 practical AI features Indian businesses can add to their website or app in 2026 — chatbots, product recommendations, smart search, and more. With real costs.",
-    ogImage: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1200&q=80",
+    ogImage: "/images/services/ai-solutions.png",
   },
   content: `## How to Add AI Features to Your Business Website or App
 
@@ -648,7 +648,7 @@ AI is not magic and it is not science fiction. For Indian businesses in 2026, it
   title: "Why Every Small Business in Kolkata Needs a Professional Website in 2026",
   slug: "why-small-business-kolkata-needs-website-2026",
   excerpt: "Still relying on just a Facebook page or JustDial listing? Here is why a professional website is the single most important digital investment for a Kolkata small business in 2026.",
-  coverImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
+  coverImage: "/images/services/seo-digital-marketing.png",
   category: "business",
   tags: ["Website Design Kolkata", "Small Business Website India", "Web Development Kolkata", "Digital Presence", "Local SEO"],
   readTime: 6,
@@ -656,7 +656,7 @@ AI is not magic and it is not science fiction. For Indian businesses in 2026, it
   seo: {
     metaTitle: "Why Every Small Business in Kolkata Needs a Website in 2026",
     metaDescription: "A Facebook page is not enough anymore. Discover why a professional website is essential for small businesses in Kolkata in 2026 — and what it actually costs to build one.",
-    ogImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80",
+    ogImage: "/images/services/seo-digital-marketing.png",
   },
   content: `## Why Your Kolkata Business Needs More Than a Facebook Page
 
@@ -739,7 +739,7 @@ A professional website is not a luxury for Kolkata businesses in 2026 — it is 
   title: "AWS vs Azure vs Google Cloud for Indian Businesses: Which Should You Choose?",
   slug: "aws-vs-azure-vs-google-cloud-india-2026",
   excerpt: "Confused about which cloud provider is right for your Indian business? This honest comparison covers pricing in rupees, data residency, support quality, and India-specific factors for AWS, Azure, and GCP.",
-  coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80",
+  coverImage: "/images/services/cloud-services.png",
   category: "technology",
   tags: ["Cloud Computing India", "AWS India", "Azure India", "Google Cloud India", "Cloud Solutions Kolkata"],
   readTime: 8,
@@ -747,7 +747,7 @@ A professional website is not a luxury for Kolkata businesses in 2026 — it is 
   seo: {
     metaTitle: "AWS vs Azure vs Google Cloud for Indian Businesses in 2026",
     metaDescription: "AWS, Azure, or Google Cloud — which cloud provider is best for Indian businesses? Pricing in rupees, data residency, support, and India-specific comparison.",
-    ogImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80",
+    ogImage: "/images/services/cloud-services.png",
   },
   content: `## AWS vs Azure vs Google Cloud: The India Guide for 2026
 
@@ -856,7 +856,7 @@ All three major cloud providers offer excellent service with India data centres,
   title: "The Complete Web Development Process: From Idea to Live Website",
   slug: "complete-web-development-process-explained",
   excerpt: "What actually happens when you hire a web development company? This step-by-step guide walks you through every phase of professional web development — so you know what to expect and how to be the best client.",
-  coverImage: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80",
+  coverImage: "/images/projects/project-1.webp",
   category: "development",
   tags: ["Web Development Process", "How Web Development Works", "Website Development India", "Web Design", "Software Development Process"],
   readTime: 8,
@@ -864,7 +864,7 @@ All three major cloud providers offer excellent service with India data centres,
   seo: {
     metaTitle: "The Complete Web Development Process Explained (2026 Guide)",
     metaDescription: "What happens after you hire a web development company? This step-by-step guide explains every phase — discovery, design, development, testing, launch — in plain language.",
-    ogImage: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80",
+    ogImage: "/images/projects/project-1.webp",
   },
   content: `## The Web Development Process: What Really Happens After You Hire a Developer
 
@@ -984,7 +984,7 @@ A professional web development process has clear phases, defined deliverables, a
   title: "UI/UX Design ROI: How Good Design Increases Revenue for Indian Businesses",
   slug: "ui-ux-design-roi-india-business-revenue",
   excerpt: "Is investing in professional UI/UX design worth it for your Indian business? Real data shows that every ₹1 spent on UX returns ₹100 in revenue. Here is how — and what makes great design in the Indian market.",
-  coverImage: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&q=80",
+  coverImage: "/images/services/ui-ux-design.png",
   category: "design",
   tags: ["UI UX Design India", "UX Design Kolkata", "User Experience ROI", "Website Design India", "App Design India"],
   readTime: 7,
@@ -992,7 +992,7 @@ A professional web development process has clear phases, defined deliverables, a
   seo: {
     metaTitle: "UI/UX Design ROI: How Good Design Increases Revenue for Indian Businesses",
     metaDescription: "How much does bad UX cost your Indian business? Research-backed analysis of UI/UX design ROI and specific design improvements that directly increase conversion rates.",
-    ogImage: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&q=80",
+    ogImage: "/images/services/ui-ux-design.png",
   },
   content: `## UI/UX Design and Revenue: What the Data Shows
 
@@ -1113,6 +1113,418 @@ Design is not an aesthetic preference — it is a measurable business tool. The 
   publishedAt: new Date("2026-10-08"),
 },
 
+// ══════════════════════════════════════════════════════════════════════════════
+// POST 11 — Getting Started with Next.js 16
+// ══════════════════════════════════════════════════════════════════════════════
+{
+  title: "Getting Started with Next.js 16: The Complete Guide for 2026",
+  slug: "getting-started-with-nextjs-16",
+  excerpt: "Learn how to build modern web applications with Next.js 16 and Turbopack for lightning-fast performance, improved partial prerendering, and production-ready Server Components.",
+  coverImage: "/images/services/web-development.png",
+  category: "development",
+  tags: ["Next.js", "React", "Web Development", "Turbopack", "JavaScript"],
+  readTime: 9,
+  featured: false,
+  seo: {
+    metaTitle: "Getting Started with Next.js 16 — Complete Guide 2026",
+    metaDescription: "Learn Next.js 16 from scratch. Turbopack by default, Partial Prerendering, Server Components, and production deployment — a complete 2026 guide from Tech Field Solution, Kolkata.",
+    ogImage: "/images/services/web-development.png",
+  },
+  author: authorId,
+  publishedAt: new Date("2026-10-10"),
+  content: `## What Is Next.js 16 and Why Does It Matter?
+
+Next.js 16 is the latest major release from Vercel that continues to push the boundaries of React-based web development. Building on the App Router foundation introduced in Next.js 13, version 16 ships with Turbopack as the default bundler, improved partial prerendering, faster cold starts, and a refined developer experience that makes building production-grade web applications significantly easier.
+
+For businesses in India building their digital presence, Next.js 16 represents a meaningful upgrade — especially for e-commerce platforms, SaaS dashboards, and company websites where page load speed directly impacts conversions and Google search rankings.
+
+## The Biggest Change: Turbopack by Default
+
+Turbopack, the Rust-based bundler that Vercel has been developing for the past two years, is now the default in Next.js 16. The headline numbers are impressive: local development server startup is up to 76% faster, and hot module replacement (code updates while you are working) is up to 96% faster.
+
+What this means in practice: when you are building a large Next.js application with 200+ components, waiting 8–12 seconds for the dev server to start becomes waiting under 2 seconds. For a team of 5 developers working 8-hour days, this adds up to hours of recovered productivity each month.
+
+Turbopack is fully compatible with the existing Next.js plugin ecosystem, and the migration from webpack is handled automatically when you upgrade.
+
+## Partial Prerendering: Stable and Production-Ready
+
+Partial Prerendering (PPR) has graduated from experimental to stable in Next.js 16. PPR allows a single page to have a static shell served instantly from a CDN with dynamic holes rendered on demand. Think of an e-commerce product page where the layout and product description are static, but the price and inventory are dynamic.
+
+Previously you had to choose: static site generation (fast but stale) or server-side rendering (fresh but slower). PPR eliminates this trade-off entirely.
+
+## Server Components and the App Router
+
+The App Router in Next.js 16 is now mature and the recommended default. Key patterns every developer should know:
+
+- **Server Components**: Fetch data, access databases, render HTML. No JavaScript sent to the browser. Great for SEO.
+- **Client Components**: Add interactivity. Marked with "use client" at the top of the file.
+- **Server Actions**: Form submissions that run on the server without a separate API route.
+
+For companies building B2B SaaS or internal tools, Server Actions significantly reduce the boilerplate of building forms that write to a database.
+
+## Getting Started: Your First Next.js 16 Project
+
+Install and run in three commands:
+
+\`\`\`bash
+npx create-next-app@latest my-project
+cd my-project
+npm run dev
+\`\`\`
+
+Turbopack is enabled by default. The dev server starts at http://localhost:3000. Each folder in src/app becomes a route, and layout.tsx files wrap pages with shared structure.
+
+## Next.js 16 and SEO
+
+Next.js 16 makes SEO implementation straightforward:
+
+- **Metadata API**: Export a metadata object from any layout.tsx or page.tsx to set title, description, and OG images
+- **Sitemap generation**: Create src/app/sitemap.ts returning URLs with lastModified dates
+- **JSON-LD Structured Data**: Add schema.org markup in layout.tsx for rich search results
+- **PPR for crawlers**: Even dynamic pages serve an instant static shell to search engine crawlers
+
+## Performance Benchmarks
+
+Real-world Next.js 16 improvements on a 50-component application:
+
+- Dev server cold start: 8.2s to 1.9s (77% faster)
+- Hot module replacement: 340ms to 14ms (96% faster)
+- First Contentful Paint: 2.1s to 0.8s with PPR enabled
+
+## Migration from Next.js 14 or 15
+
+Upgrading an existing project is straightforward. Update next in package.json to version 16, run npm install, and test your configuration file for deprecated options. Most breaking changes are edge cases around specific middleware configurations. Turbopack is the default — if you encounter any issues, add the --webpack flag temporarily to your dev script while you investigate.
+
+## Why We Use Next.js 16
+
+This website — techfieldsolution.com — is built with Next.js 16. We chose it for its local SEO capability, Turbopack development speed, and the ability to mix static marketing pages with dynamic MongoDB-driven content in a single framework. We build all client websites and web applications with Next.js 16 and recommend it for any Indian business where Google search visibility and mobile performance matter.
+
+## Frequently Asked Questions
+
+### Q: Is Next.js 16 suitable for beginners?
+Next.js 16 is more opinionated than previous versions. A junior developer with 3–6 months of React experience can be productive in Next.js within 2 weeks. Start with the official nextjs.org/learn tutorial.
+
+### Q: Can I use Next.js 16 with MongoDB?
+Yes. Use Server Components to query MongoDB via Mongoose directly without a separate API layer for read operations. This is how this website's blog and services are served.
+
+### Q: How much does it cost to deploy a Next.js 16 app?
+Vercel's free tier covers hobby projects. Production workloads run from $20/month on Vercel Pro. Railway, DigitalOcean, and AWS Amplify are cost-effective alternatives for Indian businesses.
+
+### Q: Does Next.js 16 improve Google ranking?
+Yes significantly. Server-side rendering ensures Google receives fully-formed HTML instead of a blank JavaScript shell. Combined with the Metadata API and JSON-LD structured data, Next.js 16 provides all the tools for strong search performance.
+
+### Q: How does Next.js 16 compare to Astro?
+Astro is better for purely content-driven sites with minimal interactivity. For most Indian business applications needing a mix of static and dynamic content with a large library ecosystem, Next.js 16 is the practical choice.`,
+},
+
+// ══════════════════════════════════════════════════════════════════════════════
+// POST 12 — AI in Modern Web Development
+// ══════════════════════════════════════════════════════════════════════════════
+{
+  title: "AI in Modern Web Development: What Indian Businesses Need to Know in 2026",
+  slug: "ai-in-modern-web-development",
+  excerpt: "Artificial intelligence is transforming how websites are built and used. From smart search to AI chatbots, here is a practical guide to AI integration for Indian businesses in 2026.",
+  coverImage: "/images/services/ai-solutions.png",
+  category: "ai",
+  tags: ["Artificial Intelligence", "Web Development", "AI Integration India", "Machine Learning"],
+  readTime: 9,
+  featured: false,
+  seo: {
+    metaTitle: "AI in Modern Web Development — Guide for Indian Businesses 2026",
+    metaDescription: "How Indian businesses can add AI features to their website or app in 2026. Smart search, chatbots, personalisation, and pricing from Tech Field Solution, Kolkata.",
+    ogImage: "/images/services/ai-solutions.png",
+  },
+  author: authorId,
+  publishedAt: new Date("2026-10-09"),
+  content: `## Why AI Is Transforming Web Development in 2026
+
+Artificial intelligence has moved from a buzzword to a practical tool that web developers and business owners use every day. From intelligent search to automated code generation, AI is changing how websites are built and how users interact with them.
+
+For businesses in India looking to stay competitive, understanding how AI integrates into modern web development is no longer optional — it is a strategic requirement.
+
+## AI-Powered Features Users Now Expect
+
+### Smart Search That Understands Intent
+
+Traditional search returns exact keyword matches. AI-powered search understands what users mean, not just what they typed. When a user searches "affordable laptop for college student", AI search returns relevant products instead of pages that simply contain those words.
+
+Technologies enabling this: OpenAI embeddings, Algolia AI Search, Elasticsearch with vector search. Integration with a Next.js or React web app typically takes 2–4 weeks and delivers 15–30% improvement in product discovery.
+
+### AI Chatbots for 24/7 Customer Support
+
+Rule-based chatbots are being replaced by LLM-powered assistants that understand context, handle follow-up questions, and escalate to human agents gracefully. For Indian B2B companies, a well-configured AI chatbot handles 60–80% of inbound support queries without human intervention.
+
+### Personalisation at Scale
+
+Amazon generates 35% of its revenue from its recommendation engine. In 2026, affordable AI APIs make product recommendations, personalised content feeds, and dynamic pricing accessible to mid-size Indian e-commerce businesses.
+
+### AI Content Generation
+
+News sites, blogs, and e-commerce platforms use AI to generate first drafts of product descriptions and meta tags. This is not about replacing writers — it is about giving teams leverage to produce more content with the same headcount.
+
+## How AI Is Changing Development Workflows
+
+**GitHub Copilot and AI Code Completion**: Developers report 20–55% productivity improvements on repetitive coding tasks. Writing boilerplate API endpoints and test cases becomes significantly faster.
+
+**AI-Assisted Code Review**: Tools like Cursor and Codeium review pull requests for bugs before a human reviewer sees the code.
+
+**Automated Testing**: AI generates test cases for edge scenarios that human QA engineers might miss.
+
+## Practical AI Integration: Costs for Indian Businesses
+
+- **AI Chatbot** via OpenAI API: ₹5,000–₹25,000/month running cost. Benefit: 60% reduction in support tickets.
+- **Smart Search**: ₹10,000–₹50,000/month. Benefit: 15–30% increase in product discovery.
+- **Recommendation Engine**: ₹2,00,000–₹8,00,000 one-time. Benefit: 10–25% increase in average order value.
+- **AI Content Summarisation**: ₹2,000–₹10,000/month. Benefit: 40% reduction in content production time.
+
+## Challenges and Considerations
+
+**Data Privacy**: AI models must comply with India's Digital Personal Data Protection Act (DPDP). Always use data anonymisation and get explicit consent for personalisation.
+
+**Hallucinations**: LLMs can confidently generate incorrect information. Never use AI-generated content without human review for medical, legal, or financial topics.
+
+**Cost Management**: API calls can become expensive at scale. Implement caching, use smaller models where appropriate, and set usage limits from day one.
+
+## Getting Started with AI in Your Web Project
+
+1. Identify the highest-value use case — the one problem affecting the most users or revenue
+2. Choose the right API: OpenAI GPT-4o for quality, Gemini for Google integration, Claude for long documents, Mistral for cost-sensitive applications
+3. Build a prototype in 1–2 weeks before committing to full development
+4. Measure the specific metric you want to improve — support tickets, conversion rate, session duration
+5. Iterate based on real user feedback
+
+Tech Field Solution's AI/ML team has implemented AI features for clients across e-commerce, healthcare, and B2B SaaS in India. We help you choose the right tools for your specific business context, not just the most hyped ones.
+
+## Frequently Asked Questions
+
+### Q: Do I need a large dataset to add AI to my website?
+Not necessarily. APIs from OpenAI, Anthropic, and Google use pre-trained models that work without your own training data. For personalisation features, you collect data after the feature launches — not before.
+
+### Q: Is AI web development more expensive than traditional development?
+Initial development cost is similar. The ongoing operational cost (API fees) is the key difference — typically ₹5,000–₹1,00,000/month depending on usage. Most businesses find the ROI positive within 3–6 months.
+
+### Q: Can a small business in India afford AI features?
+Yes. Many AI APIs offer generous free tiers. A small e-commerce store can add an AI product recommendation widget for under ₹5,000/month. Start small and scale as ROI is demonstrated.
+
+### Q: Will AI replace web developers?
+No. AI is a productivity multiplier. The demand for developers who can architect and integrate AI features is growing faster than supply. The developer role is evolving, not disappearing.
+
+### Q: How long does it take to add AI features to an existing website?
+A focused AI chatbot integration: 2–4 weeks. Full AI search system: 4–8 weeks. Recommendation engine: 8–12 weeks. Tech Field Solution delivers proof-of-concept builds in the first two weeks so you can validate value before committing.`,
+},
+
+// ══════════════════════════════════════════════════════════════════════════════
+// POST 13 — Best Practices for API Design
+// ══════════════════════════════════════════════════════════════════════════════
+{
+  title: "Best Practices for API Design: A Complete Guide for 2026",
+  slug: "best-practices-for-api-design",
+  excerpt: "Building robust APIs requires careful planning and adherence to best practices. This guide covers RESTful principles, versioning strategies, error handling, security, and documentation.",
+  coverImage: "/images/projects/project-2.webp",
+  category: "development",
+  tags: ["API Design", "REST API", "Backend Development", "Software Architecture"],
+  readTime: 10,
+  featured: false,
+  seo: {
+    metaTitle: "Best Practices for API Design 2026 — Complete REST API Guide",
+    metaDescription: "Learn REST API design best practices — versioning, error codes, pagination, security, and documentation. A complete guide from Tech Field Solution, Kolkata.",
+    ogImage: "/images/projects/project-2.webp",
+  },
+  author: authorId,
+  publishedAt: new Date("2026-10-11"),
+  content: `## Why API Design Matters More Than Code Quality
+
+An API that works is not the same as an API that is well designed. Poor API design — inconsistent naming, missing error codes, unpredictable behaviour — can cost development teams months of debugging and migration work. Good API design becomes a product asset that makes your platform easy to integrate with and extend.
+
+Whether you are building a REST API for a mobile app, a GraphQL layer for a React frontend, or internal microservices for a B2B SaaS platform, the principles in this guide apply universally.
+
+## 1. Use Consistent Naming Conventions
+
+The most common source of confusion in APIs is inconsistent naming. Pick one convention and apply it everywhere:
+
+- REST endpoints: kebab-case for URLs (/user-profiles, not /userProfiles)
+- JSON field names: camelCase (userId, createdAt)
+- Query parameters: snake_case (page_size, sort_by)
+
+Your API should feel like it was designed by one person, not assembled from six different teams' preferences.
+
+## 2. Version Your API from Day One
+
+Never deploy a public API without versioning. URL path versioning (/api/v1/users, /api/v2/users) is the most practical choice for most Indian companies — explicit, easy to test in a browser, and logs cleanly. Add versioning before your first production consumer; retrofitting it later requires coordinating changes with every client simultaneously.
+
+## 3. Return Meaningful HTTP Status Codes
+
+Use status codes correctly: 200 for success, 201 for resource creation, 400 for bad client input, 401 for missing auth, 403 for insufficient permissions, 404 for missing resources, 422 for business logic validation failures, 429 for rate limit exceeded, and 500 for unexpected server errors. Never return 200 with an error message in the body — this breaks client error handling.
+
+## 4. Design Error Responses Carefully
+
+Every error response must be consistent, machine-readable, and human-readable:
+
+\`\`\`json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "The email field is required.",
+    "field": "email"
+  }
+}
+\`\`\`
+
+Include a code field clients can programmatically switch on, a message for logging, and a field name for validation errors.
+
+## 5. Implement Pagination for All List Endpoints
+
+Never return unbounded lists. An endpoint returning all users works in development and crashes in production with 50,000 rows. Use cursor-based pagination for large frequently-updated datasets, or offset-based for smaller static ones. Always document the maximum pageSize your API supports.
+
+## 6. Secure Your API Properly
+
+- Use JWT or OAuth 2.0 for authentication — never build your own auth system
+- Validate all inputs server-side — never trust client-side validation alone
+- Apply rate limiting per IP and per authenticated user, returning 429 with a Retry-After header
+- Configure CORS explicitly — Access-Control-Allow-Origin wildcard is only for truly public APIs
+- HTTPS only — redirect HTTP to HTTPS and never transmit credentials over HTTP
+- Store API keys and connection strings in environment variables, never in code
+
+## 7. Document Your API
+
+An undocumented API is an incomplete API. The gold standard is an OpenAPI (Swagger) specification that describes every endpoint, parameter, and response. This can auto-generate interactive documentation, client SDKs in multiple languages, and Postman collections for testing.
+
+## 8. Design for Idempotency
+
+POST requests that are retried on network timeout may create duplicate resources. Design sensitive endpoints to be idempotent using an Idempotency-Key header — if the server receives the same key twice, it returns the first result without creating a duplicate. This is critical for payment processing and email sending.
+
+## 9. Implement Request Logging
+
+Every request should log: timestamp, method, path, status code, response time, client IP, authenticated user ID, and a unique request ID. Set up alerting for elevated error rates (more than 1% 5xx responses) and increased latency (over 500ms average).
+
+## 10. Design with Mobile Clients in Mind
+
+Indian mobile apps make calls on 4G networks with variable latency. Minimise round trips by creating composite endpoints for screens that need data from multiple sources. Support a fields parameter so mobile clients request only the data they need. Enable gzip compression for responses over 1KB.
+
+## Frequently Asked Questions
+
+### Q: REST vs GraphQL — which should I choose?
+For most Indian startups and SMBs: REST. GraphQL adds complexity that pays off when many different client types need different data shapes from the same source. Start with REST and add GraphQL only when you have a demonstrated need.
+
+### Q: How do I handle breaking changes to an existing API?
+Version your API (/v2), announce the change with at least 6 months deprecation notice, support both versions in parallel, and send reminders to active API consumers before sunsetting the old version.
+
+### Q: What tools should I use to test my API?
+Postman for manual testing, Jest with Supertest for automated integration testing, k6 or Locust for load testing. All three are essential before a production launch.
+
+### Q: Should I build a public API for my SaaS product?
+A public API dramatically expands your integration ecosystem. Plan for it from the beginning even if you do not launch it immediately — early architecture decisions determine how expensive it is to add later.
+
+### Q: How do I handle API keys securely?
+Store keys in environment variables, never in code or version control. Rotate keys regularly. Use separate keys for development, staging, and production. Scope each key to the minimum permissions it needs.`,
+},
+
+// ══════════════════════════════════════════════════════════════════════════════
+// POST 14 — Mobile App Development Trends 2026
+// ══════════════════════════════════════════════════════════════════════════════
+{
+  title: "Mobile App Development Trends 2026: What Indian Businesses Need to Know",
+  slug: "mobile-app-development-trends-2026",
+  excerpt: "AI-first apps, React Native dominance, super app architecture, and India's DPDP compliance are reshaping how businesses build mobile apps in 2026.",
+  coverImage: "/images/services/mobile-apps.png",
+  category: "development",
+  tags: ["Mobile App Development", "React Native", "Flutter", "Mobile Trends India", "Android", "iOS"],
+  readTime: 10,
+  featured: false,
+  seo: {
+    metaTitle: "Mobile App Development Trends 2026 — Guide for Indian Businesses",
+    metaDescription: "The top mobile app development trends shaping Indian business in 2026 — AI, React Native, Flutter, super apps, and DPDP compliance from Tech Field Solution, Kolkata.",
+    ogImage: "/images/services/mobile-apps.png",
+  },
+  author: authorId,
+  publishedAt: new Date("2026-10-12"),
+  content: `## The Mobile App Landscape in India: 2026 Overview
+
+India crossed 750 million smartphone users in 2025, making it the world's second-largest mobile market. With mobile internet penetration deepening in Tier 2 and Tier 3 cities, businesses that previously served only metro markets are discovering entirely new customer segments — all accessed through mobile apps.
+
+## Trend 1: AI Features Are Now Table Stakes
+
+Two years ago, adding AI to a mobile app was a competitive differentiator. In 2026, users expect it.
+
+**On-device AI**: Apple's Core ML and Google's ML Kit run models directly on the device without an internet connection. Real-time language translation, instant photo editing, and voice-to-text that works offline — critical for users across India with variable connectivity.
+
+**Conversational AI**: Apps increasingly use LLM-powered interfaces instead of traditional navigation menus. Banking apps that let you type "split last month's electricity bill with my roommate" are now a reality in the Indian market.
+
+**Predictive personalisation**: Apps that anticipate what you need before you ask. A food delivery app showing your usual breakfast order at 8 AM on weekdays improves order conversion significantly.
+
+## Trend 2: React Native and Flutter Dominate
+
+Native iOS and Android development remains the gold standard for maximum performance. But for most Indian businesses, cross-platform development makes economic sense:
+
+- One codebase, two platforms: 35–50% reduction in development time and cost
+- Shared design system: consistent UI across Android and iOS
+- Smaller team: one engineering team maintains both platforms
+
+**React Native** (by Meta) is the dominant choice for companies with existing web teams, since JavaScript and TypeScript skills transfer directly. Large Indian companies including ShareChat and Flipkart use React Native extensively.
+
+**Flutter** (by Google) has gained ground for apps where visual richness and animation quality are critical. Its custom rendering engine produces pixel-perfect UI across Android, iOS, web, and desktop.
+
+For new projects in 2026: React Native for business apps; Flutter for consumer apps where aesthetics drive engagement.
+
+## Trend 3: Super App Architecture
+
+India has produced some of the most sophisticated super apps in the world. Tata Neu, CRED, and PhonePe are moving toward super app models using **mini-programs** — self-contained modules that load inside a host app. A payments app can host an insurance product; a food delivery app can add grocery without rebuilding its core architecture.
+
+## Trend 4: Offline-First Design
+
+India's internet infrastructure is improving rapidly, but connectivity gaps persist — especially in transit, rural areas, and dense urban environments. Apps that handle offline gracefully win loyalty:
+
+- Store data locally using SQLite or Realm
+- Queue actions taken offline and sync when connectivity returns
+- Show clear indicators of which content is available offline
+- Handle conflict resolution when data changes on both client and server during disconnection
+
+For B2B apps serving field workers or delivery agents, offline support is the core value proposition, not a nice-to-have.
+
+## Trend 5: Privacy-First App Design Under DPDP
+
+India's Digital Personal Data Protection Act (DPDP) requires:
+
+- Explicit consent before collecting personal data
+- Purpose limitation — collect only what you need
+- Data localisation requirements for sensitive categories
+- Right to erasure — users can request data deletion
+- Mandatory breach notification within 72 hours
+
+Apps built in 2026 without privacy-first design will face costly retrofits as enforcement ramps up. Compliance must be designed in from the start.
+
+## Trend 6: UPI and In-App Purchases Are Viable
+
+India historically had low in-app purchase conversion due to limited credit card penetration. UPI and Rupay-linked wallets have changed this. App Store and Play Store subscription revenue from India grew 67% in 2024. For content creators and SaaS businesses, this creates monetisation opportunities that did not exist three years ago.
+
+## Performance Targets for Indian Mobile Apps in 2026
+
+- App launch (cold start): under 2 seconds on a mid-range Android device
+- Screen transition: under 300ms
+- API responses displayed: under 1 second on 4G
+- Memory usage: under 150MB steady state
+- Battery drain: under 3% per hour of active use
+
+Failing to hit these benchmarks on the Android devices your customers actually use — not the latest flagship — costs you installs, ratings, and retention.
+
+## Frequently Asked Questions
+
+### Q: How long does it take to build a mobile app in 2026?
+A well-scoped MVP takes 12–16 weeks with a team of 3–4 developers. A feature-complete v1.0 typically takes 6–9 months. Plan for 2–4 weeks of App Store review time before public launch.
+
+### Q: Should I build for Android first or iOS first?
+In India, Android dominates with 95%+ market share. Build Android first. Add iOS if your target segment includes urban professionals, finance users, or students at tier-1 colleges where iPhone usage is higher.
+
+### Q: What is the difference between a native app and a web app?
+A native app is installed from the App Store or Play Store and has access to camera, GPS, push notifications, and offline storage. A web app runs in a browser with limited hardware access. For most business use cases requiring rich user experience, native or cross-platform apps outperform mobile web.
+
+### Q: How much does ongoing maintenance cost?
+Budget 15–20% of initial development cost per year for maintenance — covering OS updates, security patches, bug fixes, and minor enhancements. An unmaintained app breaks with every major iOS/Android release.
+
+### Q: Can I update a mobile app without going through the App Store?
+For React Native and Flutter apps, you can push JavaScript updates using CodePush or EAS Update without a full Store submission. For native code changes such as new permissions or plugin updates, a Store submission with 1–3 day review is required.`,
+},
+
   ]; // end return []
 } // end function posts()
 
@@ -1143,19 +1555,16 @@ async function main() {
   let skipped = 0;
 
   for (const post of blogPosts) {
-    const exists = await BlogPost.findOne({ slug: post.slug });
-    if (exists) {
-      console.log(`⏭   Skipped (already exists): ${post.slug}`);
-      skipped++;
-      continue;
-    }
-    const doc = new BlogPost(post);
-    await doc.save();
-    console.log(`✅  Created: ${post.title}`);
+    await BlogPost.findOneAndUpdate(
+      { slug: post.slug },
+      { $set: { ...post, author: admin._id, published: true, publishedAt: post.publishedAt || new Date() } },
+      { upsert: true, new: true }
+    );
+    console.log(`✅  Upserted: ${post.title}`);
     created++;
   }
 
-  console.log(`\n🎉  Done — ${created} created, ${skipped} skipped`);
+  console.log(`\n🎉  Done — ${created} upserted`);
   await mongoose.disconnect();
 }
 
