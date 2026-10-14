@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Us - Digital Technology Company in Kolkata",
+  title: "About Us - Software Company in Kolkata Since 2024",
   description:
-    "Learn about Tech Field Solution - a growing team of developers, designers & strategists building digital solutions since 2024. Based in Kolkata, serving clients worldwide with web development, mobile apps & AI solutions.",
+    "Learn about Tech Field Solution — a software company in Kolkata building custom web apps, mobile apps & AI solutions since 2024. A growing team of developers, designers & strategists serving clients worldwide.",
   keywords: [
     "about tech field solution",
     "software development company kolkata",

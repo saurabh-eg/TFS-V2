@@ -167,8 +167,69 @@ export default function RootLayout({
     "@id": `${siteConfig.url}/#website`,
     "url": siteConfig.url,
     "name": siteConfig.name,
+    "description": "Software company in Kolkata specialising in web development, mobile apps, AI/ML and cloud solutions.",
     "publisher": {
       "@id": `${siteConfig.url}/#organization`
+    },
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": `${siteConfig.url}/blog?q={search_term_string}`
+      },
+      "query-input": "required name=search_term_string"
+    }
+  };
+
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${siteConfig.url}/#localbusiness`,
+    "name": siteConfig.name,
+    "description": "Software company in Kolkata, India offering custom web development, mobile app development, AI/ML solutions, and digital transformation services.",
+    "url": siteConfig.url,
+    "telephone": siteConfig.contact.phone,
+    "email": siteConfig.contact.email,
+    "image": `${siteConfig.url}/images/og/og-default.jpg`,
+    "priceRange": "$$",
+    "currenciesAccepted": "INR, USD",
+    "paymentAccepted": "Bank Transfer, UPI",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Techno city, Garia",
+      "addressLocality": "Kolkata",
+      "addressRegion": "West Bengal",
+      "postalCode": "700152",
+      "addressCountry": "IN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 22.4649,
+      "longitude": 88.3844
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    "sameAs": [
+      siteConfig.social.linkedin,
+      siteConfig.social.facebook,
+      siteConfig.social.instagram,
+      siteConfig.social.twitter,
+      siteConfig.social.youtube
+    ],
+    "foundingDate": "2024",
+    "areaServed": [
+      { "@type": "City", "name": "Kolkata" },
+      { "@type": "State", "name": "West Bengal" },
+      { "@type": "Country", "name": "India" }
+    ],
+    "serviceArea": {
+      "@type": "GeoCircle",
+      "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 22.4649, "longitude": 88.3844 },
+      "geoRadius": "50000"
     }
   };
 
@@ -209,6 +270,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
         <LenisProvider>
           <LayoutWrapper>{children}</LayoutWrapper>

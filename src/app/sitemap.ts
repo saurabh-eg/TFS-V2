@@ -49,7 +49,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: "/about", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/team", priority: 0.8, changeFrequency: "monthly" as const },
     { url: "/social", priority: 0.8, changeFrequency: "weekly" as const },
-    { url: "/login", priority: 0.5, changeFrequency: "monthly" as const },
     { url: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" as const },
     { url: "/terms-and-conditions", priority: 0.2, changeFrequency: "yearly" as const },
   ];
@@ -120,9 +119,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8
   }));
 
+  const SITE_LAST_UPDATED = new Date("2026-10-01");
+
   const staticEntries = staticPages.map(page => ({
     url: `${baseUrl}${page.url}`,
-    lastModified: new Date(),
+    lastModified: SITE_LAST_UPDATED,
     changeFrequency: page.changeFrequency,
     priority: page.priority
   }));

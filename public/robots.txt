@@ -67,11 +67,11 @@ Disallow: /private/*
 Disallow: /temp/*
 Disallow: /test-*
 Disallow: /debug-*
-Disallow: /login/*
-Disallow: /signup/*
-Disallow: /reset-password/*
-Disallow: /verify-otp/*
-Disallow: /forgot-password/*
+Disallow: /login
+Disallow: /signup
+Disallow: /reset-password
+Disallow: /forgot-password
+Disallow: /verify-otp
 Crawl-delay: 1
 
 User-Agent: Googlebot
@@ -120,4 +120,3 @@ Disallow: /private/*
 Crawl-delay: 2
 
 Sitemap: https://techfieldsolution.com/sitemap.xml
-Sitemap: https://techfieldsolution.com/sitemaps/sitemap_index.xml

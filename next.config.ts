@@ -24,27 +24,27 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/mobile-app-development",
-        destination: "/services/mobile-apps",
+        destination: "/services/mobile-development",
         permanent: true,
       },
       {
         source: "/ai-solutions",
-        destination: "/services/ai-solutions",
+        destination: "/services/ai-machine-learning",
         permanent: true,
       },
       {
         source: "/digital-marketing-services",
-        destination: "/services/digital-marketing",
+        destination: "/services/seo-digital-marketing",
         permanent: true,
       },
       {
         source: "/seo-optimization",
-        destination: "/services/seo",
+        destination: "/services/seo-digital-marketing",
         permanent: true,
       },
       {
         source: "/e-commerce-development",
-        destination: "/services/ecommerce",
+        destination: "/services/web-development",
         permanent: true,
       },
     ];
