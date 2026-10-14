@@ -167,7 +167,7 @@ export default function RootLayout({
     "@id": `${siteConfig.url}/#website`,
     "url": siteConfig.url,
     "name": siteConfig.name,
-    "description": "Software company in Kolkata specialising in web development, mobile apps, AI/ML and cloud solutions.",
+    "description": "Global software development company specialising in web development, mobile apps, AI/ML, cloud solutions, and digital transformation.",
     "publisher": {
       "@id": `${siteConfig.url}/#organization`
     },
