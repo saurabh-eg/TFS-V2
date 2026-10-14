@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import ReactMarkdown from "react-markdown";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import {
   Calendar,
@@ -148,10 +149,16 @@ function ArticleContent({ post }: { post: BlogPostData }) {
           .blog-content th { background: #0a0a0a; color: #fff; font-weight: 600; }
           .blog-content td { color: #999996; }
         `}</style>
-        <article
-          className="blog-content max-w-none"
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
+        {/^<[a-z]/i.test(post.content.trimStart()) ? (
+          <article
+            className="blog-content max-w-none"
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          />
+        ) : (
+          <article className="blog-content max-w-none">
+            <ReactMarkdown>{post.content}</ReactMarkdown>
+          </article>
+        )}
 
         {/* Tags */}
         <div className="mt-12 pt-8 border-t border-white/10">

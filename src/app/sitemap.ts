@@ -32,7 +32,18 @@ const FALLBACK_BLOGS = [
   "digital-transformation-strategy",
   "cybersecurity-best-practices",
   "mobile-app-development-guide",
-  "machine-learning-applications"
+  "machine-learning-applications",
+  // SEO-optimised posts targeting high-value keywords
+  "mobile-app-development-cost-india-2026",
+  "how-to-choose-software-company-kolkata",
+  "nextjs-vs-react-which-to-choose-2026",
+  "custom-software-vs-off-the-shelf-india",
+  "react-native-vs-flutter-2026",
+  "how-to-add-ai-features-business-website-app",
+  "why-small-business-kolkata-needs-website-2026",
+  "aws-vs-azure-vs-google-cloud-india-2026",
+  "complete-web-development-process-explained",
+  "ui-ux-design-roi-india-business-revenue",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

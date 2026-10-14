@@ -393,8 +393,11 @@ function NewsletterSection() {
 export default function BlogPage() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [blogItems, setBlogItems] = useState(blogPosts);
+  // Prevent DB data from being overwritten by a second effect run (React Strict Mode)
+  const apiLoaded = useRef(false);
 
   useEffect(() => {
+    if (apiLoaded.current) return;
     let isMounted = true;
 
     async function loadPosts() {
@@ -417,15 +420,15 @@ export default function BlogPage() {
         }
         const payload = await fetchApi<{ items: DBBlogPost[] }>("/api/blog?limit=100");
 
-        const loadedPosts = payload.items.map((post) => ({
+        const dbPosts = payload.items.map((post) => ({
           slug: post.slug,
           title: post.title,
           excerpt: post.excerpt,
           image: post.coverImage || "/images/hero/hero-bg-1.webp",
           category: post.category,
           categoryLabel: categoryLabelByValue[post.category] || post.category,
-          author: typeof post.author === "object" && post.author ? post.author.name : "Tech Field Solution",
-          authorImage: typeof post.author === "object" && post.author ? post.author.image || "" : "",
+          author: "Tech Field Solution",
+          authorImage: "/images/team/team-1.webp",
           date: new Date(post.publishedAt || post.createdAt || Date.now()).toLocaleDateString("en-US", {
             month: "short",
             day: "numeric",
@@ -435,8 +438,12 @@ export default function BlogPage() {
           featured: Boolean(post.featured),
         }));
 
-        if (isMounted && loadedPosts.length > 0) {
-          setBlogItems(loadedPosts);
+        if (isMounted && dbPosts.length > 0) {
+          // Merge: DB posts first, then any fallback SEO posts not yet in DB
+          const dbSlugs = new Set(dbPosts.map((p) => p.slug));
+          const extraFallbacks = blogPosts.filter((p) => !dbSlugs.has(p.slug));
+          apiLoaded.current = true;
+          setBlogItems([...dbPosts, ...extraFallbacks]);
         }
       } catch {
         // Keep fallback content if the API is unavailable.
