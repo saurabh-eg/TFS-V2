@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import mongoose from "mongoose";
 import { connectDB } from "@/lib/db/connect";
 import { Project } from "@/lib/db/models";
 import { sendError, sendSuccess, sendValidationError, toPlain } from "@/lib/api/http";
@@ -17,7 +18,8 @@ export async function GET(request: NextRequest, context: { params: Promise<{ id:
   try {
     await connectDB();
     const { id } = await context.params;
-    const project = await Project.findById(id).lean();
+    const queryId = mongoose.Types.ObjectId.isValid(id) ? new mongoose.Types.ObjectId(id) : id;
+    const project = await Project.findById(queryId).lean();
 
     if (!project) {
       return sendError("Project not found", 404);
@@ -44,7 +46,8 @@ export async function PUT(request: NextRequest, context: { params: Promise<{ id:
   try {
     await connectDB();
     const { id } = await context.params;
-    const project = await Project.findById(id);
+    const queryId = mongoose.Types.ObjectId.isValid(id) ? new mongoose.Types.ObjectId(id) : id;
+    const project = await Project.findById(queryId);
 
     if (!project) {
       return sendError("Project not found", 404);
@@ -117,7 +120,8 @@ export async function DELETE(request: NextRequest, context: { params: Promise<{ 
   try {
     await connectDB();
     const { id } = await context.params;
-    const project = await Project.findById(id);
+    const queryId = mongoose.Types.ObjectId.isValid(id) ? new mongoose.Types.ObjectId(id) : id;
+    const project = await Project.findById(queryId);
 
     if (!project) {
       return sendError("Project not found", 404);

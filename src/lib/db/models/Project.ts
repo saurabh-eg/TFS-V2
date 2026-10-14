@@ -3,8 +3,8 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 /**
  * Project Interface
  */
-export interface IProject extends Document {
-  _id: mongoose.Types.ObjectId;
+export interface IProject extends Document<any> {
+  _id: mongoose.Types.ObjectId | string;
   title: string;
   slug: string;
   client: string;
@@ -47,6 +47,9 @@ export interface IProject extends Document {
  */
 const ProjectSchema = new Schema<IProject>(
   {
+    _id: {
+      type: Schema.Types.Mixed,
+    },
     title: {
       type: String,
       required: [true, "Title is required"],
