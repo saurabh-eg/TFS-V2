@@ -231,12 +231,10 @@ export function HeroSection() {
                 {/* Main Heading with clip-path reveal */}
                 <div className="mb-6 md:mb-8">
                   <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold text-foreground leading-[1.05] tracking-tight">
-                    Software Development Company in <br />
-                    Kolkata for{" "}
+                    Bridging Ideas to <br />
                     <span className="text-accent">
-                      Web, Mobile & AI Solutions
+                      Digital Reality
                     </span>
-                    .
                   </h1>
                 </div>
 
