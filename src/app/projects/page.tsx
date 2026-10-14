@@ -83,7 +83,7 @@ function ProjectsHero() {
           {" Our Work"}
         </span>
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
-          Featured{" "}
+          Our Web, Mobile & AI{" "}
           <span className="text-gold">Projects</span>
         </h1>
         <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">

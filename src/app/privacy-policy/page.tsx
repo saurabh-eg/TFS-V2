@@ -5,6 +5,9 @@ import { ArrowLeft } from "lucide-react";
 export const metadata: Metadata = {
     title: "Privacy Policy",
     description: "Learn how Tech Field Solution collects, uses, and protects your personal information.",
+    alternates: {
+        canonical: "https://techfieldsolution.com/privacy-policy",
+    },
 };
 
 const sections = [

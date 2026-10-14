@@ -130,7 +130,7 @@ export default function CareersPage() {
                                 transition={{ delay: 0.3 }}
                                 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 font-heading leading-[1.1] tracking-tight relative"
                             >
-                                Build the <span className="text-[#e5b941]">future</span> with us
+                                Careers at <span className="text-[#e5b941]">Tech Field Solution</span>
                             </motion.h1>
 
                             <motion.p

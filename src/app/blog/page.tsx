@@ -59,7 +59,7 @@ function BlogHero() {
           {"// Our Blog"}
         </span>
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
-          Latest Insights &{" "}
+          Technology Insights, Guides &{" "}
           <span className="text-accent">News</span>
         </h1>
         <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">

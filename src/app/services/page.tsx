@@ -88,15 +88,12 @@ const services = [
 function ServicesHero() {
   const prefersReducedMotion = useReducedMotion();
 
-  // Words for staggered animation
-  const words = ["What", "We", "Do", "Best"];
-
   return (
     <Section background="default" spacing="lg" className="pt-32 md:pt-44 pb-20 md:pb-32">
       <div className="text-center max-w-4xl mx-auto">
         {/* Main Headline with Word-by-Word Animation */}
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold leading-tight mb-6">
-          {words.map((word, i) => (
+          {"Software Development Services for Growing Businesses".split(" ").map((word, i) => (
             <motion.span
               key={word}
               initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}

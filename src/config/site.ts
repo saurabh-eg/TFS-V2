@@ -40,9 +40,9 @@ export const siteConfig = {
   // SEO Defaults
   seo: {
     titleTemplate: "%s | Tech Field Solution",
-    defaultTitle: "Tech Field Solution | Software Company in Kolkata | Web & Mobile App Development",
+    defaultTitle: "Tech Field Solution | Software Company in Kolkata",
     defaultDescription:
-      "Tech Field Solution is a premier software development company in Kolkata, India. We specialize in custom web apps (Next.js, React), mobile app development (iOS, Android, React Native), AI/ML integration, DevOps, and scalable cloud solutions for global clients.",
+      "Tech Field Solution is a software development company in Kolkata, India, delivering custom web and mobile apps, AI solutions, cloud services, and digital transformation for growing businesses.",
     keywords: [
       "software company in kolkata",
       "software company kolkata",
