@@ -4,6 +4,7 @@ import { LenisProvider } from "@/providers/LenisProvider";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 import { LayoutWrapper } from "@/components/layout/LayoutWrapper";
+import { NavigationLoader } from "@/components/ui/navigation-loader";
 
 /**
  * Site Metadata
@@ -270,6 +271,7 @@ export default function RootLayout({
         />
         <LenisProvider>
           <LayoutWrapper>{children}</LayoutWrapper>
+          <NavigationLoader />
         </LenisProvider>
       </body>
     </html>

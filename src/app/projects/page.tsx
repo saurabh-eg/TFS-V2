@@ -11,6 +11,7 @@ import { AnimatedButton } from "@/components/ui/animated-button";
 import { Card, CardImage } from "@/components/ui/card";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { fetchApi } from "@/lib/api/client";
+import { startNavigationLoader } from "@/components/ui/navigation-loader";
 
 // ===========================================
 // Projects Data
@@ -155,6 +156,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
 
   const handleCardClick = () => {
+    startNavigationLoader();
     router.push(`/projects/${project.slug}`);
   };
 
@@ -259,7 +261,10 @@ function ProjectCard({ project, index }: ProjectCardProps) {
           {/* Project Info */}
           <div className="p-6 flex flex-col flex-1 relative">
             <h3 className="text-xl font-heading font-bold text-foreground mb-2 group-hover:text-gold transition-colors duration-300">
-              {project.title}
+              {/* A real link so crawlers can reach each project page; the card click does the same */}
+              <Link href={`/projects/${project.slug}`} onClick={(e) => e.stopPropagation()}>
+                {project.title}
+              </Link>
             </h3>
 
             <p className="text-muted-foreground text-sm leading-relaxed mb-6 flex-1 line-clamp-2">
@@ -288,10 +293,44 @@ function ProjectCard({ project, index }: ProjectCardProps) {
 // Projects Grid
 // ===========================================
 
-function ProjectsGrid({ filter, items }: { filter: string; items: ProjectCardItem[] }) {
+function ProjectsGridSkeleton() {
+  return (
+    <div
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+      role="status"
+      aria-label="Loading projects"
+    >
+      {Array.from({ length: 6 }).map((_, index) => (
+        <div key={index} className="bg-card-dark/40 rounded-2xl overflow-hidden animate-pulse">
+          <div className="aspect-video bg-white/5" />
+          <div className="p-6">
+            <div className="h-5 w-3/4 bg-white/10 rounded mb-3" />
+            <div className="h-4 w-full bg-white/5 rounded mb-2" />
+            <div className="h-4 w-2/3 bg-white/5 rounded mb-6" />
+            <div className="flex gap-2">
+              <div className="h-6 w-16 bg-white/5 rounded" />
+              <div className="h-6 w-16 bg-white/5 rounded" />
+              <div className="h-6 w-16 bg-white/5 rounded" />
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ProjectsGrid({ filter, items, loading }: { filter: string; items: ProjectCardItem[]; loading: boolean }) {
   const filteredProjects = filter === "all"
     ? items
     : items.filter((project: ProjectCardItem) => project.category === filter);
+
+  if (loading) {
+    return (
+      <Section background="secondary" spacing="none" className="pb-10 pt-8">
+        <ProjectsGridSkeleton />
+      </Section>
+    );
+  }
 
   return (
     <Section background="secondary" spacing="none" className="pb-10 pt-8">
@@ -372,6 +411,7 @@ function ProjectsCTA() {
 export default function ProjectsPage() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [projectItems, setProjectItems] = useState<ProjectCardItem[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let isMounted = true;
@@ -415,6 +455,8 @@ export default function ProjectsPage() {
         }
       } catch {
         // Keep fallback content if the API is unavailable.
+      } finally {
+        if (isMounted) setLoading(false);
       }
     }
 
@@ -429,7 +471,7 @@ export default function ProjectsPage() {
     <main>
       <ProjectsHero />
       <FilterSection activeFilter={activeFilter} onFilterChange={setActiveFilter} />
-      <ProjectsGrid filter={activeFilter} items={projectItems} />
+      <ProjectsGrid filter={activeFilter} items={projectItems} loading={loading} />
       <ProjectsCTA />
     </main>
   );
