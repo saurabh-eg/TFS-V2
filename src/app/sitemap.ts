@@ -1,8 +1,30 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { blogPosts } from "@/data/blog";
 
-// Static fallbacks in case DB fails during compilation
-const FALLBACK_SERVICES = [
+// Rebuild the sitemap hourly so new posts, projects and jobs appear without a deploy.
+export const revalidate = 3600;
+
+type Entry = MetadataRoute.Sitemap[number];
+
+/** Date of the last content update to the static marketing pages. */
+const STATIC_PAGES_UPDATED = new Date("2026-11-27");
+
+/** Indexable top-level pages. Auth, admin and /social pages are noindex, so they are left out. */
+const STATIC_PAGES: Array<{ path: string; priority: number; changeFrequency: Entry["changeFrequency"] }> = [
+  { path: "", priority: 1, changeFrequency: "weekly" },
+  { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/projects", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/about", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
+  { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/careers", priority: 0.6, changeFrequency: "weekly" },
+  { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/terms-and-conditions", priority: 0.2, changeFrequency: "yearly" },
+];
+
+/** Service pages built into src/app/services/[slug]/page.tsx; they render even without a DB entry. */
+const CODE_SERVICE_SLUGS = [
   "web-development",
   "mobile-development",
   "ai-machine-learning",
@@ -10,134 +32,68 @@ const FALLBACK_SERVICES = [
   "ui-ux-design",
   "cybersecurity",
   "seo-digital-marketing",
-  "data-analytics"
+  "data-analytics",
 ];
 
-const FALLBACK_PROJECTS = [
-  "ecommerce-platform",
-  "healthcare-app",
-  "ai-analytics",
-  "fintech-solution",
-  "restaurant-ordering",
-  "real-estate-portal",
-  "supply-chain-ai",
-  "banking-app-redesign"
-];
-
-const FALLBACK_BLOGS = [
-  "cloud-migration-guide",
-  "ai-business-automation",
-  "react-best-practices-2025",
-  "ux-design-trends",
-  "digital-transformation-strategy",
-  "cybersecurity-best-practices",
-  "mobile-app-development-guide",
-  "machine-learning-applications",
-  // SEO-optimised posts targeting high-value keywords
-  "mobile-app-development-cost-india-2026",
-  "how-to-choose-software-company-kolkata",
-  "nextjs-vs-react-which-to-choose-2026",
-  "custom-software-vs-off-the-shelf-india",
-  "react-native-vs-flutter-2026",
-  "how-to-add-ai-features-business-website-app",
-  "why-small-business-kolkata-needs-website-2026",
-  "aws-vs-azure-vs-google-cloud-india-2026",
-  "complete-web-development-process-explained",
-  "ui-ux-design-roi-india-business-revenue",
-];
+function parseDate(value: string | Date | undefined | null): Date | undefined {
+  if (!value) return undefined;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = siteConfig.url;
+  const base = siteConfig.url;
 
-  // Base static marketing pages
-  const staticPages = [
-    { url: "", priority: 1, changeFrequency: "daily" as const },
-    { url: "/services", priority: 0.9, changeFrequency: "weekly" as const },
-    { url: "/contact", priority: 0.9, changeFrequency: "weekly" as const },
-    { url: "/careers", priority: 0.9, changeFrequency: "weekly" as const },
-    { url: "/blog", priority: 0.9, changeFrequency: "daily" as const },
-    { url: "/projects", priority: 0.8, changeFrequency: "weekly" as const },
-    { url: "/about", priority: 0.8, changeFrequency: "monthly" as const },
-    { url: "/team", priority: 0.8, changeFrequency: "monthly" as const },
-    { url: "/social", priority: 0.8, changeFrequency: "weekly" as const },
-    { url: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" as const },
-    { url: "/terms-and-conditions", priority: 0.2, changeFrequency: "yearly" as const },
-  ];
-
-  let serviceSlugs = FALLBACK_SERVICES;
-  let projectSlugs = FALLBACK_PROJECTS;
-  let blogSlugs = FALLBACK_BLOGS;
-
-  let serviceDates: Record<string, Date> = {};
-  let projectDates: Record<string, Date> = {};
-  let blogDates: Record<string, Date> = {};
+  // slug → last modified, merged from code and database
+  const services = new Map<string, Date>(CODE_SERVICE_SLUGS.map((s) => [s, STATIC_PAGES_UPDATED]));
+  const blogs = new Map<string, Date | undefined>(blogPosts.map((p) => [p.slug, parseDate(p.date)]));
+  const projects = new Map<string, Date | undefined>();
+  const jobs = new Map<string, Date | undefined>();
 
   try {
     const { connectDB } = await import("@/lib/db/connect");
-    const { Service, Project, BlogPost } = await import("@/lib/db/models");
-
+    const { Service, Project, BlogPost, Job } = await import("@/lib/db/models");
     await connectDB();
 
-    // 1. Fetch active Services
-    const services = await Service.find({ isActive: true }).select("slug updatedAt").lean();
-    if (services.length > 0) {
-      serviceSlugs = services.map(s => s.slug);
-      services.forEach(s => {
-        serviceDates[s.slug] = s.updatedAt || new Date();
-      });
-    }
+    const [dbServices, dbProjects, dbBlogs, dbJobs] = await Promise.all([
+      Service.find({ isActive: true }).select("slug updatedAt").lean(),
+      Project.find({ isActive: true }).select("slug updatedAt").lean(),
+      BlogPost.find({ published: true }).select("slug updatedAt").lean(),
+      Job.find({ isActive: true }).select("slug updatedAt").lean(),
+    ]);
 
-    // 2. Fetch active Projects
-    const projects = await Project.find({ isActive: true }).select("slug updatedAt").lean();
-    if (projects.length > 0) {
-      projectSlugs = projects.map(p => p.slug);
-      projects.forEach(p => {
-        projectDates[p.slug] = p.updatedAt || new Date();
-      });
-    }
-
-    // 3. Fetch published Blogs
-    const blogs = await BlogPost.find({ published: true }).select("slug updatedAt").lean();
-    if (blogs.length > 0) {
-      blogSlugs = blogs.map(b => b.slug);
-      blogs.forEach(b => {
-        blogDates[b.slug] = b.updatedAt || new Date();
-      });
-    }
+    for (const s of dbServices) if (s.slug) services.set(s.slug, parseDate(s.updatedAt) ?? STATIC_PAGES_UPDATED);
+    for (const p of dbProjects) if (p.slug) projects.set(p.slug, parseDate(p.updatedAt));
+    for (const b of dbBlogs) if (b.slug) blogs.set(b.slug, parseDate(b.updatedAt) ?? blogs.get(b.slug));
+    for (const j of dbJobs) if (j.slug) jobs.set(j.slug, parseDate(j.updatedAt));
   } catch (error) {
-    console.error("Sitemap dynamic database generation warning:", error);
+    // Without the DB, the sitemap still lists every page that is built into the code.
+    console.error("[sitemap] Database unavailable; listing code-defined pages only:", error);
   }
 
-  // Format all page lists
-  const serviceEntries = serviceSlugs.map(slug => ({
-    url: `${baseUrl}/services/${slug}`,
-    lastModified: serviceDates[slug] || new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.8
-  }));
+  const toEntries = (
+    prefix: string,
+    items: Map<string, Date | undefined>,
+    priority: number,
+    changeFrequency: Entry["changeFrequency"]
+  ): Entry[] =>
+    [...items].map(([slug, lastModified]) => ({
+      url: `${base}${prefix}/${slug}`,
+      ...(lastModified ? { lastModified } : {}),
+      changeFrequency,
+      priority,
+    }));
 
-  const projectEntries = projectSlugs.map(slug => ({
-    url: `${baseUrl}/projects/${slug}`,
-    lastModified: projectDates[slug] || new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.8
-  }));
-
-  const blogEntries = blogSlugs.map(slug => ({
-    url: `${baseUrl}/blog/${slug}`,
-    lastModified: blogDates[slug] || new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.8
-  }));
-
-  const SITE_LAST_UPDATED = new Date("2026-10-01");
-
-  const staticEntries = staticPages.map(page => ({
-    url: `${baseUrl}${page.url}`,
-    lastModified: SITE_LAST_UPDATED,
-    changeFrequency: page.changeFrequency,
-    priority: page.priority
-  }));
-
-  return [...staticEntries, ...serviceEntries, ...projectEntries, ...blogEntries];
+  return [
+    ...STATIC_PAGES.map((page) => ({
+      url: `${base}${page.path}`,
+      lastModified: STATIC_PAGES_UPDATED,
+      changeFrequency: page.changeFrequency,
+      priority: page.priority,
+    })),
+    ...toEntries("/services", services, 0.9, "monthly"),
+    ...toEntries("/projects", projects, 0.7, "monthly"),
+    ...toEntries("/blog", blogs, 0.6, "monthly"),
+    ...toEntries("/careers", jobs, 0.4, "weekly"),
+  ];
 }
