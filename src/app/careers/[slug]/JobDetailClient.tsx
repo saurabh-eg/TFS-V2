@@ -126,9 +126,10 @@ export function JobDetailClient({ job }: { job: Job }) {
                     className="absolute inset-0 z-0"
                 >
                     <Image
-                        src="/images/careers/office-hero.png"
+                        src="/images/careers/office-hero.webp"
                         alt="Tech Field Solution Office"
                         fill
+                        sizes="100vw"
                         priority
                         className="object-cover opacity-60 grayscale-[0.3] scale-105"
                     />

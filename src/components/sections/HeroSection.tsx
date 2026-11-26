@@ -143,8 +143,9 @@ export function HeroSection() {
       className="relative min-h-screen overflow-hidden bg-background"
       aria-label="Hero section"
     >
-      {/* Background Image with Parallax and Ken Burns Effect */}
-      <AnimatePresence>
+      {/* Background Image with Parallax and Ken Burns Effect.
+          initial={false}: the first slide is visible at first paint; later slides still cross-fade. */}
+      <AnimatePresence initial={false}>
         <motion.div
           key={currentSlide}
           className="absolute inset-0"
@@ -221,10 +222,10 @@ export function HeroSection() {
           {/* Aligned with header: same container padding + matching left margin for logo alignment */}
           <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
             <div className="max-w-5xl pt-28 md:pt-44 pb-32 md:pb-48">
-              {/* Content with staggered animations */}
+              {/* Hero text renders visible in the server HTML (it is the LCP element), so no entrance animation */}
               <motion.div
                 variants={containerVariants}
-                initial="hidden"
+                initial={false}
                 animate="visible"
               >
 
@@ -268,7 +269,7 @@ export function HeroSection() {
               {featureCards.map((card, index) => (
                 <motion.div
                   key={card.title}
-                  initial={{ opacity: 0, y: 60 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
                     delay: 0.8 + index * 0.15,

@@ -94,11 +94,6 @@ function useScrollAnimation() {
 // ===========================================
 
 function ServiceHero({ service }: { service: ServiceData }) {
-  const prefersReducedMotion = useReducedMotion();
-
-  // Split subtitle into words for staggered animation
-  const titleWords = service.subtitle.split(" ");
-
   return (
     <Section background="default" spacing="lg" className="pt-32 md:pt-40 pb-16 md:pb-24">
       <div className="max-w-5xl">
@@ -127,23 +122,9 @@ function ServiceHero({ service }: { service: ServiceData }) {
           {service.title}
         </motion.span>
 
-        {/* Animated Title - Word by Word */}
-        <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold leading-[1.1] mb-8">
-          {titleWords.map((word, i) => (
-            <motion.span
-              key={i}
-              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{
-                duration: prefersReducedMotion ? 0.1 : 0.6,
-                delay: prefersReducedMotion ? 0 : 0.15 + i * 0.08,
-                ease: [0.16, 1, 0.3, 1]
-              }}
-              className="inline-block mr-3 md:mr-4 text-white"
-            >
-              {word}
-            </motion.span>
-          ))}
+        {/* Title: plain text, visible at first paint (it is the page's LCP element) */}
+        <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold leading-[1.1] mb-8 text-white">
+          {service.subtitle}
         </h1>
 
         {/* Description */}

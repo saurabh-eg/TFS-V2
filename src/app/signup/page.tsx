@@ -25,7 +25,7 @@ export default function SignupPage() {
                     <div className="flex items-center justify-between">
                         <Link href="/" className="flex items-center gap-3">
                             <Image
-                                src="/images/logo/logo-orange-transparent.png"
+                                src="/images/logo/logo-orange-transparent.webp"
                                 alt="Tech Field Solution"
                                 width={220}
                                 height={70}
@@ -90,7 +90,7 @@ export default function SignupPage() {
                         </Link>
                         <Link href="/" className="flex items-center gap-2">
                             <Image
-                                src="/images/logo/logo-orange-transparent.png"
+                                src="/images/logo/logo-orange-transparent.webp"
                                 alt="Tech Field Solution"
                                 width={160}
                                 height={50}

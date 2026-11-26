@@ -12,7 +12,7 @@ const seedTestimonials = [
     company: "Umbr-ella",
     content: "I've worked with Envizn Labs on a few different website development projects now. They've been absolutely brilliant every single time. I'd say I'm quite particular when it comes to details, especially around transitions and animations. And they've been amazing in trying to bring my vision to life every time.",
     rating: 5,
-    image: "/images/clients/ella-murray.png",
+    image: "/images/clients/ella-murray.webp",
     videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
     featured: true,
     isActive: true,

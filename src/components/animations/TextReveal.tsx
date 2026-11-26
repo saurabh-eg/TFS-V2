@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useMemo, type ReactNode } from "react";
+import { Fragment, useMemo, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { easings } from "@/lib/constants/animations";
 
@@ -121,18 +121,20 @@ export function TextReveal({
       className={cn("overflow-hidden", className)}
       style={{ display: "inline-block" }}
     >
-      {elements.map(({ key, content }) => (
-        <motion.span
-          key={key}
-          variants={itemVariants}
-          style={{
-            display: "inline-block",
-            whiteSpace: variant === "words" ? "pre" : "normal",
-          }}
-          className={variant === "words" ? "mr-[0.25em]" : ""}
-        >
-          {content}
-        </motion.span>
+      {elements.map(({ key, content }, i) => (
+        <Fragment key={key}>
+          <motion.span
+            variants={itemVariants}
+            style={{
+              display: "inline-block",
+              whiteSpace: variant === "words" ? "pre" : "normal",
+            }}
+          >
+            {content}
+          </motion.span>
+          {/* Real space between words so search engines and screen readers read separate words */}
+          {variant === "words" && i < elements.length - 1 ? " " : null}
+        </Fragment>
       ))}
     </MotionComponent>
   );

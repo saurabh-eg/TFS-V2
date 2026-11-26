@@ -70,7 +70,7 @@ export function Footer() {
           <FadeIn className="lg:col-span-1">
             <Link href="/" className="inline-block mb-3 ml-6 lg:ml-12">
               <motion.img
-                src="/images/logo/logo-orange-transparent.png"
+                src="/images/logo/logo-orange-transparent.webp"
                 alt="Tech Field Solution Logo"
                 className="h-16 md:h-20 lg:h-22 w-auto"
                 whileHover={{ scale: 1.05 }}

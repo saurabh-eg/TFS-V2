@@ -17,7 +17,7 @@ import { fetchApi } from "@/lib/api/client";
 const services = [
   {
     slug: "web-development",
-    image: "/images/services/web-development.png",
+    image: "/images/services/web-development.webp",
     number: "001",
     title: "Web Development",
     shortDesc: "Custom web applications built with modern technologies for optimal performance.",
@@ -25,7 +25,7 @@ const services = [
   },
   {
     slug: "mobile-development",
-    image: "/images/services/mobile-apps.png",
+    image: "/images/services/mobile-apps.webp",
     number: "002",
     title: "Mobile App Development",
     shortDesc: "Native and cross-platform mobile apps that users love.",
@@ -33,7 +33,7 @@ const services = [
   },
   {
     slug: "ai-machine-learning",
-    image: "/images/services/ai-solutions.png",
+    image: "/images/services/ai-solutions.webp",
     number: "003",
     title: "AI & Machine Learning",
     shortDesc: "Intelligent solutions that transform data into actionable insights.",
@@ -41,7 +41,7 @@ const services = [
   },
   {
     slug: "cloud-solutions",
-    image: "/images/services/cloud-services.png",
+    image: "/images/services/cloud-services.webp",
     number: "004",
     title: "Cloud Solutions",
     shortDesc: "Scalable cloud infrastructure and DevOps practices.",
@@ -49,7 +49,7 @@ const services = [
   },
   {
     slug: "ui-ux-design",
-    image: "/images/services/ui-ux-design.png",
+    image: "/images/services/ui-ux-design.webp",
     number: "005",
     title: "UI/UX Design",
     shortDesc: "Beautiful, intuitive designs that delight users.",
@@ -57,7 +57,7 @@ const services = [
   },
   {
     slug: "cybersecurity",
-    image: "/images/services/cybersecurity.png",
+    image: "/images/services/cybersecurity.webp",
     number: "006",
     title: "Cybersecurity",
     shortDesc: "Protect your digital assets with enterprise-grade security.",
@@ -65,7 +65,7 @@ const services = [
   },
   {
     slug: "seo-digital-marketing",
-    image: "/images/services/seo-digital-marketing.png",
+    image: "/images/services/seo-digital-marketing.webp",
     number: "007",
     title: "SEO & Digital Marketing",
     shortDesc: "Boost your online visibility and drive organic growth.",
@@ -73,7 +73,7 @@ const services = [
   },
   {
     slug: "data-analytics",
-    image: "/images/services/data-analytics.png",
+    image: "/images/services/data-analytics.webp",
     number: "008",
     title: "Data Analytics",
     shortDesc: "Turn raw data into actionable business insights.",
@@ -86,30 +86,12 @@ const services = [
 // ===========================================
 
 function ServicesHero() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <Section background="default" spacing="lg" className="pt-32 md:pt-44 pb-20 md:pb-32">
       <div className="text-center max-w-4xl mx-auto">
-        {/* Main Headline with Word-by-Word Animation */}
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold leading-tight mb-6">
-          {"Software Development Services for Growing Businesses".split(" ").map((word, i) => (
-            <motion.span
-              key={word}
-              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{
-                duration: prefersReducedMotion ? 0.1 : 0.6,
-                delay: prefersReducedMotion ? 0 : i * 0.12,
-                ease: [0.16, 1, 0.3, 1]
-              }}
-              className={`inline-block mr-3 md:mr-4 ${word === "Best" ? "" : "text-white"
-                }`}
-              style={word === "Best" ? { color: "#EB7416" } : {}}
-            >
-              {word}
-            </motion.span>
-          ))}
+        {/* Main headline: plain text, visible at first paint (it is the page's LCP element) */}
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold leading-tight mb-6 text-white">
+          Software Development Services for Growing Businesses
         </h1>
 
         {/* Description */}
@@ -181,7 +163,8 @@ function ServiceRow({ service, index }: ServiceRowProps) {
                   src={service.image}
                   alt={service.title}
                   fill
-                  unoptimized
+                  sizes="80px"
+                  unoptimized={service.image.startsWith("http")}
                   className="object-cover"
                 />
               </div>

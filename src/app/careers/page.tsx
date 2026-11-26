@@ -42,10 +42,10 @@ const jobOpenings = [
 ];
 
 const perks = [
-    { icon: Sparkles, title: "Learning Budget", desc: "Annual allowance for courses", image: "/images/careers/perk-learning.png" },
-    { icon: TrendingUp, title: "Career Growth", desc: "Clear advancement paths", image: "/images/careers/perk-career.png" },
-    { icon: Shield, title: "Health Coverage", desc: "Full medical insurance", image: "/images/careers/perk-health.png" },
-    { icon: Laptop, title: "Remote Work", desc: "Work from anywhere", image: "/images/careers/perk-remote.png" },
+    { icon: Sparkles, title: "Learning Budget", desc: "Annual allowance for courses", image: "/images/careers/perk-learning.webp" },
+    { icon: TrendingUp, title: "Career Growth", desc: "Clear advancement paths", image: "/images/careers/perk-career.webp" },
+    { icon: Shield, title: "Health Coverage", desc: "Full medical insurance", image: "/images/careers/perk-health.webp" },
+    { icon: Laptop, title: "Remote Work", desc: "Work from anywhere", image: "/images/careers/perk-remote.webp" },
 ];
 
 export default function CareersPage() {
@@ -94,7 +94,7 @@ export default function CareersPage() {
                     className="absolute inset-0 z-0 will-change-transform"
                 >
                     <img
-                        src="/images/careers-hero.png"
+                        src="/images/careers-hero.webp"
                         alt="Tech Field Solution Team"
                         className="w-full h-full object-cover"
                     />

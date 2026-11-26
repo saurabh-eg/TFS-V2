@@ -90,7 +90,7 @@ export function Header() {
               className="relative z-50 flex items-center group ml-6 lg:ml-12"
             >
               <motion.img
-                src="/images/logo/logo-orange-transparent.png"
+                src="/images/logo/logo-orange-transparent.webp"
                 alt="Tech Field Solution"
                 className="h-16 md:h-20 lg:h-22 w-auto"
                 whileHover={{ scale: 1.02 }}

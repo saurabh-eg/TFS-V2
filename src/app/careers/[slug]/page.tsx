@@ -5,8 +5,13 @@ import { connectDB } from "@/lib/db/connect";
 import { Job as JobModel } from "@/lib/db/models";
 import { toPlain } from "@/lib/api/http";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// Cache each job page and refresh it every 10 minutes (ISR) instead of rendering per request.
+export const revalidate = 600;
+
+// No pages at build time; each job page is rendered on its first request, then cached.
+export function generateStaticParams() {
+    return [] as Array<{ slug: string }>;
+}
 
 interface PageProps {
     params: Promise<{
@@ -56,7 +61,8 @@ export default async function JobDetailPage({ params }: PageProps) {
         }
     } catch (error) {
         console.error("Error loading job details page:", error);
-        notFound();
+        // Throw rather than notFound(): on a failed refresh, ISR keeps serving the last good page.
+        throw error;
     }
 
     if (!jobData) {

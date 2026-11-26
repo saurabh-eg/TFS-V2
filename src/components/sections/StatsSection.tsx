@@ -198,7 +198,7 @@ export function StatsSection() {
                 <div
                     className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                     style={{
-                        backgroundImage: "url('/images/stats-bg.png')",
+                        backgroundImage: "url('/images/stats-bg.webp')",
                     }}
                 />
                 {/* Dark overlay for text readability */}

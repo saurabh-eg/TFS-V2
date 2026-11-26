@@ -118,6 +118,7 @@ function ClientLogo({ client }: ClientLogoProps) {
                             src={client.imageLogo}
                             alt={client.name}
                             fill
+                            sizes="40px"
                             className="object-contain"
                         />
                     </div>

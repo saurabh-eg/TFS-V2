@@ -989,7 +989,7 @@ Always confirm in writing that you own 100% of the source code after final payme
 If your app includes a CMS (content management system), you can update text, images, and structured content without developer involvement. Code-level changes always require a developer. Many apps also include an admin dashboard for managing users, orders, and content.
 
 Tech Field Solution builds custom Android and iOS apps from our Kolkata office. We offer fixed-price project quotes with milestone-based payment terms. Contact us for a detailed estimate based on your specific app requirements.`,
-    image: "/images/services/mobile-apps.png",
+    image: "/images/services/mobile-apps.webp",
     category: "development", categoryLabel: "Development",
     author: "Tech Field Solution", authorRole: "Software Development Team",
     authorImage: "/images/team/team-1.webp",
@@ -1196,7 +1196,7 @@ For projects using JavaScript/TypeScript with React (the dominant choice in the 
 Yes. Next.js is a framework for the frontend and server layer; it works with any database. This website uses Next.js with MongoDB. We have built Next.js projects with PostgreSQL, MySQL, and various cloud-hosted database services.
 
 Tech Field Solution builds all client websites and web applications with Next.js 16. Our Kolkata development team has delivered Next.js projects for businesses across India — from small business websites to complex SaaS platforms.`,
-    image: "/images/services/web-development.png",
+    image: "/images/services/web-development.webp",
     category: "development", categoryLabel: "Development",
     author: "Tech Field Solution", authorRole: "Software Development Team",
     authorImage: "/images/team/team-1.webp",
@@ -1297,7 +1297,7 @@ Custom software requires your own technical team or a development partner for ma
 This is a legitimate risk. Mitigate it by: owning all source code, using open-source technologies (not proprietary frameworks), maintaining documentation, and not building on a single vendor's internal tooling. Well-documented code built on standard frameworks (React, Node.js, PostgreSQL) can be handed to any competent development team.
 
 Tech Field Solution helps Indian businesses make this decision honestly. We recommend off-the-shelf software when it genuinely serves a client better, and we build custom solutions when the business case is clear. Contact us for a free technology consultation.`,
-    image: "/images/services/data-analytics.png",
+    image: "/images/services/data-analytics.webp",
     category: "business", categoryLabel: "Business",
     author: "Tech Field Solution", authorRole: "Software Development Team",
     authorImage: "/images/team/team-1.webp",
@@ -1422,7 +1422,7 @@ Both have good support for Indian payment gateways. Razorpay has official packag
 Both are used for healthcare apps in India. Choose based on your team's skills. If your team is JavaScript-first, React Native is the natural choice. If visual consistency across the wide Android device fragmentation in India is critical, Flutter's custom renderer is an advantage.
 
 Tech Field Solution specialises in React Native development for Indian businesses. We also build Flutter apps for clients where the visual requirements specifically benefit from Flutter's rendering model. Contact us to discuss which framework is right for your project.`,
-    image: "/images/services/mobile-apps.png",
+    image: "/images/services/mobile-apps.webp",
     category: "development", categoryLabel: "Development",
     author: "Tech Field Solution", authorRole: "Software Development Team",
     authorImage: "/images/team/team-1.webp",
@@ -1565,7 +1565,7 @@ A focused AI chatbot integration: 3–6 weeks. AI search replacement: 4–8 week
 Yes. Many AI APIs have generous free tiers. A small business can add an AI chatbot for under ₹20,000 setup cost. The chatbot pays for itself by reducing the time your staff spends answering repetitive WhatsApp and email queries.
 
 Tech Field Solution's AI/ML development team has implemented AI features for clients in e-commerce, healthcare, and B2B SaaS across India. We help you identify which AI investment delivers the fastest return for your specific business situation.`,
-    image: "/images/services/ai-solutions.png",
+    image: "/images/services/ai-solutions.webp",
     category: "ai", categoryLabel: "AI & ML",
     author: "Tech Field Solution", authorRole: "AI/ML Team",
     authorImage: "/images/team/team-2.webp",
@@ -1690,7 +1690,7 @@ Domain renewal (₹800–₹1,500/year) and hosting (₹3,000–₹12,000/year) 
 Yes, especially for local businesses. "Near me" searches on Google are dominated by local businesses with websites and Google Business Profiles. "Electrical contractor Jadavpur", "bakery New Alipore", "CA firm Dalhousie" — all of these search terms produce results where local businesses with websites appear prominently.
 
 Tech Field Solution builds professional websites for Kolkata businesses starting at ₹35,000 — with mobile-first design, WhatsApp integration, basic SEO setup, and Google Analytics included as standard. Contact us for a free consultation and quote.`,
-    image: "/images/services/seo-digital-marketing.png",
+    image: "/images/services/seo-digital-marketing.webp",
     category: "business", categoryLabel: "Business",
     author: "Tech Field Solution", authorRole: "Software Development Team",
     authorImage: "/images/team/team-1.webp",
@@ -1808,7 +1808,7 @@ For a basic deployment (one application, one database, standard networking), a c
 AWS and Azure require paid support plans (from ~$100/month) for guaranteed response times. All three providers have startup programs offering credits and dedicated technical account managers at no additional cost during early growth stages.
 
 Tech Field Solution helps Indian businesses architect cost-optimised cloud solutions across all three providers — from initial deployment to ongoing cost management and compliance review.`,
-    image: "/images/services/cloud-services.png",
+    image: "/images/services/cloud-services.webp",
     category: "technology", categoryLabel: "Technology",
     author: "Tech Field Solution", authorRole: "Cloud Solutions Team",
     authorImage: "/images/team/team-2.webp",
@@ -2100,7 +2100,7 @@ Yes. The cost of professional design (₹30,000–₹75,000 for a small business
 UX (user experience) is the study of how users navigate and interact with your product — what they need, where they get confused, what motivates them to take action. UI (user interface) is the visual design and layout that implements the UX decisions. Good UX design comes before good UI design.
 
 Tech Field Solution's design team creates UI/UX for websites and mobile apps that are optimised for Indian users and conversion-focused from the first wireframe. We measure our design work by the business outcomes it produces, not by visual awards.`,
-    image: "/images/services/ui-ux-design.png",
+    image: "/images/services/ui-ux-design.webp",
     category: "design", categoryLabel: "Design",
     author: "Tech Field Solution", authorRole: "UI/UX Design Team",
     authorImage: "/images/team/team-3.webp",
@@ -2217,7 +2217,7 @@ Yes — significantly. Server-side rendering and Partial Prerendering ensure Goo
 
 ### Q: How does Next.js 16 compare to Remix or Astro?
 Next.js 16 with PPR is now directly competitive with Remix on data loading patterns. Astro is better for purely content-driven sites with minimal interactivity. For most Indian business applications needing a mix of static and dynamic content with a large library ecosystem, Next.js 16 is the most practical choice.`,
-    image: "/images/services/web-development.png",
+    image: "/images/services/web-development.webp",
     category: "development", categoryLabel: "Development",
     author: "Tech Field Solution", authorRole: "Software Development Team",
     authorImage: "/images/team/team-1.webp",
@@ -2325,7 +2325,7 @@ No. AI is a productivity multiplier, not a replacement. The demand for developer
 
 ### Q: How long does it take to add AI features to an existing website?
 A focused AI chatbot integration typically takes 2–4 weeks. A full AI search system with custom indexing takes 4–8 weeks. A recommendation engine 8–12 weeks. Tech Field Solution delivers fast proof-of-concept builds in the first two weeks so you can validate the value before committing to full development.`,
-    image: "/images/services/ai-solutions.png",
+    image: "/images/services/ai-solutions.webp",
     category: "ai", categoryLabel: "AI & ML",
     author: "Tech Field Solution", authorRole: "AI/ML Team",
     authorImage: "/images/team/team-2.webp",
@@ -2606,7 +2606,7 @@ Budget 15–20% of the initial development cost per year for maintenance — cov
 
 ### Q: Can I update a mobile app without going through the App Store?
 For React Native and Flutter apps, you can push JavaScript bundle updates (code changes, UI tweaks) using CodePush or EAS Update without a full Store submission. For native code changes (new permissions, plugin updates), a Store submission with 1–3 day review is required.`,
-    image: "/images/services/mobile-apps.png",
+    image: "/images/services/mobile-apps.webp",
     category: "development", categoryLabel: "Development",
     author: "Tech Field Solution", authorRole: "Mobile Development Team",
     authorImage: "/images/team/team-2.webp",
@@ -2826,11 +2826,13 @@ async function getBlogPostData(slug: string) {
 // Static Generation
 // ===========================================
 
-export const dynamic = "force-dynamic";
+// Pre-render every post at build time and refresh hourly (ISR). Posts that exist
+// only in the database render on their first request and are then cached.
+// Static HTML keeps <title>, meta and canonical inside <head> and serves in milliseconds.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
-  // Avoid static pre-rendering during build; pages render on-demand.
-  return [] as Array<{ slug: string }>;
+  return Object.keys(blogPostsData).map((slug) => ({ slug }));
 }
 
 export function generateMetadata({ 
