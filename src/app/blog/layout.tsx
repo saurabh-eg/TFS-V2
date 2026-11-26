@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: "Blog | Tech Field Solution",
     description:
       "Latest trends, insights & best practices in web development, AI, cloud computing & digital transformation.",
-    url: "https://techfieldsolution.com/blog",
+    url: "https://www.techfieldsolution.com/blog",
     type: "website",
     images: ["/images/og/og-default.jpg"],
   },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     description: "Tech insights, tutorials & industry news from Tech Field Solution.",
   },
   alternates: {
-    canonical: "https://techfieldsolution.com/blog",
+    canonical: "https://www.techfieldsolution.com/blog",
   },
 };
 
@@ -48,13 +48,13 @@ export default function BlogLayout({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://techfieldsolution.com"
+        "item": "https://www.techfieldsolution.com"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Blog",
-        "item": "https://techfieldsolution.com/blog"
+        "item": "https://www.techfieldsolution.com/blog"
       }
     ]
   };

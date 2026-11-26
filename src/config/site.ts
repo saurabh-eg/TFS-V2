@@ -8,7 +8,7 @@ export const siteConfig = {
   shortName: "TFS",
   description:
     "Digital Technology & Software Services company enabling businesses to succeed in the digital age with scalable, performance-driven solutions.",
-  url: "https://techfieldsolution.com",
+  url: "https://www.techfieldsolution.com",
   ogImage: "/images/og/og-default.jpg",
 
   // Contact Information

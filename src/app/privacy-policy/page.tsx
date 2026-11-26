@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     title: "Privacy Policy",
     description: "Learn how Tech Field Solution collects, uses, and protects your personal information.",
     alternates: {
-        canonical: "https://techfieldsolution.com/privacy-policy",
+        canonical: "https://www.techfieldsolution.com/privacy-policy",
     },
 };
 

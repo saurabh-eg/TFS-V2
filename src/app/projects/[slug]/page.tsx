@@ -428,7 +428,7 @@ export async function generateMetadata({
     title: project.title,
     description: project.overview,
     alternates: {
-      canonical: `https://techfieldsolution.com/projects/${project.slug}`,
+      canonical: `https://www.techfieldsolution.com/projects/${project.slug}`,
     },
     openGraph: {
       title: `${project.title} | Tech Field Solution`,
@@ -463,19 +463,19 @@ export default async function ProjectDetailPage({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://techfieldsolution.com"
+        "item": "https://www.techfieldsolution.com"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Projects",
-        "item": "https://techfieldsolution.com/projects"
+        "item": "https://www.techfieldsolution.com/projects"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": project.title,
-        "item": `https://techfieldsolution.com/projects/${slug}`
+        "item": `https://www.techfieldsolution.com/projects/${slug}`
       }
     ]
   };

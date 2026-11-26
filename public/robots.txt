@@ -119,4 +119,4 @@ Disallow: /api/*
 Disallow: /private/*
 Crawl-delay: 2
 
-Sitemap: https://techfieldsolution.com/sitemap.xml
+Sitemap: https://www.techfieldsolution.com/sitemap.xml

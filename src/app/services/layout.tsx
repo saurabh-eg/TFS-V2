@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: "Our Services | Tech Field Solution",
     description:
       "Web Development, Mobile Apps, AI, Cloud Solutions, UI/UX Design, Cybersecurity & Digital Marketing services in Kolkata.",
-    url: "https://techfieldsolution.com/services",
+    url: "https://www.techfieldsolution.com/services",
     type: "website",
     images: ["/images/og/og-default.jpg"],
   },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     description: "Web Development, Mobile Apps, AI, Cloud & more from Tech Field Solution.",
   },
   alternates: {
-    canonical: "https://techfieldsolution.com/services",
+    canonical: "https://www.techfieldsolution.com/services",
   },
 };
 
@@ -51,13 +51,13 @@ export default function ServicesLayout({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://techfieldsolution.com"
+        "item": "https://www.techfieldsolution.com"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Services",
-        "item": "https://techfieldsolution.com/services"
+        "item": "https://www.techfieldsolution.com/services"
       }
     ]
   };

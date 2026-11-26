@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: "Contact Us | Tech Field Solution",
     description:
       "Get a free consultation for your web, mobile, AI or digital transformation project. Response within 24 hours.",
-    url: "https://techfieldsolution.com/contact",
+    url: "https://www.techfieldsolution.com/contact",
     type: "website",
     images: ["/images/og/og-default.jpg"],
   },
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description: "Get a free consultation for your project. Response within 24 hours.",
   },
   alternates: {
-    canonical: "https://techfieldsolution.com/contact",
+    canonical: "https://www.techfieldsolution.com/contact",
   },
 };
 
@@ -47,13 +47,13 @@ export default function ContactLayout({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://techfieldsolution.com"
+        "item": "https://www.techfieldsolution.com"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Contact",
-        "item": "https://techfieldsolution.com/contact"
+        "item": "https://www.techfieldsolution.com/contact"
       }
     ]
   };

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title: "About Us | Tech Field Solution",
     description:
       "Learn about Tech Field Solution - a growing team of developers, designers & strategists building digital solutions since 2024.",
-    url: "https://techfieldsolution.com/about",
+    url: "https://www.techfieldsolution.com/about",
     type: "website",
     images: ["/images/og/og-default.jpg"],
   },
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     description: "A growing team of developers, designers & strategists in Kolkata building digital solutions.",
   },
   alternates: {
-    canonical: "https://techfieldsolution.com/about",
+    canonical: "https://www.techfieldsolution.com/about",
   },
 };
 
@@ -46,13 +46,13 @@ export default function AboutLayout({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://techfieldsolution.com"
+        "item": "https://www.techfieldsolution.com"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "About",
-        "item": "https://techfieldsolution.com/about"
+        "item": "https://www.techfieldsolution.com/about"
       }
     ]
   };

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: "Our Projects | Tech Field Solution",
     description:
       "Portfolio of successful projects: E-commerce, Healthcare apps, AI analytics, Fintech & more.",
-    url: "https://techfieldsolution.com/projects",
+    url: "https://www.techfieldsolution.com/projects",
     type: "website",
     images: ["/images/og/og-default.jpg"],
   },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     description: "Portfolio of successful web, mobile & AI projects from Tech Field Solution.",
   },
   alternates: {
-    canonical: "https://techfieldsolution.com/projects",
+    canonical: "https://www.techfieldsolution.com/projects",
   },
 };
 
@@ -48,13 +48,13 @@ export default function ProjectsLayout({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://techfieldsolution.com"
+        "item": "https://www.techfieldsolution.com"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Projects",
-        "item": "https://techfieldsolution.com/projects"
+        "item": "https://www.techfieldsolution.com/projects"
       }
     ]
   };

@@ -722,7 +722,7 @@ export async function generateMetadata({
     title: service.title,
     description: service.description,
     alternates: {
-      canonical: `https://techfieldsolution.com/services/${service.slug}`,
+      canonical: `https://www.techfieldsolution.com/services/${service.slug}`,
     },
     openGraph: {
       title: `${service.title} | Tech Field Solution`,
@@ -787,7 +787,7 @@ export default async function ServiceDetailPage({
     "@type": "VideoObject",
     "name": `${t.clientName} Video Review | ${service.title}`,
     "description": t.content,
-    "thumbnailUrl": t.image || "https://techfieldsolution.com/images/og/og-default.jpg",
+    "thumbnailUrl": t.image || "https://www.techfieldsolution.com/images/og/og-default.jpg",
     "uploadDate": t.createdAt ? new Date(t.createdAt).toISOString() : new Date().toISOString(),
     "contentUrl": t.videoUrl,
     "embedUrl": t.videoUrl
@@ -802,7 +802,7 @@ export default async function ServiceDetailPage({
     "provider": {
       "@type": "Organization",
       "name": "Tech Field Solution",
-      "url": "https://techfieldsolution.com"
+      "url": "https://www.techfieldsolution.com"
     },
     "areaServed": {
       "@type": "Country",
@@ -841,19 +841,19 @@ export default async function ServiceDetailPage({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://techfieldsolution.com"
+        "item": "https://www.techfieldsolution.com"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Services",
-        "item": "https://techfieldsolution.com/services"
+        "item": "https://www.techfieldsolution.com/services"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": service.title,
-        "item": `https://techfieldsolution.com/services/${slug}`
+        "item": `https://www.techfieldsolution.com/services/${slug}`
       }
     ]
   };

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
         title: "Careers | Tech Field Solution",
         description:
             "Join our team of innovators. Explore Full Stack, UI/UX, Mobile Development & Digital Marketing roles.",
-        url: "https://techfieldsolution.com/careers",
+        url: "https://www.techfieldsolution.com/careers",
         type: "website",
         images: ["/images/og/og-default.jpg"],
     },
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         description: "Join our team. Full Stack, UI/UX, Mobile & Marketing roles available.",
     },
     alternates: {
-        canonical: "https://techfieldsolution.com/careers",
+        canonical: "https://www.techfieldsolution.com/careers",
     },
 };
 
@@ -48,13 +48,13 @@ export default function CareersLayout({
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
-                "item": "https://techfieldsolution.com"
+                "item": "https://www.techfieldsolution.com"
             },
             {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Careers",
-                "item": "https://techfieldsolution.com/careers"
+                "item": "https://www.techfieldsolution.com/careers"
             }
         ]
     };

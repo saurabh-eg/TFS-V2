@@ -2864,7 +2864,7 @@ async function getBlogMetadata(slug: string): Promise<Metadata> {
     title: { absolute: seoTitle },
     description,
     alternates: {
-      canonical: `https://techfieldsolution.com/blog/${post.slug}`,
+      canonical: `https://www.techfieldsolution.com/blog/${post.slug}`,
     },
     keywords: post.tags,
     authors: [{ name: post.author }],
@@ -2983,7 +2983,7 @@ export default async function BlogPostPage({
     "@type": "BlogPosting",
     "headline": post.title,
     "description": post.excerpt,
-    "image": post.image.startsWith("http") ? post.image : `https://techfieldsolution.com${post.image}`,
+    "image": post.image.startsWith("http") ? post.image : `https://www.techfieldsolution.com${post.image}`,
     "datePublished": isoDate,
     "dateModified": isoDate,
     "author": {
@@ -2995,12 +2995,12 @@ export default async function BlogPostPage({
       "name": "Tech Field Solution",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://techfieldsolution.com/favicon-32x32.png"
+        "url": "https://www.techfieldsolution.com/favicon-32x32.png"
       }
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://techfieldsolution.com/blog/${slug}`
+      "@id": `https://www.techfieldsolution.com/blog/${slug}`
     }
   };
 
@@ -3025,19 +3025,19 @@ export default async function BlogPostPage({
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://techfieldsolution.com"
+        "item": "https://www.techfieldsolution.com"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Blog",
-        "item": "https://techfieldsolution.com/blog"
+        "item": "https://www.techfieldsolution.com/blog"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": post.title,
-        "item": `https://techfieldsolution.com/blog/${slug}`
+        "item": `https://www.techfieldsolution.com/blog/${slug}`
       }
     ]
   };

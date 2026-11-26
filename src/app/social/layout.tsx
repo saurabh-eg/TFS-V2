@@ -5,13 +5,13 @@ export const metadata: Metadata = {
   description:
     "Follow Tech Field Solution for software development insights, company updates, tutorials, and project news.",
   alternates: {
-    canonical: "https://techfieldsolution.com/social",
+    canonical: "https://www.techfieldsolution.com/social",
   },
   openGraph: {
     title: "Social Media | Tech Field Solution",
     description:
       "Follow Tech Field Solution for software development insights, tutorials, company updates, and project news.",
-    url: "https://techfieldsolution.com/social",
+    url: "https://www.techfieldsolution.com/social",
     type: "website",
   },
 };

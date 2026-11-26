@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     title: "Terms and Conditions",
     description: "Read the terms and conditions governing the use of Tech Field Solution services.",
     alternates: {
-        canonical: "https://techfieldsolution.com/terms-and-conditions",
+        canonical: "https://www.techfieldsolution.com/terms-and-conditions",
     },
 };
 

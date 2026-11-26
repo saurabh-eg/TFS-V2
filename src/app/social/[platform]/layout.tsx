@@ -31,12 +31,12 @@ export async function generateMetadata({
     title,
     description,
     alternates: {
-      canonical: `https://techfieldsolution.com/social/${platform}`,
+      canonical: `https://www.techfieldsolution.com/social/${platform}`,
     },
     openGraph: {
       title,
       description,
-      url: `https://techfieldsolution.com/social/${platform}`,
+      url: `https://www.techfieldsolution.com/social/${platform}`,
       type: "profile",
     },
   };
