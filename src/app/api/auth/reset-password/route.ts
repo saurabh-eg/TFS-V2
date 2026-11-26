@@ -3,7 +3,8 @@ import { connectDB } from "@/lib/db/connect";
 import { User } from "@/lib/db/models";
 import { resetPasswordSchema } from "@/lib/validations";
 import { sendError, sendSuccess, sendValidationError } from "@/lib/api/http";
-import { getTokenPair, verifyAuthToken, buildUserResponse } from "@/lib/api/auth";
+import { getTokenPair, buildUserResponse } from "@/lib/api/auth";
+import { hashResetToken } from "@/lib/api/password-reset";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -14,19 +15,25 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const payload = resetPasswordSchema.parse(body);
 
-    const tokenPayload = verifyAuthToken(payload.token, "refresh");
+    // Claim the token atomically: it matches only once, before it expires,
+    // and is cleared in the same step so it cannot be reused.
+    const claimed = await User.findOneAndUpdate(
+      {
+        passwordResetTokenHash: hashResetToken(payload.token),
+        passwordResetExpires: { $gt: new Date() },
+        isActive: true,
+      },
+      { $set: { passwordResetTokenHash: null, passwordResetExpires: null } },
+      { new: true }
+    );
 
-    if (!tokenPayload) {
-      return sendError("Invalid or expired reset token", 401);
+    if (!claimed) {
+      return sendError("Invalid or expired reset link. Please request a new one.", 400);
     }
 
-    const user = await User.findOne({
-      email: tokenPayload.email,
-      _id: tokenPayload.sub,
-    }).select("+password");
-
+    const user = await User.findById(claimed._id).select("+password");
     if (!user) {
-      return sendError("User not found", 404);
+      return sendError("Invalid or expired reset link. Please request a new one.", 400);
     }
 
     user.password = payload.password;

@@ -18,6 +18,8 @@ export interface IUser extends Document {
   image: string;
   lastLogin: Date | null;
   isActive: boolean;
+  passwordResetTokenHash?: string | null;
+  passwordResetExpires?: Date | null;
   createdAt: Date;
   updatedAt: Date;
   comparePassword(candidatePassword: string): Promise<boolean>;
@@ -68,6 +70,17 @@ const UserSchema = new Schema<IUser>(
       type: Boolean,
       default: true,
     },
+    // Password reset: only the SHA-256 hash of the emailed token is stored.
+    passwordResetTokenHash: {
+      type: String,
+      default: null,
+      select: false,
+    },
+    passwordResetExpires: {
+      type: Date,
+      default: null,
+      select: false,
+    },
   },
   {
     timestamps: true,
@@ -76,6 +89,7 @@ const UserSchema = new Schema<IUser>(
 
 // Indexes
 UserSchema.index({ role: 1, isActive: 1 });
+UserSchema.index({ passwordResetTokenHash: 1 }, { sparse: true });
 
 // Hash password before saving
 UserSchema.pre("save", async function () {

@@ -30,10 +30,6 @@ export default function ForgotPasswordPage() {
                 throw new Error(result?.message || "Failed to send reset link");
             }
 
-            if (result?.data?.resetLink && process.env.NODE_ENV === "development") {
-                setMessage(`Dev reset link: ${result.data.resetLink}`);
-            }
-
             setIsSubmitted(true);
         } catch (error) {
             setMessage(error instanceof Error ? error.message : "Failed to send reset link");
