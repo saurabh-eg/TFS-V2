@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { Sidebar } from "@/components/admin/Sidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
+import { adminFetch } from "@/lib/admin/client";
 
 export function AdminLayoutClient({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -13,14 +14,25 @@ export function AdminLayoutClient({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const token = localStorage.getItem("accessToken");
-    if (!token) {
-      const next = pathname ? `?next=${encodeURIComponent(pathname)}` : "";
-      router.replace(`/login${next}`);
-      return;
-    }
-
-    queueMicrotask(() => setReady(true));
+    let active = true;
+    // The session is an httpOnly cookie, so ask the server whether it is valid
+    // (adminFetch renews an expired access token once before giving up).
+    adminFetch("/api/auth/me")
+      .then((res) => {
+        if (!active) return;
+        if (res.ok) {
+          setReady(true);
+        } else {
+          const next = pathname ? `?next=${encodeURIComponent(pathname)}` : "";
+          router.replace(`/login${next}`);
+        }
+      })
+      .catch(() => {
+        if (active) router.replace("/login");
+      });
+    return () => {
+      active = false;
+    };
   }, [pathname, router]);
 
   if (!ready) {

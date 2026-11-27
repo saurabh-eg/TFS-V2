@@ -1,98 +1,50 @@
-export function getAdminAuthToken() {
-  if (typeof window === "undefined") {
-    return null;
-  }
+/**
+ * Admin API helpers for the browser.
+ *
+ * The session lives in httpOnly cookies set by /api/auth/login, so page
+ * scripts never see or store a token. Same-origin fetches send the cookies
+ * automatically; adminFetch also renews an expired session once and retries.
+ */
 
-  return window.localStorage.getItem("accessToken");
+// Tokens used to be kept in localStorage; remove any left behind by older versions.
+if (typeof window !== "undefined") {
+  try {
+    window.localStorage.removeItem("accessToken");
+    window.localStorage.removeItem("refreshToken");
+  } catch {
+    // storage unavailable: nothing to clean up
+  }
 }
 
+/** Kept for existing callers; auth now rides on cookies, so this only passes headers through. */
 export function getAdminAuthHeaders(extraHeaders: HeadersInit = {}) {
-  const token = getAdminAuthToken();
-  const headers = new Headers(extraHeaders);
-
-  if (token) {
-    headers.set("Authorization", `Bearer ${token}`);
-  }
-
-  return headers;
+  return new Headers(extraHeaders);
 }
 
-function getAdminRefreshToken() {
-  if (typeof window === "undefined") {
-    return null;
+let refreshing: Promise<boolean> | null = null;
+
+/** Renews the session from the refresh cookie. Concurrent callers share one request. */
+export function refreshAdminSession(): Promise<boolean> {
+  if (!refreshing) {
+    refreshing = fetch("/api/auth/refresh", { method: "POST", credentials: "same-origin" })
+      .then((res) => res.ok)
+      .catch(() => false)
+      .finally(() => {
+        refreshing = null;
+      });
   }
-
-  return window.localStorage.getItem("refreshToken");
-}
-
-function setAdminTokens(accessToken: string, refreshToken: string) {
-  if (typeof window === "undefined") {
-    return;
-  }
-
-  window.localStorage.setItem("accessToken", accessToken);
-  window.localStorage.setItem("refreshToken", refreshToken);
-}
-
-function clearAdminTokens() {
-  if (typeof window === "undefined") {
-    return;
-  }
-
-  window.localStorage.removeItem("accessToken");
-  window.localStorage.removeItem("refreshToken");
-}
-
-async function refreshAdminAccessToken() {
-  const refreshToken = getAdminRefreshToken();
-
-  if (!refreshToken) {
-    return false;
-  }
-
-  const response = await fetch("/api/auth/refresh", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ refreshToken }),
-  });
-
-  if (!response.ok) {
-    clearAdminTokens();
-    return false;
-  }
-
-  const payload = await response.json().catch(() => null);
-
-  if (!payload?.success || !payload?.data?.accessToken || !payload?.data?.refreshToken) {
-    clearAdminTokens();
-    return false;
-  }
-
-  setAdminTokens(payload.data.accessToken, payload.data.refreshToken);
-  return true;
+  return refreshing;
 }
 
 export async function adminFetch(input: RequestInfo | URL, init: RequestInit = {}) {
-  const headers = getAdminAuthHeaders(init.headers);
-  const response = await fetch(input, {
-    ...init,
-    headers,
-  });
+  const request = () => fetch(input, { ...init, credentials: "same-origin" });
+  const response = await request();
+  if (response.status !== 401) return response;
 
-  if (response.status !== 401) {
-    return response;
-  }
+  const refreshed = await refreshAdminSession();
+  return refreshed ? request() : response;
+}
 
-  const refreshed = await refreshAdminAccessToken();
-
-  if (!refreshed) {
-    return response;
-  }
-
-  return fetch(input, {
-    ...init,
-    headers: getAdminAuthHeaders(init.headers),
-  });
+export async function adminLogout() {
+  await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => null);
 }

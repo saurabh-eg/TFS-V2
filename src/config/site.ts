@@ -120,7 +120,6 @@ export const siteConfig = {
     legal: [
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms of Service", href: "/terms-and-conditions" },
-      { label: "Login", href: "/login" },
     ],
   },
 } as const;

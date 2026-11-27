@@ -29,8 +29,8 @@ if (!JWT_SECRET) {
   );
 }
 
-const ACCESS_TOKEN_TTL_SECONDS  = 60 * 60 * 2;       // 2 hours
-const REFRESH_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 14; // 14 days
+export const ACCESS_TOKEN_TTL_SECONDS  = 60 * 60 * 2;       // 2 hours
+export const REFRESH_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 14; // 14 days
 
 // ---------------------------------------------------------------------------
 // Base64Url helpers
@@ -113,6 +113,12 @@ export function verifyAuthToken(token: string, expectedType?: TokenType): AuthTo
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
+/** Access token from the admin session cookie, or an Authorization: Bearer header (API clients). */
+export function getRequestAccessToken(request: NextRequest) {
+  // "tfs_admin_at" = ACCESS_COOKIE in ./auth-cookies (kept literal here to avoid an import cycle)
+  return request.cookies.get("tfs_admin_at")?.value || getBearerToken(request);
+}
+
 export function getBearerToken(request: NextRequest) {
   const authorization = request.headers.get("authorization");
   if (!authorization) return null;

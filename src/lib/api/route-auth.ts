@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
-import { User } from "@/lib/db/models";
-import { getBearerToken, verifyAuthToken } from "./auth";
+import { connectDB } from "@/lib/db/connect";
+import { RevokedToken, User } from "@/lib/db/models";
+import { getRequestAccessToken, verifyAuthToken } from "./auth";
 
 export interface RouteAuthResult {
   ok: boolean;
@@ -14,7 +15,7 @@ export async function requireAuth(
   request: NextRequest,
   roles?: Array<"super_admin" | "admin" | "editor">
 ): Promise<RouteAuthResult> {
-  const token = getBearerToken(request);
+  const token = getRequestAccessToken(request);
 
   if (!token) {
     return { ok: false, status: 401, message: "Unauthorized" };
@@ -27,6 +28,19 @@ export async function requireAuth(
   }
 
   if (roles && roles.length > 0 && !roles.includes(payload.role)) {
+    return { ok: false, status: 403, message: "Forbidden" };
+  }
+
+  // A logged-out token (revoked jti) or a disabled account no longer has access.
+  await connectDB();
+  const [revoked, user] = await Promise.all([
+    RevokedToken.exists({ jti: payload.jti }),
+    User.findById(payload.sub).select("isActive role").lean(),
+  ]);
+  if (revoked || !user || !user.isActive) {
+    return { ok: false, status: 401, message: "Session ended. Please log in again." };
+  }
+  if (roles && roles.length > 0 && !roles.includes(user.role)) {
     return { ok: false, status: 403, message: "Forbidden" };
   }
 

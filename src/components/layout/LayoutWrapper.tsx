@@ -5,7 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
 // Routes that should NOT show header/footer
-const authRoutes = ["/login", "/signup", "/forgot-password", "/reset-password"];
+const authRoutes = ["/login", "/forgot-password", "/reset-password"];
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();

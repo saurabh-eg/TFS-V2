@@ -1,10 +1,10 @@
 import { NextRequest } from "next/server";
 import { sendError, sendSuccess } from "@/lib/api/http";
-import { getBearerToken, verifyAuthToken } from "@/lib/api/auth";
+import { getRequestAccessToken, verifyAuthToken } from "@/lib/api/auth";
 import { loadCurrentUser } from "@/lib/api/route-auth";
 
 export async function GET(request: NextRequest) {
-  const token = getBearerToken(request);
+  const token = getRequestAccessToken(request);
 
   if (!token) {
     return sendError("Unauthorized", 401);

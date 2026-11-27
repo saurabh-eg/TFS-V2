@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { setAuthCookies } from "@/lib/api/auth-cookies";
 import { connectDB } from "@/lib/db/connect";
 import { User } from "@/lib/db/models";
 import { loginSchema } from "@/lib/validations";
@@ -130,13 +131,8 @@ export async function POST(request: NextRequest) {
       image: user.image,
     });
 
-    return sendSuccess(
-      {
-        user: buildUserResponse(user),
-        ...tokens,
-      },
-      "Login successful"
-    );
+    // Tokens travel only in httpOnly cookies; the page never sees them.
+    return setAuthCookies(sendSuccess({ user: buildUserResponse(user) }, "Login successful"), tokens);
   } catch (error) {
     return sendValidationError(error);
   }

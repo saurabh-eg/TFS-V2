@@ -351,13 +351,6 @@ function MobileMenu({ isOpen, pathname, onClose }: MobileMenuProps) {
                   <span>Get Started</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
-                <Link
-                  href="/login"
-                  className="flex items-center justify-center gap-2 w-full py-3 border border-white/20 text-white font-medium rounded-xl hover:bg-white/5 transition-colors"
-                  onClick={onClose}
-                >
-                  <span>Login</span>
-                </Link>
               </motion.div>
 
               {/* Contact Info */}

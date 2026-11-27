@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
   // Redirects for production URL parity
   async redirects() {
     return [
+      // Placeholder signup page removed (admin accounts are invite-only)
+      { source: "/signup", destination: "/", permanent: true },
       // Portfolio to Projects redirect
       {
         source: "/portfolio",
