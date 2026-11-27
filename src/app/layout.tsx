@@ -62,9 +62,8 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/site.webmanifest",
-  alternates: {
-    canonical: siteConfig.url,
-  },
+  // No site-wide canonical: each page sets its own (a root canonical made every
+  // page without one, including the 404 page, point at the homepage).
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
     yandex: process.env.NEXT_PUBLIC_YANDEX_SITE_VERIFICATION || "",
@@ -96,142 +95,70 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Define schemas
-  const orgSchema = {
+  // One business entity for the whole site (replaces four overlapping
+  // Organization / ProfessionalService / LocalBusiness / WebSite blocks and the
+  // SearchAction for a site search that does not exist).
+  const siteSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": `${siteConfig.url}/#organization`,
-    "name": siteConfig.name,
-    "url": siteConfig.url,
-    "logo": {
-      "@type": "ImageObject",
-      "url": `${siteConfig.url}/favicon-32x32.png`,
-      "width": 32,
-      "height": 32
-    },
-    "sameAs": [
-      siteConfig.social.twitter,
-      siteConfig.social.linkedin,
-      siteConfig.social.github,
-      siteConfig.social.facebook,
-      siteConfig.social.instagram,
-      siteConfig.social.youtube
-    ],
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": siteConfig.contact.phone,
-      "contactType": "sales",
-      "email": siteConfig.contact.email,
-      "areaServed": "Worldwide"
-    }
-  };
-
-  const businessSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": `${siteConfig.url}/#service`,
-    "name": siteConfig.name,
-    "image": `${siteConfig.url}/images/og/og-default.jpg`,
-    "url": siteConfig.url,
-    "telephone": siteConfig.contact.phone,
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Techno city, Garia",
-      "addressLocality": "Kolkata",
-      "addressRegion": "West Bengal",
-      "postalCode": "700152",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 22.4649,
-      "longitude": 88.3844
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday"
-      ],
-      "opens": "09:00",
-      "closes": "18:00"
-    }
-  };
-
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": `${siteConfig.url}/#website`,
-    "url": siteConfig.url,
-    "name": siteConfig.name,
-    "description": "Global software development company specialising in web development, mobile apps, AI/ML, cloud solutions, and digital transformation.",
-    "publisher": {
-      "@id": `${siteConfig.url}/#organization`
-    },
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": `${siteConfig.url}/blog?q={search_term_string}`
+    "@graph": [
+      {
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": `${siteConfig.url}/#organization`,
+        name: siteConfig.name,
+        url: siteConfig.url,
+        logo: {
+          "@type": "ImageObject",
+          url: `${siteConfig.url}/images/logo/logo-orange-transparent.png`,
+          width: 875,
+          height: 509,
+        },
+        image: `${siteConfig.url}/images/og/og-default.jpg`,
+        description:
+          "Custom software, web and mobile app development, AI development, cloud and DevOps, SEO and digital marketing for startups and businesses worldwide.",
+        email: siteConfig.contact.email,
+        telephone: siteConfig.contact.phone,
+        foundingDate: String(siteConfig.business.foundedYear),
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Techno City, Garia",
+          addressLocality: "Kolkata",
+          addressRegion: "West Bengal",
+          postalCode: "700152",
+          addressCountry: "IN",
+        },
+        geo: { "@type": "GeoCoordinates", latitude: 22.4649, longitude: 88.3844 },
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:00",
+          closes: "18:00",
+        },
+        areaServed: "Worldwide",
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: siteConfig.contact.email,
+          telephone: siteConfig.contact.phone,
+          areaServed: "Worldwide",
+          availableLanguage: ["English"],
+        },
+        sameAs: [
+          siteConfig.social.linkedin,
+          siteConfig.social.twitter,
+          siteConfig.social.github,
+          siteConfig.social.facebook,
+          siteConfig.social.instagram,
+          siteConfig.social.youtube,
+        ],
       },
-      "query-input": "required name=search_term_string"
-    }
-  };
-
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `${siteConfig.url}/#localbusiness`,
-    "name": siteConfig.name,
-    "description": "Software company in Kolkata, India offering custom web development, mobile app development, AI/ML solutions, and digital transformation services.",
-    "url": siteConfig.url,
-    "telephone": siteConfig.contact.phone,
-    "email": siteConfig.contact.email,
-    "image": `${siteConfig.url}/images/og/og-default.jpg`,
-    "priceRange": "$$",
-    "currenciesAccepted": "INR, USD",
-    "paymentAccepted": "Bank Transfer, UPI",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Techno city, Garia",
-      "addressLocality": "Kolkata",
-      "addressRegion": "West Bengal",
-      "postalCode": "700152",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 22.4649,
-      "longitude": 88.3844
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": "09:00",
-      "closes": "18:00"
-    },
-    "sameAs": [
-      siteConfig.social.linkedin,
-      siteConfig.social.facebook,
-      siteConfig.social.instagram,
-      siteConfig.social.twitter,
-      siteConfig.social.youtube
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        url: siteConfig.url,
+        name: siteConfig.name,
+        publisher: { "@id": `${siteConfig.url}/#organization` },
+      },
     ],
-    "foundingDate": "2024",
-    "areaServed": [
-      { "@type": "City", "name": "Kolkata" },
-      { "@type": "State", "name": "West Bengal" },
-      { "@type": "Country", "name": "India" }
-    ],
-    "serviceArea": {
-      "@type": "GeoCircle",
-      "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 22.4649, "longitude": 88.3844 },
-      "geoRadius": "50000"
-    }
   };
 
   const GA_ID = "G-MGTT8X8LFX";
@@ -252,22 +179,10 @@ export default function RootLayout({
             gtag('config', '${GA_ID}');
           `}
         </Script>
-        {/* Inject JSON-LD structured data */}
+        {/* Site-wide structured data */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
         />
         <LenisProvider>
           <LayoutWrapper>{children}</LayoutWrapper>

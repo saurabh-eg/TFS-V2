@@ -3,72 +3,42 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import {
-  CheckCircle2,
-  ArrowRight,
-  ArrowLeft,
-  Plus,
-  Minus,
-  Code2,
-  Smartphone,
-  Brain,
-  Cloud,
-  Palette,
-  Shield
-} from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { CheckCircle2, ArrowRight, ArrowLeft, Plus, Minus } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import type { Service } from "@/content/services";
 
 // ===========================================
 // Types
 // ===========================================
 
-interface ServiceFeature {
-  title: string;
-  description: string;
-}
+type ServiceData = Service;
+type ServiceFeature = Service["features"][number];
+type ProcessStep = Service["process"][number];
+type FAQ = Service["faqs"][number];
 
-interface ProcessStep {
-  step: string;
-  title: string;
-  description: string;
-}
-
-interface FAQ {
-  question: string;
-  answer: string;
-}
-
-interface ServiceData {
+/** A case study card for this service (built on the server from content/projects). */
+export interface ServiceCaseStudy {
   slug: string;
   title: string;
-  subtitle: string;
-  description: string;
-  heroImage: string;
-  features: ServiceFeature[];
-  technologies: string[];
-  process: ProcessStep[];
-  faqs: FAQ[];
+  shortDescription: string;
+  coverImage: string;
+}
+
+/** A related service link (built on the server). */
+export interface RelatedService {
+  slug: string;
+  title: string;
+  shortDescription: string;
 }
 
 interface ServiceDetailClientProps {
   service: ServiceData;
+  caseStudies: ServiceCaseStudy[];
+  related: RelatedService[];
 }
-
-// ===========================================
-// Icon Map
-// ===========================================
-
-const iconMap: Record<string, typeof Code2> = {
-  "web-development": Code2,
-  "mobile-development": Smartphone,
-  "ai-machine-learning": Brain,
-  "cloud-solutions": Cloud,
-  "ui-ux-design": Palette,
-  "cybersecurity": Shield,
-};
 
 // ===========================================
 // Animation Hook
@@ -145,10 +115,10 @@ function ServiceHero({ service }: { service: ServiceData }) {
           className="flex flex-wrap gap-4"
         >
           <AnimatedButton href="/contact" size="md">
-            Get Started
+            Get a Fixed Quote
           </AnimatedButton>
           <AnimatedButton href="#process" size="md" variant="outline">
-            Our Process
+            How We Work
           </AnimatedButton>
         </motion.div>
       </div>
@@ -160,7 +130,7 @@ function ServiceHero({ service }: { service: ServiceData }) {
 // Features Section
 // ===========================================
 
-function FeaturesSection({ features }: { features: ServiceFeature[] }) {
+function FeaturesSection({ features, heading }: { features: ServiceFeature[]; heading: string }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
 
   return (
@@ -173,8 +143,8 @@ function FeaturesSection({ features }: { features: ServiceFeature[] }) {
         <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
           What We Offer
         </span>
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
-          Key <span className="text-accent">Features</span>
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground max-w-4xl mx-auto">
+          {heading}
         </h2>
       </motion.div>
 
@@ -228,7 +198,7 @@ function FeatureCard({ feature, index }: { feature: ServiceFeature; index: numbe
 // Technologies Section
 // ===========================================
 
-function TechnologiesSection({ technologies }: { technologies: string[] }) {
+function TechnologiesSection({ technologies, heading }: { technologies: string[]; heading: string }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
 
   return (
@@ -239,10 +209,10 @@ function TechnologiesSection({ technologies }: { technologies: string[] }) {
         className="text-center"
       >
         <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-          Technologies We Use
+          Tools and Technology
         </span>
         <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-10">
-          Built With Modern <span className="text-gold">Tech Stack</span>
+          {heading}
         </h2>
 
         <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
@@ -336,7 +306,7 @@ function ProcessCard({ step, index }: { step: ProcessStep; index: number }) {
 // FAQ Section
 // ===========================================
 
-function FAQSection({ faqs }: { faqs: FAQ[] }) {
+function FAQSection({ faqs, title }: { faqs: FAQ[]; title: string }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -356,7 +326,7 @@ function FAQSection({ faqs }: { faqs: FAQ[] }) {
             Common Questions
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
-            Frequently Asked <span className="text-gold">Questions</span>
+            {title} <span className="text-gold">FAQs</span>
           </h2>
         </div>
 
@@ -448,24 +418,21 @@ function FAQItem({
         </span>
       </button>
 
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{
-              height: { duration: prefersReducedMotion ? 0.1 : 0.3, ease: [0.16, 1, 0.3, 1] },
-              opacity: { duration: prefersReducedMotion ? 0.1 : 0.2 },
-            }}
-            className="overflow-hidden"
-          >
-            <p className="pt-4 text-muted-foreground text-sm md:text-base leading-relaxed">
-              {faq.answer}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Always in the HTML (collapsed when closed): the answers are also in FAQ structured data */}
+      <motion.div
+        initial={false}
+        animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+        transition={{
+          height: { duration: prefersReducedMotion ? 0.1 : 0.3, ease: [0.16, 1, 0.3, 1] },
+          opacity: { duration: prefersReducedMotion ? 0.1 : 0.2 },
+        }}
+        className="overflow-hidden"
+        aria-hidden={!isOpen}
+      >
+        <p className="pt-4 text-muted-foreground text-sm md:text-base leading-relaxed">
+          {faq.answer}
+        </p>
+      </motion.div>
     </motion.div>
   );
 }
@@ -489,15 +456,15 @@ function ServiceCTA({ title }: { title: string }) {
             Ready to Get Started with <span className="text-gold">{title}</span>?
           </h2>
           <p className="text-white/60 text-lg max-w-2xl mx-auto mb-10">
-            Let&apos;s discuss how we can help transform your business with our expertise.
-            Schedule a free consultation today.
+            Tell us what you need. After a free call we send a fixed quote, so you know the
+            scope, timeline and price before any work starts.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <AnimatedButton href="/contact" size="md">
-              Start a Project
+              Get a Fixed Quote
             </AnimatedButton>
             <AnimatedButton href="/projects" size="md" variant="outline">
-              View Related Projects
+              See Our Work
             </AnimatedButton>
           </div>
         </div>
@@ -510,15 +477,145 @@ function ServiceCTA({ title }: { title: string }) {
 // Main Component
 // ===========================================
 
-export default function ServiceDetailClient({ service }: ServiceDetailClientProps) {
+export default function ServiceDetailClient({ service, caseStudies, related }: ServiceDetailClientProps) {
   return (
     <main>
       <ServiceHero service={service} />
-      <FeaturesSection features={service.features} />
-      <TechnologiesSection technologies={service.technologies} />
+      <WhoForSection text={service.whoFor} title={service.title} />
+      <FeaturesSection features={service.features} heading={service.featuresHeading} />
+      <TechnologiesSection technologies={service.technologies} heading={service.techHeading} />
       <ProcessSection process={service.process} />
-      <FAQSection faqs={service.faqs} />
+      <EngagementSection models={service.engagement} />
+      <CaseStudiesSection items={caseStudies} />
+      <FAQSection faqs={service.faqs} title={service.title} />
+      <RelatedServicesSection items={related} />
       <ServiceCTA title={service.title} />
     </main>
+  );
+}
+
+// ===========================================
+// Who It Is For
+// ===========================================
+
+function WhoForSection({ text, title }: { text: string; title: string }) {
+  return (
+    <Section background="secondary" spacing="md">
+      <div className="max-w-4xl mx-auto text-center">
+        <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
+          Who It Is For
+        </span>
+        <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-6">
+          Who our {title} service is for
+        </h2>
+        <p className="text-white/70 text-lg leading-relaxed">{text}</p>
+      </div>
+    </Section>
+  );
+}
+
+// ===========================================
+// Engagement Models (no prices by design: every project gets a fixed quote)
+// ===========================================
+
+function EngagementSection({ models }: { models: ServiceData["engagement"] }) {
+  if (models.length === 0) return null;
+  const cols = models.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
+  return (
+    <Section background="default" spacing="md">
+      <div className="text-center mb-10">
+        <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
+          Ways to Work With Us
+        </span>
+        <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">
+          Engagement models
+        </h2>
+      </div>
+      <div className={`grid grid-cols-1 gap-6 ${cols} max-w-5xl mx-auto`}>
+        {models.map((m) => (
+          <div key={m.name} className="rounded-2xl border border-white/10 bg-card-dark/40 p-6">
+            <h3 className="text-lg font-heading font-semibold text-white mb-2">{m.name}</h3>
+            <p className="text-white/60 leading-relaxed">{m.description}</p>
+          </div>
+        ))}
+      </div>
+      <p className="text-center text-white/50 text-sm mt-8">
+        Every project starts with a free call and a fixed quote.
+      </p>
+    </Section>
+  );
+}
+
+// ===========================================
+// Case Studies
+// ===========================================
+
+function CaseStudiesSection({ items }: { items: ServiceCaseStudy[] }) {
+  if (items.length === 0) return null;
+  return (
+    <Section background="secondary" spacing="lg">
+      <div className="text-center mb-10">
+        <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
+          Our Work
+        </span>
+        <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground">
+          Related case studies
+        </h2>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {items.map((p) => (
+          <Link
+            key={p.slug}
+            href={`/projects/${p.slug}`}
+            className="group rounded-2xl overflow-hidden border border-white/10 bg-card-dark/40 hover:border-gold/40 transition-colors"
+          >
+            <div className="relative aspect-video overflow-hidden">
+              <Image
+                src={p.coverImage}
+                alt={p.title}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="p-6">
+              <h3 className="text-lg font-heading font-semibold text-white group-hover:text-gold transition-colors mb-2">
+                {p.title}
+              </h3>
+              <p className="text-white/60 text-sm leading-relaxed line-clamp-3">{p.shortDescription}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+// ===========================================
+// Related Services
+// ===========================================
+
+function RelatedServicesSection({ items }: { items: RelatedService[] }) {
+  if (items.length === 0) return null;
+  return (
+    <Section background="default" spacing="md">
+      <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground text-center mb-8">
+        Related services
+      </h2>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        {items.map((r) => (
+          <Link
+            key={r.slug}
+            href={`/services/${r.slug}`}
+            className="group rounded-2xl border border-white/10 p-6 hover:border-gold/40 transition-colors"
+          >
+            <h3 className="text-lg font-heading font-semibold text-white group-hover:text-gold transition-colors mb-2 flex items-center gap-2">
+              {r.title} <ArrowRight className="w-4 h-4" />
+            </h3>
+            <p className="text-white/60 text-sm leading-relaxed">{r.shortDescription}</p>
+          </Link>
+        ))}
+      </div>
+    </Section>
   );
 }

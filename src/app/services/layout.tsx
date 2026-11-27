@@ -1,29 +1,13 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Our Services - Web Development, Mobile Apps, AI & Cloud Solutions",
+  title: { absolute: "Software Development & Digital Marketing Services | Tech Field Solution" },
   description:
-    "Explore Tech Field Solution's IT services: Web Development, Mobile Apps, AI & Machine Learning, Cloud Solutions, UI/UX Design, Cybersecurity, SEO & Digital Marketing in Kolkata, India.",
-  keywords: [
-    "web development services kolkata",
-    "mobile app development india",
-    "AI solutions company",
-    "machine learning services",
-    "cloud solutions india",
-    "UI UX design services",
-    "cybersecurity services india",
-    "SEO services kolkata",
-    "digital marketing india",
-    "software development services",
-    "IT consulting kolkata",
-    "custom software development",
-    "Next.js development",
-    "React development company"
-  ],
+    "Web and mobile app development, UI/UX design, AI development, cloud & DevOps, SEO, social media marketing, Google & Meta ads, domain setup and DLT registration.",
   openGraph: {
     title: "Our Services | Tech Field Solution",
     description:
-      "Web Development, Mobile Apps, AI, Cloud Solutions, UI/UX Design, Cybersecurity & Digital Marketing services in Kolkata.",
+      "Build: web, mobile, UI/UX, AI and cloud. Grow: SEO, social media, Google & Meta ads, domains and DLT registration.",
     url: "https://www.techfieldsolution.com/services",
     type: "website",
     images: ["/images/og/og-default.jpg"],
@@ -31,7 +15,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Our Services | Tech Field Solution",
-    description: "Web Development, Mobile Apps, AI, Cloud & more from Tech Field Solution.",
+    description: "Web and app development, AI, cloud, SEO, social media and ads from Tech Field Solution.",
   },
   alternates: {
     canonical: "https://www.techfieldsolution.com/services",

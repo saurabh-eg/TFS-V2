@@ -5,7 +5,7 @@ export interface FAQ { question: string; answer: string }
 export const faqs: FAQ[] = [
   {
     "question": "What services does Tech Field Solution offer?",
-    "answer": "We offer a comprehensive range of digital services including custom software development, web and mobile application development, UI/UX design, cloud solutions, cybersecurity consulting, and ongoing technical support. Our team specializes in creating tailored solutions that align with your business goals."
+    "answer": "We build and grow digital products. On the build side: custom web and mobile app development, UI/UX design, AI development, and cloud and DevOps. On the growth side: SEO, social media marketing, Google and Meta ads, domain and business email setup, and DLT registration for business SMS in India."
   },
   {
     "question": "How long does a typical project take to complete?",

@@ -94,14 +94,15 @@ const contactInfo = [
 const serviceOptions = [
   { value: "", label: "Select a service" },
   { value: "web-development", label: "Web Development" },
-  { value: "mobile-development", label: "Mobile App Development" },
-  { value: "ai-machine-learning", label: "AI & Machine Learning" },
-  { value: "cloud-solutions", label: "Cloud Solutions" },
+  { value: "mobile-app-development", label: "Mobile App Development" },
   { value: "ui-ux-design", label: "UI/UX Design" },
-  { value: "cybersecurity", label: "Cybersecurity" },
-  { value: "seo-digital-marketing", label: "SEO & Digital Marketing" },
-  { value: "data-analytics", label: "Data Analytics" },
-  { value: "it-consulting", label: "IT Consulting" },
+  { value: "ai-development", label: "AI Development" },
+  { value: "cloud-devops", label: "Cloud & DevOps" },
+  { value: "seo", label: "SEO Services" },
+  { value: "social-media-marketing", label: "Social Media Marketing" },
+  { value: "google-meta-ads", label: "Google & Meta Ads" },
+  { value: "domain-hosting-email", label: "Domain, Hosting & Email" },
+  { value: "dlt-registration", label: "DLT Registration" },
   { value: "other", label: "Other" },
 ];
 

@@ -40,9 +40,9 @@ export const siteConfig = {
   // SEO Defaults
   seo: {
     titleTemplate: "%s | Tech Field Solution",
-    defaultTitle: "Tech Field Solution | Global Software Development Company",
+    defaultTitle: "Custom Software & App Development Company | Tech Field Solution",
     defaultDescription:
-      "Tech Field Solution is a global software development company delivering custom web and mobile apps, AI solutions, cloud services, and digital transformation for businesses worldwide.",
+      "We build custom websites, mobile apps and AI solutions, and grow them with SEO and ads, for startups and businesses in the US, UK, Europe, the Gulf and India.",
     keywords: [
       "custom software development company",
       "global software development company",
@@ -78,13 +78,15 @@ export const siteConfig = {
       children: [
         { label: "All Services", href: "/services" },
         { label: "Web Development", href: "/services/web-development" },
-        { label: "Mobile Development", href: "/services/mobile-development" },
-        { label: "AI & Machine Learning", href: "/services/ai-machine-learning" },
-        { label: "Cloud Solutions", href: "/services/cloud-solutions" },
+        { label: "Mobile App Development", href: "/services/mobile-app-development" },
         { label: "UI/UX Design", href: "/services/ui-ux-design" },
-        { label: "Cybersecurity", href: "/services/cybersecurity" },
-        { label: "SEO & Digital Marketing", href: "/services/seo-digital-marketing" },
-        { label: "Data Analytics", href: "/services/data-analytics" },
+        { label: "AI Development", href: "/services/ai-development" },
+        { label: "Cloud & DevOps", href: "/services/cloud-devops" },
+        { label: "SEO Services", href: "/services/seo" },
+        { label: "Social Media Marketing", href: "/services/social-media-marketing" },
+        { label: "Google & Meta Ads", href: "/services/google-meta-ads" },
+        { label: "Domain, Hosting & Email", href: "/services/domain-hosting-email" },
+        { label: "DLT Registration", href: "/services/dlt-registration" },
       ]
     },
     {
@@ -103,13 +105,15 @@ export const siteConfig = {
   footerNav: {
     services: [
       { label: "Web Development", href: "/services/web-development" },
-      { label: "Mobile Development", href: "/services/mobile-development" },
-      { label: "AI & Machine Learning", href: "/services/ai-machine-learning" },
-      { label: "Cloud Solutions", href: "/services/cloud-solutions" },
+      { label: "Mobile App Development", href: "/services/mobile-app-development" },
       { label: "UI/UX Design", href: "/services/ui-ux-design" },
-      { label: "Cybersecurity", href: "/services/cybersecurity" },
-      { label: "SEO & Marketing", href: "/services/seo-digital-marketing" },
-      { label: "Data Analytics", href: "/services/data-analytics" },
+      { label: "AI Development", href: "/services/ai-development" },
+      { label: "Cloud & DevOps", href: "/services/cloud-devops" },
+      { label: "SEO Services", href: "/services/seo" },
+      { label: "Social Media Marketing", href: "/services/social-media-marketing" },
+      { label: "Google & Meta Ads", href: "/services/google-meta-ads" },
+      { label: "Domain, Hosting & Email", href: "/services/domain-hosting-email" },
+      { label: "DLT Registration", href: "/services/dlt-registration" },
     ],
     company: [
       { label: "About Us", href: "/about" },

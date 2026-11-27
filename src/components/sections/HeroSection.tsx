@@ -231,10 +231,13 @@ export function HeroSection() {
 
                 {/* Main Heading with clip-path reveal */}
                 <div className="mb-6 md:mb-8">
+                  <p className="text-gold text-sm md:text-base font-medium tracking-wider uppercase mb-4">
+                    Bridging Ideas to Digital Reality
+                  </p>
                   <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold text-foreground leading-[1.05] tracking-tight">
-                    Bridging Ideas to <br />
+                    Web, Mobile & AI Development <br />
                     <span className="text-accent">
-                      Digital Reality
+                      for Growing Businesses
                     </span>
                   </h1>
                 </div>
@@ -244,17 +247,18 @@ export function HeroSection() {
                   variants={itemVariants}
                   className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-lg mb-8 md:mb-10 leading-relaxed"
                 >
-                  Transform your business with cutting-edge technology solutions tailored
-                  to your unique needs, ensuring scalable growth and operational excellence.
+                  We design, build and grow websites, mobile apps and AI products for startups
+                  and businesses in the US, UK, Europe, the Gulf and India, from first idea to
+                  launch, SEO and ads.
                 </motion.p>
 
                 {/* CTA Button */}
                 <motion.div variants={itemVariants}>
                   <AnimatedButton
-                    href="/services"
+                    href="/contact"
                     size="md"
                   >
-                    Explore More
+                    Get a Fixed Quote
                   </AnimatedButton>
                 </motion.div>
               </motion.div>

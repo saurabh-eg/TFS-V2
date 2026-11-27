@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ServiceDetailClient from "./ServiceDetailClient";
+import ServiceDetailClient, { type RelatedService, type ServiceCaseStudy } from "./ServiceDetailClient";
 import { services, getService } from "@/content/services";
+import { getProject } from "@/lib/content/projects";
 import { siteConfig } from "@/config/site";
 
 // Service pages come from src/content/services.ts and are built as static HTML at deploy time.
@@ -17,13 +18,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!service) return { title: "Service Not Found" };
 
   return {
-    title: service.title,
-    description: service.description,
+    title: { absolute: service.seoTitle },
+    description: service.metaDescription,
     alternates: { canonical: `${siteConfig.url}/services/${service.slug}` },
     openGraph: {
-      title: `${service.title} | Tech Field Solution`,
-      description: service.description,
+      title: service.seoTitle,
+      description: service.metaDescription,
       type: "website",
+      url: `${siteConfig.url}/services/${service.slug}`,
     },
   };
 }
@@ -34,6 +36,16 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   if (!service) notFound();
 
   const url = `${siteConfig.url}/services/${service.slug}`;
+
+  const caseStudies: ServiceCaseStudy[] = service.projects
+    .map((slug) => getProject(slug))
+    .filter((p) => p !== undefined)
+    .map((p) => ({ slug: p.slug, title: p.title, shortDescription: p.shortDescription, coverImage: p.coverImage }));
+
+  const related: RelatedService[] = service.related
+    .map((slug) => getService(slug))
+    .filter((s) => s !== undefined)
+    .map((s) => ({ slug: s.slug, title: s.title, shortDescription: s.shortDescription }));
 
   // No aggregateRating/review markup: add it only when real, on-page reviews exist
   // (Google treats invented ratings as spam).
@@ -76,7 +88,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       {schemas.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
-      <ServiceDetailClient service={service} />
+      <ServiceDetailClient service={service} caseStudies={caseStudies} related={related} />
     </>
   );
 }

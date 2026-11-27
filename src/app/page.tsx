@@ -11,6 +11,13 @@ import { services } from "@/content/services";
 import { getAllProjects } from "@/lib/content/projects";
 import { getBlogCards } from "@/lib/content/cards";
 import { faqs } from "@/content/faqs";
+import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
+
+export const metadata: Metadata = {
+  // Title and description come from the root layout defaults (siteConfig.seo).
+  alternates: { canonical: siteConfig.url },
+};
 
 /**
  * Homepage — a server component, built as static HTML. Each section is a
