@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { stats } from "@/content/stats";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useInView } from "framer-motion";
@@ -9,28 +10,7 @@ import { useInView } from "framer-motion";
 // Stats Data
 // ===========================================
 
-const stats = [
-    {
-        value: 150,
-        suffix: "+",
-        label: "Projects Completed",
-    },
-    {
-        value: 98,
-        suffix: "%",
-        label: "Client Satisfaction",
-    },
-    {
-        value: 12,
-        suffix: "+",
-        label: "Years Experience",
-    },
-    {
-        value: 50,
-        suffix: "+",
-        label: "Team Members",
-    },
-];
+// Counter values live in src/content/stats.ts
 
 // ===========================================
 // Animated Counter Hook
@@ -132,46 +112,8 @@ function StatItem({ stat, index, prefersReducedMotion }: StatItemProps) {
 export function StatsSection() {
     const sectionRef = useRef<HTMLDivElement>(null);
     const prefersReducedMotion = useReducedMotion();
-    const [statsList, setStatsList] = useState(stats);
+    const statsList = stats;
 
-    useEffect(() => {
-        async function fetchStats() {
-            try {
-                const res = await fetch("/api/settings");
-                if (res.ok) {
-                    const payload = await res.json();
-                    if (payload.success && payload.data) {
-                        const data = payload.data;
-                        setStatsList([
-                            {
-                                value: Number(data.statsProjects ?? 150),
-                                suffix: "+",
-                                label: "Projects Completed",
-                            },
-                            {
-                                value: Number(data.statsSatisfaction ?? 98),
-                                suffix: "%",
-                                label: "Client Satisfaction",
-                            },
-                            {
-                                value: Number(data.statsExperience ?? 12),
-                                suffix: "+",
-                                label: "Years Experience",
-                            },
-                            {
-                                value: Number(data.statsTeam ?? 50),
-                                suffix: "+",
-                                label: "Team Members",
-                            },
-                        ]);
-                    }
-                }
-            } catch (err) {
-                console.error("Failed to fetch dynamic stats:", err);
-            }
-        }
-        void fetchStats();
-    }, []);
 
     // Parallax effect for background
     const { scrollYProgress } = useScroll({

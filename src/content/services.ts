@@ -1,0 +1,795 @@
+/**
+ * Service pages content. Edit here; each entry renders /services/<slug>,
+ * a card on /services and on the homepage, and a sitemap entry.
+ * Moved out of the database on 2026-11-27 (live titles and descriptions kept).
+ */
+
+export interface ServiceFeature { title: string; description: string }
+export interface ServiceStep { step: string; title: string; description: string }
+export interface ServiceFAQ { question: string; answer: string }
+
+export interface Service {
+  slug: string;
+  /** Display number on /services, e.g. "001" */
+  number: string;
+  title: string;
+  /** Hero headline on the service page (the H1) */
+  subtitle: string;
+  /** One line for homepage cards and meta descriptions */
+  shortDescription: string;
+  /** Intro paragraph on the service page */
+  description: string;
+  /** Text on the /services list */
+  cardDescription: string;
+  cardImage: string;
+  heroImage: string;
+  /** lucide-react icon name for homepage cards (optional) */
+  icon: string;
+  features: ServiceFeature[];
+  technologies: string[];
+  process: ServiceStep[];
+  faqs: ServiceFAQ[];
+}
+
+export const services: Service[] = [
+  {
+    "slug": "web-development",
+    "number": "001",
+    "title": "Web Development",
+    "subtitle": "Custom Web Solutions for Modern Businesses",
+    "shortDescription": "Build responsive and scalable web applications with modern technologies.",
+    "description": "Our web development services include frontend and backend development, database design, API integration, and deployment.",
+    "cardDescription": "We build fast, secure, and scalable web applications using cutting-edge technologies like Next.js, React, and Node.js.",
+    "cardImage": "/images/services/web-development.webp",
+    "heroImage": "/images/services/web-development.webp",
+    "icon": "",
+    "features": [
+      {
+        "title": "Custom Web Applications",
+        "description": "Tailored solutions built from the ground up to meet your specific business requirements."
+      },
+      {
+        "title": "E-commerce Solutions",
+        "description": "Full-featured online stores with secure payment processing and inventory management."
+      },
+      {
+        "title": "Progressive Web Apps",
+        "description": "Fast, reliable, and engaging apps that work offline and feel like native applications."
+      },
+      {
+        "title": "API Development",
+        "description": "Robust RESTful and GraphQL APIs for seamless integration with third-party services."
+      },
+      {
+        "title": "CMS Development",
+        "description": "Custom content management systems that make updating your site effortless."
+      },
+      {
+        "title": "Performance Optimization",
+        "description": "Speed optimization ensuring fast load times and excellent user experience."
+      }
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "Node.js",
+      "TypeScript",
+      "MongoDB",
+      "PostgreSQL",
+      "AWS",
+      "Vercel"
+    ],
+    "process": [
+      {
+        "step": "01",
+        "title": "Discovery",
+        "description": "We analyze your requirements, understand your goals, and define the project scope."
+      },
+      {
+        "step": "02",
+        "title": "Design",
+        "description": "Our designers create wireframes and mockups for your approval before development."
+      },
+      {
+        "step": "03",
+        "title": "Development",
+        "description": "Our developers bring the designs to life using agile methodologies."
+      },
+      {
+        "step": "04",
+        "title": "Testing",
+        "description": "Rigorous testing ensures quality, security, and performance across all devices."
+      },
+      {
+        "step": "05",
+        "title": "Launch",
+        "description": "We deploy your solution and provide training for your team."
+      },
+      {
+        "step": "06",
+        "title": "Support",
+        "description": "Ongoing maintenance and support to keep your application running smoothly."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How long does it take to build a website?",
+        "answer": "Project timelines vary based on complexity. A simple website takes 4-6 weeks, while complex applications may take 3-6 months. We'll provide a detailed timeline during our initial consultation."
+      },
+      {
+        "question": "Do you provide hosting services?",
+        "answer": "Yes, we offer managed hosting solutions and can deploy to platforms like Vercel, AWS, or your preferred hosting provider."
+      },
+      {
+        "question": "Will my website be mobile-friendly?",
+        "answer": "Absolutely. All our websites are built with a mobile-first approach and are fully responsive across all devices."
+      }
+    ]
+  },
+  {
+    "slug": "mobile-development",
+    "number": "002",
+    "title": "Mobile Development",
+    "subtitle": "Native & Cross-Platform Mobile Solutions",
+    "shortDescription": "Native and cross-platform mobile app development for iOS and Android.",
+    "description": "We create powerful mobile applications using React Native, Flutter, and native technologies.",
+    "cardDescription": "Create powerful mobile experiences with our expert development team using React Native and native technologies.",
+    "cardImage": "/images/services/mobile-apps.webp",
+    "heroImage": "/images/services/mobile-apps.webp",
+    "icon": "",
+    "features": [
+      {
+        "title": "iOS Development",
+        "description": "Native iOS apps built with Swift for optimal performance on Apple devices."
+      },
+      {
+        "title": "Android Development",
+        "description": "Native Android apps using Kotlin for the best experience on Android devices."
+      },
+      {
+        "title": "Cross-Platform Apps",
+        "description": "React Native solutions that work seamlessly on both iOS and Android."
+      },
+      {
+        "title": "App Store Optimization",
+        "description": "Strategic optimization to improve your app's visibility and downloads."
+      },
+      {
+        "title": "Push Notifications",
+        "description": "Engage users with targeted push notifications that drive retention."
+      },
+      {
+        "title": "Offline Functionality",
+        "description": "Apps that work without internet, syncing data when connection is restored."
+      }
+    ],
+    "technologies": [
+      "React Native",
+      "Swift",
+      "Kotlin",
+      "Flutter",
+      "Firebase",
+      "AWS Amplify",
+      "GraphQL",
+      "REST APIs"
+    ],
+    "process": [
+      {
+        "step": "01",
+        "title": "Strategy",
+        "description": "Define app goals, target audience, and key features through discovery workshops."
+      },
+      {
+        "step": "02",
+        "title": "UX Design",
+        "description": "Create user flows, wireframes, and interactive prototypes for validation."
+      },
+      {
+        "step": "03",
+        "title": "UI Design",
+        "description": "Craft beautiful, on-brand visual designs that delight users."
+      },
+      {
+        "step": "04",
+        "title": "Development",
+        "description": "Build the app using agile sprints with regular demos and feedback."
+      },
+      {
+        "step": "05",
+        "title": "Testing",
+        "description": "Comprehensive QA including device testing, performance, and security."
+      },
+      {
+        "step": "06",
+        "title": "Launch & Iterate",
+        "description": "App store submission, launch support, and continuous improvement."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Should I build native or cross-platform?",
+        "answer": "It depends on your needs. Cross-platform (React Native) is cost-effective and faster to market. Native offers the best performance for complex apps. We'll help you decide during consultation."
+      },
+      {
+        "question": "How much does app development cost?",
+        "answer": "Costs vary based on features, complexity, and platforms. Simple apps start around $30,000, while complex apps can exceed $150,000. We provide detailed quotes after understanding your requirements."
+      },
+      {
+        "question": "Do you help with app store submission?",
+        "answer": "Yes, we handle the entire submission process for both Apple App Store and Google Play Store, including meeting all guidelines."
+      },
+      {
+        "question": "Why choose Mobile Development?",
+        "answer": "Because it helps you reach millions of iOS and Android users."
+      }
+    ]
+  },
+  {
+    "slug": "ui-ux-design",
+    "number": "003",
+    "title": "UI/UX Design",
+    "subtitle": "Beautiful Designs That Convert",
+    "shortDescription": "Stunning user interfaces and user experience design services.",
+    "description": "We design beautiful, intuitive interfaces that users love. Prototyping, wireframing, and user testing included.",
+    "cardDescription": "Create exceptional user experiences with designs that drive conversions and engagement.",
+    "cardImage": "/images/services/ui-ux-design.webp",
+    "heroImage": "/images/services/ui-ux-design.webp",
+    "icon": "Palette",
+    "features": [
+      {
+        "title": "User Research",
+        "description": "Understand your users through interviews, surveys, and analytics."
+      },
+      {
+        "title": "Wireframing",
+        "description": "Plan user flows and layouts before visual design begins."
+      },
+      {
+        "title": "Prototyping",
+        "description": "Interactive prototypes for testing and stakeholder validation."
+      },
+      {
+        "title": "Visual Design",
+        "description": "Stunning UI designs that reflect your brand identity."
+      },
+      {
+        "title": "Design Systems",
+        "description": "Scalable component libraries for consistent experiences."
+      },
+      {
+        "title": "Usability Testing",
+        "description": "Validate designs with real users to ensure effectiveness."
+      }
+    ],
+    "technologies": [
+      "Figma",
+      "Adobe XD",
+      "Sketch",
+      "Principle",
+      "InVision",
+      "Framer",
+      "Zeplin",
+      "Storybook"
+    ],
+    "process": [
+      {
+        "step": "01",
+        "title": "Research",
+        "description": "Understand users, competitors, and business objectives."
+      },
+      {
+        "step": "02",
+        "title": "Define",
+        "description": "Create personas, user journeys, and design requirements."
+      },
+      {
+        "step": "03",
+        "title": "Ideate",
+        "description": "Explore solutions through sketching and wireframing."
+      },
+      {
+        "step": "04",
+        "title": "Design",
+        "description": "Create high-fidelity designs and interactive prototypes."
+      },
+      {
+        "step": "05",
+        "title": "Test",
+        "description": "Validate designs through user testing and iteration."
+      },
+      {
+        "step": "06",
+        "title": "Handoff",
+        "description": "Provide development-ready assets and specifications."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What's the difference between UI and UX?",
+        "answer": "UX (User Experience) focuses on the overall feel and usability. UI (User Interface) focuses on the visual elements. We do both to create complete solutions."
+      },
+      {
+        "question": "How do you ensure designs are on brand?",
+        "answer": "We start with a brand discovery session and create style guides that ensure consistency. All designs are reviewed with your team before finalization."
+      },
+      {
+        "question": "Do you work with existing design systems?",
+        "answer": "Yes, we can work within your existing design system or help you create one from scratch."
+      }
+    ]
+  },
+  {
+    "slug": "cloud-solutions",
+    "number": "004",
+    "title": "Cloud Solutions",
+    "subtitle": "Scalable Infrastructure for Modern Businesses",
+    "shortDescription": "AWS, Azure, and Google Cloud infrastructure and deployment services.",
+    "description": "Scalable cloud infrastructure, containerization, serverless solutions, and DevOps services.",
+    "cardDescription": "Modernize your infrastructure with cloud expertise on AWS, Azure, and Google Cloud Platform.",
+    "cardImage": "/images/services/cloud-services.webp",
+    "heroImage": "/images/services/cloud-services.webp",
+    "icon": "Cloud",
+    "features": [
+      {
+        "title": "Cloud Architecture",
+        "description": "Design scalable, secure, and cost-effective cloud architectures."
+      },
+      {
+        "title": "Cloud Migration",
+        "description": "Seamlessly migrate your applications and data to the cloud."
+      },
+      {
+        "title": "DevOps & CI/CD",
+        "description": "Implement automated pipelines for faster, reliable deployments."
+      },
+      {
+        "title": "Kubernetes",
+        "description": "Container orchestration for microservices and scalable applications."
+      },
+      {
+        "title": "Serverless",
+        "description": "Build cost-effective applications that scale automatically."
+      },
+      {
+        "title": "Cloud Security",
+        "description": "Implement security best practices and compliance requirements."
+      }
+    ],
+    "technologies": [
+      "AWS",
+      "Azure",
+      "Google Cloud",
+      "Kubernetes",
+      "Docker",
+      "Terraform",
+      "GitHub Actions",
+      "Jenkins"
+    ],
+    "process": [
+      {
+        "step": "01",
+        "title": "Assessment",
+        "description": "Evaluate your current infrastructure and cloud readiness."
+      },
+      {
+        "step": "02",
+        "title": "Strategy",
+        "description": "Develop a cloud strategy aligned with your business goals."
+      },
+      {
+        "step": "03",
+        "title": "Architecture",
+        "description": "Design the cloud architecture with security and scalability."
+      },
+      {
+        "step": "04",
+        "title": "Migration",
+        "description": "Execute migration with minimal downtime and risk."
+      },
+      {
+        "step": "05",
+        "title": "Optimization",
+        "description": "Optimize performance and costs post-migration."
+      },
+      {
+        "step": "06",
+        "title": "Management",
+        "description": "Ongoing monitoring, maintenance, and support."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Which cloud provider should we choose?",
+        "answer": "The best choice depends on your needs. AWS offers the most services, Azure integrates well with Microsoft products, and GCP excels in AI/ML. We'll help you decide."
+      },
+      {
+        "question": "How do you ensure cloud security?",
+        "answer": "We implement security best practices including encryption, access controls, monitoring, and compliance with industry standards like SOC 2, HIPAA, and GDPR."
+      },
+      {
+        "question": "Can you manage our cloud infrastructure?",
+        "answer": "Yes, we offer managed cloud services including 24/7 monitoring, maintenance, optimization, and support."
+      }
+    ]
+  },
+  {
+    "slug": "ai-machine-learning",
+    "number": "005",
+    "title": "AI & Machine Learning",
+    "subtitle": "Intelligent Solutions for Smart Businesses",
+    "shortDescription": "Intelligent solutions powered by machine learning and AI.",
+    "description": "Custom AI models, predictive analytics, natural language processing, and computer vision solutions.",
+    "cardDescription": "Harness the power of artificial intelligence to automate processes and gain competitive advantages.",
+    "cardImage": "/images/services/ai-solutions.webp",
+    "heroImage": "/images/services/ai-solutions.webp",
+    "icon": "Brain",
+    "features": [
+      {
+        "title": "Machine Learning Models",
+        "description": "Custom ML models trained on your data for predictions and classifications."
+      },
+      {
+        "title": "Natural Language Processing",
+        "description": "Text analysis, sentiment analysis, and language understanding solutions."
+      },
+      {
+        "title": "Computer Vision",
+        "description": "Image recognition, object detection, and visual inspection systems."
+      },
+      {
+        "title": "Predictive Analytics",
+        "description": "Forecast trends, behaviors, and outcomes to make data-driven decisions."
+      },
+      {
+        "title": "AI Chatbots",
+        "description": "Intelligent conversational agents that enhance customer service."
+      },
+      {
+        "title": "Data Analysis",
+        "description": "Extract insights from complex datasets with advanced analytics."
+      }
+    ],
+    "technologies": [
+      "Python",
+      "TensorFlow",
+      "PyTorch",
+      "OpenAI",
+      "LangChain",
+      "Scikit-learn",
+      "Pandas",
+      "AWS SageMaker"
+    ],
+    "process": [
+      {
+        "step": "01",
+        "title": "Data Assessment",
+        "description": "Evaluate your data assets and identify AI/ML opportunities."
+      },
+      {
+        "step": "02",
+        "title": "Problem Definition",
+        "description": "Define clear objectives and success metrics for the AI solution."
+      },
+      {
+        "step": "03",
+        "title": "Data Preparation",
+        "description": "Clean, transform, and prepare data for model training."
+      },
+      {
+        "step": "04",
+        "title": "Model Development",
+        "description": "Build and train models, iterating until performance goals are met."
+      },
+      {
+        "step": "05",
+        "title": "Integration",
+        "description": "Deploy models and integrate with your existing systems."
+      },
+      {
+        "step": "06",
+        "title": "Monitoring",
+        "description": "Continuous monitoring and model retraining as needed."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Do we need a lot of data to use AI?",
+        "answer": "Data requirements vary by use case. Some solutions work with small datasets, while others need large amounts. We can also help you collect and prepare data."
+      },
+      {
+        "question": "How long does AI implementation take?",
+        "answer": "Simple solutions like chatbots can be deployed in weeks. Complex ML models may take 3-6 months including data preparation and training."
+      },
+      {
+        "question": "Can AI integrate with our existing systems?",
+        "answer": "Yes, we build AI solutions that integrate seamlessly with your existing tech stack through APIs and custom integrations."
+      }
+    ]
+  },
+  {
+    "slug": "cybersecurity",
+    "number": "006",
+    "title": "Cybersecurity",
+    "subtitle": "Protect Your Digital Assets",
+    "shortDescription": "Protect your digital assets with our comprehensive security solutions.",
+    "description": "Security audits, penetration testing, vulnerability assessment, and security compliance services.",
+    "cardDescription": "Safeguard your business with comprehensive security solutions against evolving threats.",
+    "cardImage": "/images/services/cybersecurity.webp",
+    "heroImage": "/images/services/cybersecurity.webp",
+    "icon": "Shield",
+    "features": [
+      {
+        "title": "Security Audits",
+        "description": "Comprehensive assessments of your security posture."
+      },
+      {
+        "title": "Penetration Testing",
+        "description": "Simulate attacks to identify vulnerabilities before hackers do."
+      },
+      {
+        "title": "Compliance",
+        "description": "Achieve and maintain compliance with GDPR, HIPAA, SOC 2, etc."
+      },
+      {
+        "title": "Incident Response",
+        "description": "Rapid response to security incidents to minimize damage."
+      },
+      {
+        "title": "Security Training",
+        "description": "Educate your team on security best practices."
+      },
+      {
+        "title": "24/7 Monitoring",
+        "description": "Continuous monitoring to detect and respond to threats."
+      }
+    ],
+    "technologies": [
+      "SIEM",
+      "Splunk",
+      "CrowdStrike",
+      "Palo Alto",
+      "Qualys",
+      "Burp Suite",
+      "Nessus",
+      "AWS Security Hub"
+    ],
+    "process": [
+      {
+        "step": "01",
+        "title": "Assessment",
+        "description": "Evaluate your current security posture and identify gaps."
+      },
+      {
+        "step": "02",
+        "title": "Strategy",
+        "description": "Develop a comprehensive security roadmap."
+      },
+      {
+        "step": "03",
+        "title": "Implementation",
+        "description": "Deploy security tools and configure protections."
+      },
+      {
+        "step": "04",
+        "title": "Testing",
+        "description": "Validate security through penetration testing."
+      },
+      {
+        "step": "05",
+        "title": "Training",
+        "description": "Educate your team on security awareness."
+      },
+      {
+        "step": "06",
+        "title": "Monitoring",
+        "description": "Ongoing monitoring and incident response."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How often should we do security audits?",
+        "answer": "We recommend annual comprehensive audits with quarterly vulnerability scans. High-risk industries may need more frequent assessments."
+      },
+      {
+        "question": "What compliance standards do you support?",
+        "answer": "We help with GDPR, HIPAA, SOC 2, PCI DSS, ISO 27001, and other industry-specific standards."
+      },
+      {
+        "question": "What happens if we have a security incident?",
+        "answer": "Our incident response team is available 24/7. We'll contain the threat, investigate, remediate, and help you recover with minimal damage."
+      }
+    ]
+  },
+  {
+    "slug": "seo-digital-marketing",
+    "number": "007",
+    "title": "SEO & Digital Marketing",
+    "subtitle": "Grow Your Online Presence",
+    "shortDescription": "Boost your online visibility and drive organic growth.",
+    "description": "Drive organic traffic, increase brand visibility, and convert visitors into customers with our data-driven SEO and digital marketing strategies. From keyword research to content marketing, we help you dominate search rankings.",
+    "cardDescription": "Increase traffic, leads, and conversions with data-driven SEO and digital marketing strategies.",
+    "cardImage": "/images/services/seo-digital-marketing.webp",
+    "heroImage": "/images/services/seo-digital-marketing.webp",
+    "icon": "",
+    "features": [
+      {
+        "title": "SEO Optimization",
+        "description": "On-page and off-page optimization to improve search engine rankings."
+      },
+      {
+        "title": "Content Marketing",
+        "description": "Engaging content that attracts, educates, and converts your audience."
+      },
+      {
+        "title": "Social Media Marketing",
+        "description": "Build brand awareness and engagement across social platforms."
+      },
+      {
+        "title": "PPC Advertising",
+        "description": "Targeted paid campaigns on Google and social media for quick results."
+      },
+      {
+        "title": "Email Marketing",
+        "description": "Nurture leads and retain customers with personalized email campaigns."
+      },
+      {
+        "title": "Analytics & Reporting",
+        "description": "Track performance with detailed reports and actionable insights."
+      }
+    ],
+    "technologies": [
+      "Google Analytics",
+      "SEMrush",
+      "Ahrefs",
+      "Google Ads",
+      "Meta Ads",
+      "Mailchimp",
+      "HubSpot",
+      "Hootsuite"
+    ],
+    "process": [
+      {
+        "step": "01",
+        "title": "Audit",
+        "description": "Analyze your current online presence and identify opportunities."
+      },
+      {
+        "step": "02",
+        "title": "Strategy",
+        "description": "Develop a customized marketing plan aligned with your goals."
+      },
+      {
+        "step": "03",
+        "title": "Keyword Research",
+        "description": "Identify high-value keywords your customers are searching for."
+      },
+      {
+        "step": "04",
+        "title": "Content Creation",
+        "description": "Create optimized content that ranks and converts."
+      },
+      {
+        "step": "05",
+        "title": "Promotion",
+        "description": "Distribute content and run campaigns across channels."
+      },
+      {
+        "step": "06",
+        "title": "Optimize",
+        "description": "Continuously improve based on performance data."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How long does SEO take to show results?",
+        "answer": "SEO is a long-term strategy. You can expect to see initial improvements in 3-6 months, with significant results in 6-12 months depending on competition."
+      },
+      {
+        "question": "Do you guarantee first page rankings?",
+        "answer": "We don't guarantee specific rankings as search algorithms change constantly. However, we consistently improve rankings and traffic for our clients."
+      },
+      {
+        "question": "What's included in your monthly reports?",
+        "answer": "Our reports include traffic analytics, keyword rankings, conversion metrics, campaign performance, and recommendations for improvement."
+      }
+    ]
+  },
+  {
+    "slug": "data-analytics",
+    "number": "008",
+    "title": "Data Analytics",
+    "subtitle": "Data-Driven Decisions",
+    "shortDescription": "Turn raw data into actionable business insights.",
+    "description": "Transform raw data into actionable business insights. We build custom dashboards, implement analytics solutions, and help you make smarter decisions backed by real data.",
+    "cardDescription": "Make smarter decisions with powerful analytics dashboards and business intelligence solutions.",
+    "cardImage": "/images/services/data-analytics.webp",
+    "heroImage": "/images/services/data-analytics.webp",
+    "icon": "",
+    "features": [
+      {
+        "title": "Custom Dashboards",
+        "description": "Interactive dashboards tailored to your KPIs and business needs."
+      },
+      {
+        "title": "Data Visualization",
+        "description": "Clear charts and graphs that make complex data easy to understand."
+      },
+      {
+        "title": "Business Intelligence",
+        "description": "BI solutions that uncover trends and opportunities in your data."
+      },
+      {
+        "title": "Predictive Analytics",
+        "description": "Forecast future trends and outcomes using historical data."
+      },
+      {
+        "title": "Data Integration",
+        "description": "Connect all your data sources into a single unified view."
+      },
+      {
+        "title": "Real-time Analytics",
+        "description": "Monitor metrics in real-time for instant decision making."
+      }
+    ],
+    "technologies": [
+      "Power BI",
+      "Tableau",
+      "Google Data Studio",
+      "Python",
+      "SQL",
+      "BigQuery",
+      "Snowflake",
+      "Apache Spark"
+    ],
+    "process": [
+      {
+        "step": "01",
+        "title": "Discovery",
+        "description": "Understand your data sources and business objectives."
+      },
+      {
+        "step": "02",
+        "title": "Data Audit",
+        "description": "Assess data quality and identify gaps in your data strategy."
+      },
+      {
+        "step": "03",
+        "title": "Architecture",
+        "description": "Design a scalable data architecture for your needs."
+      },
+      {
+        "step": "04",
+        "title": "Implementation",
+        "description": "Build dashboards and integrate your data sources."
+      },
+      {
+        "step": "05",
+        "title": "Training",
+        "description": "Train your team to use and maintain the analytics tools."
+      },
+      {
+        "step": "06",
+        "title": "Support",
+        "description": "Ongoing support and enhancements as your needs evolve."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What data sources can you connect?",
+        "answer": "We can connect virtually any data source including databases, APIs, spreadsheets, CRMs, ERPs, and cloud services."
+      },
+      {
+        "question": "Do we need a data warehouse?",
+        "answer": "It depends on your data volume and complexity. We'll recommend the right solution during our discovery phase."
+      },
+      {
+        "question": "Can you help with data cleanup?",
+        "answer": "Yes, data preparation and cleanup is often part of our projects. Clean data is essential for accurate insights."
+      }
+    ]
+  }
+];
+
+export function getService(slug: string): Service | undefined {
+  return services.find((s) => s.slug === slug);
+}

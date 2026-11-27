@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import { ChevronRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================
-// Service type from API
+// Service card data (built on the server from src/content/services.ts)
 // ===========================================
 
 interface ServiceItem {
@@ -28,28 +28,11 @@ interface ServiceItem {
 // Services Section Component
 // ===========================================
 
-export function ServicesSection() {
+export function ServicesSection({ services }: { services: ServiceItem[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.2 });
   const prefersReducedMotion = useReducedMotion();
-  const [services, setServices] = useState<ServiceItem[]>([]);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    async function fetchServices() {
-      try {
-        const res = await fetch("/api/services");
-        if (!res.ok) throw new Error("Failed to fetch services");
-        const json = await res.json();
-        setServices(json.data?.items ?? []);
-      } catch {
-        setServices([]);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchServices();
-  }, []);
 
   return (
     <Section
@@ -93,29 +76,14 @@ export function ServicesSection() {
         ref={containerRef}
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
       >
-        {loading ? (
-          // Loading skeleton
-          Array.from({ length: 6 }).map((_, index) => (
-            <div
-              key={index}
-              className="h-full min-h-70 bg-card-dark rounded-2xl border border-white/5 animate-pulse p-6 lg:p-8"
-            >
-              <div className="h-6 w-16 bg-white/10 rounded mb-6 mt-6" />
-              <div className="h-5 w-3/4 bg-white/10 rounded mb-4" />
-              <div className="h-4 w-full bg-white/5 rounded mb-2" />
-              <div className="h-4 w-2/3 bg-white/5 rounded" />
-            </div>
-          ))
-        ) : (
-          services.map((service, index) => (
+        {services.map((service, index) => (
             <ServiceCard
               key={service._id || service.title}
               service={service}
               index={index}
               prefersReducedMotion={prefersReducedMotion}
             />
-          ))
-        )}
+          ))}
       </div>
     </Section>
   );

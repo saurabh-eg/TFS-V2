@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView, useScroll, useTransform, type Variants } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import { ExternalLink } from "lucide-react";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Card, CardImage } from "@/components/ui/card";
@@ -83,28 +83,11 @@ const tagVariants = {
 // Projects Section Component
 // ===========================================
 
-export function ProjectsSection() {
+export function ProjectsSection({ projects }: { projects: ProjectItem[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.2 });
   const prefersReducedMotion = useReducedMotion();
-  const [projects, setProjects] = useState<ProjectItem[]>([]);
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    async function fetchProjects() {
-      try {
-        const res = await fetch("/api/projects");
-        if (!res.ok) throw new Error("Failed to fetch projects");
-        const json = await res.json();
-        setProjects(json.data?.items ?? []);
-      } catch {
-        setProjects([]);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchProjects();
-  }, []);
 
   return (
     <Section id="projects" background="secondary" spacing="sm" withPattern>
@@ -147,35 +130,14 @@ export function ProjectsSection() {
         ref={containerRef}
         className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8"
       >
-        {loading ? (
-          // Loading skeleton
-          Array.from({ length: 4 }).map((_, index) => (
-            <div
-              key={index}
-              className="bg-card-dark/40 rounded-2xl overflow-hidden animate-pulse"
-            >
-              <div className="aspect-video bg-white/5" />
-              <div className="p-5 md:p-6">
-                <div className="h-5 w-3/4 bg-white/10 rounded mb-3" />
-                <div className="h-4 w-full bg-white/5 rounded mb-2" />
-                <div className="h-4 w-2/3 bg-white/5 rounded mb-4" />
-                <div className="flex gap-2">
-                  <div className="h-6 w-16 bg-white/5 rounded-full" />
-                  <div className="h-6 w-16 bg-white/5 rounded-full" />
-                </div>
-              </div>
-            </div>
-          ))
-        ) : (
-          projects.map((project, index) => (
+        {projects.map((project, index) => (
             <ProjectCard
               key={project._id || project.title}
               project={project}
               index={index}
               prefersReducedMotion={prefersReducedMotion}
             />
-          ))
-        )}
+          ))}
       </div>
     </Section>
   );

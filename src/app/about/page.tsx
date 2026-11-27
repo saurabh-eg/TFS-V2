@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
+import { team } from "@/content/team";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import {
   AboutSection,
@@ -118,50 +119,10 @@ interface TeamMemberData {
 
 function TeamSection() {
   const prefersReducedMotion = useReducedMotion();
-  const [teamMembers, setTeamMembers] = useState<TeamMemberData[]>([]);
-  const [teamLoading, setTeamLoading] = useState(true);
+  // Team members live in src/content/team.ts
+  const teamMembers: TeamMemberData[] = team.map((m) => ({ _id: m.slug, ...m }));
 
-  useEffect(() => {
-    async function fetchTeam() {
-      try {
-        const res = await fetch("/api/team");
-        if (!res.ok) throw new Error("Failed to fetch team");
-        const json = await res.json();
-        setTeamMembers(json.data?.items ?? []);
-      } catch {
-        setTeamMembers([]);
-      } finally {
-        setTeamLoading(false);
-      }
-    }
-    fetchTeam();
-  }, []);
 
-  if (teamLoading) {
-    return (
-      <Section background="default" spacing="lg">
-        <div className="text-center mb-12 md:mb-16">
-          <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-            {"// Our Team"}
-          </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
-            Meet the <span className="text-accent">Founders</span>
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="animate-pulse">
-              <div className="rounded-2xl bg-background-darker aspect-[3/4]" />
-              <div className="mt-5 px-1">
-                <div className="h-5 w-32 bg-white/10 rounded mb-2" />
-                <div className="h-4 w-24 bg-white/5 rounded" />
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-    );
-  }
 
   if (teamMembers.length === 0) return null;
 

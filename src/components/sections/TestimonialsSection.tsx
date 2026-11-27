@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
+import { testimonials as contentTestimonials } from "@/content/testimonials";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import Image from "next/image";
@@ -63,19 +64,18 @@ const cardVariants = {
 // Testimonials Section Component
 // ===========================================
 
+const subscribeNoop = () => () => {};
+
 export function TestimonialsSection() {
-  const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  // Testimonials live in src/content/testimonials.ts
+  const testimonials: TestimonialItem[] = contentTestimonials.map((t) => ({ _id: t.id, ...t }));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [[, direction], setPage] = useState([0, 0]);
   const prefersReducedMotion = useReducedMotion();
   const [isPlayerOpen, setIsPlayerOpen] = useState(false);
   const [isVideoLoading, setIsVideoLoading] = useState(true);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // true only in the browser after hydration (the video portal needs document.body)
+  const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
 
   useEffect(() => {
     if (isPlayerOpen) {
@@ -107,21 +107,6 @@ export function TestimonialsSection() {
     setIsVideoLoading(true);
   };
 
-  useEffect(() => {
-    async function fetchTestimonials() {
-      try {
-        const res = await fetch("/api/testimonials");
-        if (!res.ok) throw new Error("Failed to fetch testimonials");
-        const json = await res.json();
-        setTestimonials(json.data?.items ?? []);
-      } catch {
-        setTestimonials([]);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchTestimonials();
-  }, []);
 
   const paginate = useCallback((newDirection: number) => {
     if (testimonials.length === 0) return;
@@ -164,33 +149,6 @@ export function TestimonialsSection() {
 
   // Loading state
 
-  if (loading) {
-    return (
-      <Section id="testimonials" spacing="sm">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-12 lg:mb-16">
-          <div>
-            <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-              {"Testimonials"}
-            </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
-              What Our <span className="text-gold">Clients</span> Say.
-            </h2>
-          </div>
-        </div>
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-card-dark/40 border border-white/5 rounded-2xl min-h-96 animate-pulse p-12 flex flex-col items-center justify-center">
-            <div className="h-5 w-32 bg-white/10 rounded mb-6" />
-            <div className="h-4 w-full max-w-lg bg-white/5 rounded mb-3" />
-            <div className="h-4 w-3/4 max-w-lg bg-white/5 rounded mb-3" />
-            <div className="h-4 w-1/2 max-w-lg bg-white/5 rounded mb-8" />
-            <div className="h-16 w-16 bg-white/10 rounded-full mb-4" />
-            <div className="h-4 w-32 bg-white/10 rounded mb-2" />
-            <div className="h-3 w-24 bg-white/5 rounded" />
-          </div>
-        </div>
-      </Section>
-    );
-  }
 
   // Empty state
   if (testimonials.length === 0 || !currentTestimonial) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/layout/Section";
@@ -171,28 +171,12 @@ function SmallBlogCard({ post, prefersReducedMotion, index }: SmallBlogCardProps
 // Blog Section Component
 // ===========================================
 
-export function BlogSection() {
+export function BlogSection({ posts }: { posts: BlogPostItem[] }) {
     const sectionRef = useRef<HTMLDivElement>(null);
     const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
     const prefersReducedMotion = useReducedMotion();
-    const [blogPosts, setBlogPosts] = useState<BlogPostItem[]>([]);
-    const [loading, setLoading] = useState(true);
+    const blogPosts = posts;
 
-    useEffect(() => {
-        async function fetchBlogPosts() {
-            try {
-                const res = await fetch("/api/blog");
-                if (!res.ok) throw new Error("Failed to fetch blog posts");
-                const json = await res.json();
-                setBlogPosts(json.data?.items ?? []);
-            } catch {
-                setBlogPosts([]);
-            } finally {
-                setLoading(false);
-            }
-        }
-        fetchBlogPosts();
-    }, []);
 
     const featuredPost = blogPosts.find(p => p.featured) || blogPosts[0];
     const smallPosts = blogPosts.filter(p => p !== featuredPost).slice(0, 3);
@@ -227,32 +211,7 @@ export function BlogSection() {
                 </motion.div>
 
                 {/* Blog Grid - Featured Left, 3 Small Right */}
-                {loading ? (
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
-                        {/* Featured skeleton */}
-                        <div className="bg-card-dark rounded-2xl overflow-hidden animate-pulse">
-                            <div className="h-70 bg-white/5" />
-                            <div className="p-6">
-                                <div className="h-4 w-24 bg-white/10 rounded-full mb-3" />
-                                <div className="h-6 w-3/4 bg-white/10 rounded mb-3" />
-                                <div className="h-4 w-full bg-white/5 rounded" />
-                            </div>
-                        </div>
-                        {/* Small skeletons */}
-                        <div className="flex flex-col gap-4">
-                            {Array.from({ length: 3 }).map((_, i) => (
-                                <div key={i} className="flex gap-5 bg-card-dark rounded-2xl p-5 animate-pulse">
-                                    <div className="w-32 h-28 shrink-0 rounded-xl bg-white/5" />
-                                    <div className="flex flex-col justify-center flex-1">
-                                        <div className="h-3 w-20 bg-white/10 rounded-full mb-2" />
-                                        <div className="h-4 w-full bg-white/10 rounded mb-2" />
-                                        <div className="h-3 w-16 bg-white/5 rounded" />
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                ) : blogPosts.length === 0 ? null : (
+                {blogPosts.length === 0 ? null : (
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
                         {/* Featured Post - Left */}
                         {featuredPost && (

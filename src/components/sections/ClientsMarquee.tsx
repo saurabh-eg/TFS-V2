@@ -7,7 +7,6 @@ import {
     Repeat,
     Landmark,
     Sigma,
-    GraduationCap,
     type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
@@ -23,9 +22,8 @@ const clients = [
     { name: "Visit Temple", icon: Landmark },
     // Hosted locally: the old Cloudinary copy returns 401.
     { name: "SemesterExam.com", imageLogo: "/images/clients/semester-exam-logo.webp" },
-    // eruditeeducare.com blocks cross-site image loads (Cross-Origin-Resource-Policy: same-origin);
-    // swap the icon for a local copy of their logo once we have the file.
-    { name: "EruditeEducare LLC", icon: GraduationCap },
+    // Local copy from the Erudite Educare repo (their site blocks cross-site image loads).
+    { name: "EruditeEducare LLC", imageLogo: "/images/clients/erudite-educare-logo.webp" },
     { name: "Day Tour Guides", imageLogo: "https://res.cloudinary.com/dbvmdhdjl/image/upload/v1781183905/Screenshot_2026-05-26_015112_mlmguv.png" },
     { name: "WorkSani", imageLogo: "https://res.cloudinary.com/dbvmdhdjl/image/upload/v1781185447/Screenshot_2026-05-26_012047_g5fwke.png" },
     { name: "Doctor Help", imageLogo: "https://res.cloudinary.com/dbvmdhdjl/image/upload/v1781184551/Screenshot_2026-06-11_185838_owqtxp.png" },

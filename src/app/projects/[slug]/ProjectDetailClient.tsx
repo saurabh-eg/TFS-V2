@@ -8,39 +8,29 @@ import { ArrowLeft, Quote, ExternalLink, Calendar, Clock, Building2 } from "luci
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import type { Project, ProjectResult, ProjectTestimonial } from "@/lib/content/projects";
+import { categoryLabelByValue } from "../project-items";
 
 // ===========================================
 // Types
 // ===========================================
 
-interface Result {
-  metric: string;
-  label: string;
-}
+// The project as read from content/projects/<slug>.md (type-only import; no fs in the browser).
+type ProjectData = Project;
+type Result = ProjectResult;
+type Testimonial = ProjectTestimonial;
 
-interface Testimonial {
-  quote: string;
-  author: string;
-  role: string;
-}
-
-interface ProjectData {
-  slug: string;
-  title: string;
-  category: string;
-  client: string;
-  year: string;
-  duration: string;
-  heroImage: string;
-  overview: string;
-  challenge: string;
-  solution: string;
-  results: Result[];
-  technologies: string[];
-  features: string[];
-  testimonial: Testimonial;
-  gallery: string[];
-  liveUrl?: string;
+/** Renders text with blank-line-separated paragraphs. */
+function Paragraphs({ text, className }: { text: string; className?: string }) {
+  return (
+    <>
+      {text.split(/\n\s*\n/).map((para, i) => (
+        <p key={i} className={className}>
+          {para.trim()}
+        </p>
+      ))}
+    </>
+  );
 }
 
 interface ProjectDetailClientProps {
@@ -99,7 +89,7 @@ function ProjectHero({ project }: { project: ProjectData }) {
           transition={{ duration: prefersReducedMotion ? 0.1 : 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
           <span className="inline-block text-gold text-sm font-medium tracking-wider uppercase mb-4">
-            {project.category}
+            {categoryLabelByValue[project.category] || project.category}
           </span>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
@@ -110,23 +100,29 @@ function ProjectHero({ project }: { project: ProjectData }) {
           </h1>
 
           <p className="text-muted-foreground text-lg md:text-xl leading-relaxed mb-8">
-            {project.overview}
+            {project.overview || project.shortDescription}
           </p>
 
           {/* Project Meta */}
           <div className="flex flex-wrap gap-6 mb-8">
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Building2 className="w-4 h-4 text-accent" />
-              <span>{project.client}</span>
-            </div>
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Calendar className="w-4 h-4 text-accent" />
-              <span>{project.year}</span>
-            </div>
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <Clock className="w-4 h-4 text-accent" />
-              <span>{project.duration}</span>
-            </div>
+            {project.client && (
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <Building2 className="w-4 h-4 text-accent" />
+                <span>{project.client}</span>
+              </div>
+            )}
+            {project.year && (
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <Calendar className="w-4 h-4 text-accent" />
+                <span>{project.year}</span>
+              </div>
+            )}
+            {project.duration && (
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <Clock className="w-4 h-4 text-accent" />
+                <span>{project.duration}</span>
+              </div>
+            )}
           </div>
 
           <AnimatedButton href="/contact" size="md">
@@ -157,7 +153,7 @@ function ProjectHero({ project }: { project: ProjectData }) {
         >
           <div className="relative rounded-2xl overflow-hidden aspect-[4/3]">
             <Image
-              src={project.heroImage}
+              src={project.coverImage}
               alt={project.title}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -190,9 +186,9 @@ function ChallengeSection({ project }: { project: ProjectData }) {
           <h2 className="text-2xl font-heading font-bold text-foreground mb-4">
             The <span className="text-gold">Challenge</span>
           </h2>
-          <p className="text-muted-foreground leading-relaxed">
-            {project.challenge}
-          </p>
+          <div className="space-y-4">
+            <Paragraphs text={project.challenge} className="text-muted-foreground leading-relaxed" />
+          </div>
         </div>
 
         {/* Solution */}
@@ -200,9 +196,9 @@ function ChallengeSection({ project }: { project: ProjectData }) {
           <h2 className="text-2xl font-heading font-bold text-foreground mb-4">
             Our <span className="text-accent">Solution</span>
           </h2>
-          <p className="text-muted-foreground leading-relaxed">
-            {project.solution}
-          </p>
+          <div className="space-y-4">
+            <Paragraphs text={project.solution} className="text-muted-foreground leading-relaxed" />
+          </div>
         </div>
       </motion.div>
     </Section>
@@ -213,7 +209,7 @@ function ChallengeSection({ project }: { project: ProjectData }) {
 // Results Section
 // ===========================================
 
-function ResultsSection({ results }: { results: Result[] }) {
+function ResultsSection({ results, outcome }: { results: Result[]; outcome: string }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
 
   return (
@@ -229,9 +225,14 @@ function ResultsSection({ results }: { results: Result[] }) {
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
             Impact & <span className="text-accent">Outcomes</span>
           </h2>
+          {outcome && (
+            <div className="max-w-3xl mx-auto mt-6 space-y-4">
+              <Paragraphs text={outcome} className="text-muted-foreground text-lg leading-relaxed" />
+            </div>
+          )}
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        {results.length > 0 && <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {results.map((result, index) => (
             <motion.div
               key={result.label}
@@ -245,7 +246,7 @@ function ResultsSection({ results }: { results: Result[] }) {
               <div className="text-sm text-muted-foreground">{result.label}</div>
             </motion.div>
           ))}
-        </div>
+        </div>}
       </motion.div>
     </Section>
   );
@@ -424,10 +425,12 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
     <main>
       <ProjectHero project={project} />
       <ChallengeSection project={project} />
-      <ResultsSection results={project.results} />
+      {(project.results.length > 0 || project.outcome) && (
+        <ResultsSection results={project.results} outcome={project.outcome} />
+      )}
       <TechFeaturesSection project={project} />
-      <GallerySection gallery={project.gallery} title={project.title} />
-      <TestimonialSection testimonial={project.testimonial} />
+      {project.gallery.length > 0 && <GallerySection gallery={project.gallery} title={project.title} />}
+      {project.testimonial && <TestimonialSection testimonial={project.testimonial} />}
       <ProjectCTA />
     </main>
   );

@@ -1,8 +1,11 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { blogPosts } from "@/data/blog";
+import { services } from "@/content/services";
+import { getAllPosts } from "@/lib/content/blog";
+import { getAllProjects } from "@/lib/content/projects";
 
-// Rebuild the sitemap hourly so new posts, projects and jobs appear without a deploy.
+// Rebuilt hourly so job openings (the one thing still managed in the admin) appear without a deploy.
+// content/** is bundled for this route via outputFileTracingIncludes in next.config.ts.
 export const revalidate = 3600;
 
 type Entry = MetadataRoute.Sitemap[number];
@@ -23,66 +26,34 @@ const STATIC_PAGES: Array<{ path: string; priority: number; changeFrequency: Ent
   { path: "/terms-and-conditions", priority: 0.2, changeFrequency: "yearly" },
 ];
 
-/** Service pages built into src/app/services/[slug]/page.tsx; they render even without a DB entry. */
-const CODE_SERVICE_SLUGS = [
-  "web-development",
-  "mobile-development",
-  "ai-machine-learning",
-  "cloud-solutions",
-  "ui-ux-design",
-  "cybersecurity",
-  "seo-digital-marketing",
-  "data-analytics",
-];
-
 function parseDate(value: string | Date | undefined | null): Date | undefined {
   if (!value) return undefined;
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = siteConfig.url;
-
-  // slug → last modified, merged from code and database
-  const services = new Map<string, Date>(CODE_SERVICE_SLUGS.map((s) => [s, STATIC_PAGES_UPDATED]));
-  const blogs = new Map<string, Date | undefined>(blogPosts.map((p) => [p.slug, parseDate(p.date)]));
-  const projects = new Map<string, Date | undefined>();
-  const jobs = new Map<string, Date | undefined>();
-
+async function getJobEntries(base: string): Promise<Entry[]> {
   try {
     const { connectDB } = await import("@/lib/db/connect");
-    const { Service, Project, BlogPost, Job } = await import("@/lib/db/models");
+    const { Job } = await import("@/lib/db/models");
     await connectDB();
-
-    const [dbServices, dbProjects, dbBlogs, dbJobs] = await Promise.all([
-      Service.find({ isActive: true }).select("slug updatedAt").lean(),
-      Project.find({ isActive: true }).select("slug updatedAt").lean(),
-      BlogPost.find({ published: true }).select("slug updatedAt").lean(),
-      Job.find({ isActive: true }).select("slug updatedAt").lean(),
-    ]);
-
-    for (const s of dbServices) if (s.slug) services.set(s.slug, parseDate(s.updatedAt) ?? STATIC_PAGES_UPDATED);
-    for (const p of dbProjects) if (p.slug) projects.set(p.slug, parseDate(p.updatedAt));
-    for (const b of dbBlogs) if (b.slug) blogs.set(b.slug, parseDate(b.updatedAt) ?? blogs.get(b.slug));
-    for (const j of dbJobs) if (j.slug) jobs.set(j.slug, parseDate(j.updatedAt));
+    const jobs = await Job.find({ isActive: true }).select("slug updatedAt").lean();
+    return jobs
+      .filter((j) => j.slug)
+      .map((j) => ({
+        url: `${base}/careers/${j.slug}`,
+        ...(parseDate(j.updatedAt) ? { lastModified: parseDate(j.updatedAt) } : {}),
+        changeFrequency: "weekly" as const,
+        priority: 0.4,
+      }));
   } catch (error) {
-    // Without the DB, the sitemap still lists every page that is built into the code.
-    console.error("[sitemap] Database unavailable; listing code-defined pages only:", error);
+    console.error("[sitemap] Database unavailable; job pages left out this time:", error);
+    return [];
   }
+}
 
-  const toEntries = (
-    prefix: string,
-    items: Map<string, Date | undefined>,
-    priority: number,
-    changeFrequency: Entry["changeFrequency"]
-  ): Entry[] =>
-    [...items].map(([slug, lastModified]) => ({
-      url: `${base}${prefix}/${slug}`,
-      ...(lastModified ? { lastModified } : {}),
-      changeFrequency,
-      priority,
-    }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const base = siteConfig.url;
 
   return [
     ...STATIC_PAGES.map((page) => ({
@@ -91,9 +62,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: page.changeFrequency,
       priority: page.priority,
     })),
-    ...toEntries("/services", services, 0.9, "monthly"),
-    ...toEntries("/projects", projects, 0.7, "monthly"),
-    ...toEntries("/blog", blogs, 0.6, "monthly"),
-    ...toEntries("/careers", jobs, 0.4, "weekly"),
+    ...services.map((s) => ({
+      url: `${base}/services/${s.slug}`,
+      lastModified: STATIC_PAGES_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    })),
+    ...getAllProjects().map((p) => ({
+      url: `${base}/projects/${p.slug}`,
+      lastModified: STATIC_PAGES_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...getAllPosts().map((p) => ({
+      url: `${base}/blog/${p.slug}`,
+      ...(parseDate(p.date) ? { lastModified: parseDate(p.date) } : {}),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...(await getJobEntries(base)),
   ];
 }

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence, useInView, useScroll, useTransform } from "framer-motion";
+import { useState, useRef } from "react";
+import { faqs } from "@/content/faqs";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { Section } from "@/components/layout/Section";
 import { Plus, Minus } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -10,33 +11,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 // FAQ Data
 // ===========================================
 
-const faqData = [
-    {
-        question: "What services does Tech Field Solution offer?",
-        answer:
-            "We offer a comprehensive range of digital services including custom software development, web and mobile application development, UI/UX design, cloud solutions, cybersecurity consulting, and ongoing technical support. Our team specializes in creating tailored solutions that align with your business goals.",
-    },
-    {
-        question: "How long does a typical project take to complete?",
-        answer:
-            "Project timelines vary based on scope and complexity. A simple website might take 4-6 weeks, while complex enterprise applications can take 3-6 months or more. During our discovery phase, we provide detailed timelines and milestones to keep you informed every step of the way.",
-    },
-    {
-        question: "What technologies do you specialize in?",
-        answer:
-            "Our expertise spans modern technologies including React, Next.js, Node.js, Python, TypeScript, AWS, Azure, and various databases. We continuously update our skills to leverage the latest tools and frameworks that best serve your project needs.",
-    },
-    {
-        question: "Do you provide ongoing support and maintenance?",
-        answer:
-            "Absolutely! We offer 24/7 support and maintenance packages to ensure your solutions run smoothly. This includes bug fixes, security updates, performance optimization, and feature enhancements as your business grows.",
-    },
-    {
-        question: "How do you ensure project quality and security?",
-        answer:
-            "We follow industry best practices including code reviews, automated testing, and CI/CD pipelines. For security, we implement encryption, regular audits, and compliance with standards like GDPR and SOC 2 where applicable.",
-    },
-];
+// FAQs live in src/content/faqs.ts
 
 // ===========================================
 // FAQ Item Component
@@ -99,24 +74,21 @@ function FAQItem({
                 </span>
             </button>
 
-            <AnimatePresence initial={false}>
-                {isOpen && (
-                    <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{
-                            height: { duration: prefersReducedMotion ? 0.1 : 0.3, ease: [0.16, 1, 0.3, 1] },
-                            opacity: { duration: prefersReducedMotion ? 0.1 : 0.2 },
-                        }}
-                        className="overflow-hidden"
-                    >
-                        <p className="pt-4 text-muted-foreground text-sm md:text-base leading-relaxed">
-                            {answer}
-                        </p>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            {/* Always in the HTML (collapsed when closed) so search engines read every answer */}
+            <motion.div
+                initial={false}
+                animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+                transition={{
+                    height: { duration: prefersReducedMotion ? 0.1 : 0.3, ease: [0.16, 1, 0.3, 1] },
+                    opacity: { duration: prefersReducedMotion ? 0.1 : 0.2 },
+                }}
+                className="overflow-hidden"
+                aria-hidden={!isOpen}
+            >
+                <p className="pt-4 text-muted-foreground text-sm md:text-base leading-relaxed">
+                    {answer}
+                </p>
+            </motion.div>
         </motion.div>
     );
 }
@@ -133,27 +105,11 @@ interface FAQType {
 
 export function FAQSection() {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
-    const [faqList, setFaqList] = useState<FAQType[]>(faqData);
+    const faqList: FAQType[] = faqs;
     const sectionRef = useRef<HTMLDivElement>(null);
     const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
     const prefersReducedMotion = useReducedMotion();
 
-    useEffect(() => {
-        async function loadFAQs() {
-            try {
-                const res = await fetch("/api/faqs");
-                if (res.ok) {
-                    const payload = await res.json();
-                    if (payload.success && payload.data?.items?.length > 0) {
-                        setFaqList(payload.data.items);
-                    }
-                }
-            } catch (err) {
-                console.error("Failed to load FAQs:", err);
-            }
-        }
-        void loadFAQs();
-    }, []);
 
     const handleToggle = (index: number) => {
         setOpenIndex(openIndex === index ? null : index);
@@ -189,8 +145,7 @@ export function FAQSection() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-0 items-start">
                     {/* Left Column */}
                     <div className="space-y-2 md:space-y-3">
-                        {isInView &&
-                            faqList.map((faq, index) => {
+                        {faqList.map((faq, index) => {
                                 if (index % 2 !== 0) return null;
                                 return (
                                     <FAQItem
@@ -208,8 +163,7 @@ export function FAQSection() {
 
                     {/* Right Column */}
                     <div className="space-y-2 md:space-y-3">
-                        {isInView &&
-                            faqList.map((faq, index) => {
+                        {faqList.map((faq, index) => {
                                 if (index % 2 === 0) return null;
                                 return (
                                     <FAQItem

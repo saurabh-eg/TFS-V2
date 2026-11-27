@@ -7,28 +7,17 @@ import {
   Briefcase,
   FileText,
   Image,
-  Users,
-  Star,
-  Settings,
   LogOut,
   Menu,
   X,
-  HelpCircle,
 } from "lucide-react";
 import { useState } from "react";
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/services", label: "Services", icon: Briefcase },
-  { href: "/admin/projects", label: "Projects", icon: Image },
-  { href: "/admin/blog", label: "Blog", icon: FileText },
-  { href: "/admin/team", label: "Team", icon: Users },
-  { href: "/admin/testimonials", label: "Testimonials", icon: Star },
-  { href: "/admin/faqs", label: "FAQs", icon: HelpCircle },
   { href: "/admin/careers", label: "Job Openings", icon: Briefcase },
   { href: "/admin/careers/applications", label: "Applications", icon: FileText },
   { href: "/admin/media", label: "Media", icon: Image },
-  { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 export function Sidebar() {

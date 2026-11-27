@@ -17,6 +17,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Routes that read content/** with fs at request time (ISR) need the files bundled.
+  outputFileTracingIncludes: {
+    "/sitemap.xml": ["./content/**/*"],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
@@ -34,6 +38,18 @@ const nextConfig: NextConfig = {
         destination: "/projects/:path*",
         permanent: true,
       },
+      // Template placeholder projects removed on 2026-11-27 (replaced by real case studies)
+      ...[
+        "ecommerce-platform",
+        "healthcare-app",
+        "ai-analytics",
+        "fintech-solution",
+        "restaurant-ordering",
+        "real-estate-portal",
+        "supply-chain-ai",
+        "banking-app-redesign",
+        "testing-project",
+      ].map((slug) => ({ source: `/projects/${slug}`, destination: "/projects", permanent: true })),
       // Service URL redirects
       {
         source: "/web-development-services",

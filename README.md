@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tech Field Solution website
 
-## Getting Started
+The public site for techfieldsolution.com (Next.js 16, App Router, deployed on Vercel). Every public page is built as static HTML from files in this repo. The admin panel at `/admin` only handles what changes on its own: contact inquiries, job openings, job applications and media uploads (MongoDB).
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # fill in MongoDB, auth secret, Resend, Cloudinary
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Content lives in the repo, so every change is versioned and goes live on the next deploy (about 1–2 minutes after a push to `main`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | Where | Notes |
+| --- | --- | --- |
+| Blog posts | `content/blog/<slug>.md` | Front matter (title, excerpt, date, category, image, tags, `featured`) + Markdown body. The file name is the URL. |
+| Case studies | `content/projects/<slug>.md` | All fields in front matter; `order` sets the position, `featured` highlights it. Leave `results` and `testimonial` out unless they are real. |
+| Services | `src/content/services.ts` | One entry per `/services/<slug>` page, including features, process and FAQs. |
+| Homepage FAQs | `src/content/faqs.ts` | Also emitted as FAQ structured data. |
+| Team | `src/content/team.ts` | Shown on `/about`. |
+| Testimonials | `src/content/testimonials.ts` | The homepage section hides itself while this is empty. Real, attributable quotes only. |
+| Homepage counters | `src/content/stats.ts` | Keep them true. |
+| Site name, contact details, navigation | `src/config/site.ts` | `url` is the canonical host (www). |
 
-## Learn More
+Images go in `public/images/` (WebP, ideally under 150 KB) or the Cloudinary media library in the admin.
 
-To learn more about Next.js, take a look at the following resources:
+The sitemap (`src/app/sitemap.ts`) and robots.txt (`src/app/robots.ts`) are generated from the same files, so new posts, projects and services appear there automatically.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Layout
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+content/            blog posts and case studies (Markdown)
+src/content/        structured content (services, FAQs, team, testimonials, stats)
+src/lib/content/    loaders that read the content files at build time
+src/app/            routes; (admin)/admin is the admin panel, api/ the remaining APIs
+src/components/     layout, sections and UI
+```

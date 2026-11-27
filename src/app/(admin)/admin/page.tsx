@@ -1,194 +1,162 @@
 "use client";
 
-import { Briefcase, FileText, Image, Users, Star } from "lucide-react";
+import { Briefcase, FileText, Image, Inbox } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getAdminAuthHeaders } from "@/lib/admin/client";
 
-interface StatCard {
-  label: string;
-  value: string;
-  icon: React.ReactNode;
-  href: string;
-  color: string;
+/**
+ * Admin dashboard. The admin manages leads, job openings, applications and
+ * media; site content (services, projects, blog, FAQs, team, testimonials)
+ * is edited in the codebase (content/ and src/content/).
+ */
+
+interface RecentContact {
+  _id: string;
+  name: string;
+  email: string;
+  company?: string;
+  service?: string;
+  status: string;
+  createdAt: string;
 }
 
-export default function AdminDashboard() {
-  const [stats, setStats] = useState<StatCard[]>([
-    {
-      label: "Services",
-      value: "-",
-      icon: <Briefcase className="w-6 h-6" />,
-      href: "/admin/services",
-      color: "bg-blue-500/10 text-blue-400",
-    },
-    {
-      label: "Projects",
-      value: "-",
-      icon: <Image className="w-6 h-6" />,
-      href: "/admin/projects",
-      color: "bg-purple-500/10 text-purple-400",
-    },
-    {
-      label: "Blog Posts",
-      value: "-",
-      icon: <FileText className="w-6 h-6" />,
-      href: "/admin/blog",
-      color: "bg-green-500/10 text-green-400",
-    },
-    {
-      label: "Team Members",
-      value: "-",
-      icon: <Users className="w-6 h-6" />,
-      href: "/admin/team",
-      color: "bg-yellow-500/10 text-yellow-400",
-    },
-    {
-      label: "Testimonials",
-      value: "-",
-      icon: <Star className="w-6 h-6" />,
-      href: "/admin/testimonials",
-      color: "bg-pink-500/10 text-pink-400",
-    },
-  ]);
+interface DashboardData {
+  contacts: { total: number; new: number };
+  jobs: { total: number; active: number };
+  applications: { total: number; new: number };
+  recentContacts: RecentContact[];
+}
 
-  const [systemStatus, setSystemStatus] = useState({
-    database: "Loading",
-    api: "Loading",
-    sync: "Loading",
-  });
+const statusColor: Record<string, string> = {
+  new: "bg-[#EB7416]/15 text-[#EB7416]",
+  read: "bg-blue-500/10 text-blue-400",
+  replied: "bg-green-500/10 text-green-400",
+  archived: "bg-white/5 text-[#999996]",
+};
+
+export default function AdminDashboard() {
+  const [data, setData] = useState<DashboardData | null>(null);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     let active = true;
-
-    const loadDashboard = async () => {
+    (async () => {
       try {
-        const response = await fetch("/api/admin/dashboard", {
-          headers: getAdminAuthHeaders(),
-        });
-
-        if (!response.ok) {
-          throw new Error("Failed to load dashboard");
-        }
-
+        const response = await fetch("/api/admin/dashboard", { headers: getAdminAuthHeaders() });
         const payload = await response.json();
-
-        if (!payload.success) {
-          throw new Error("Failed to load dashboard");
-        }
-
-        if (!active) {
-          return;
-        }
-
-        const data = payload.data;
-        setStats([
-          { label: "Services", value: String(data.services?.total ?? 0), icon: <Briefcase className="w-6 h-6" />, href: "/admin/services", color: "bg-blue-500/10 text-blue-400" },
-          { label: "Projects", value: String(data.projects?.total ?? 0), icon: <Image className="w-6 h-6" />, href: "/admin/projects", color: "bg-purple-500/10 text-purple-400" },
-          { label: "Blog Posts", value: String(data.blog?.total ?? 0), icon: <FileText className="w-6 h-6" />, href: "/admin/blog", color: "bg-green-500/10 text-green-400" },
-          { label: "Team Members", value: String(data.team?.total ?? 0), icon: <Users className="w-6 h-6" />, href: "/admin/team", color: "bg-yellow-500/10 text-yellow-400" },
-          { label: "Testimonials", value: String(data.testimonials?.total ?? 0), icon: <Star className="w-6 h-6" />, href: "/admin/testimonials", color: "bg-pink-500/10 text-pink-400" },
-        ]);
-
-        setSystemStatus({
-          database: "Connected",
-          api: "Operational",
-          sync: "Just now",
-        });
+        if (!response.ok || !payload.success) throw new Error("Failed to load dashboard");
+        if (active) setData(payload.data);
       } catch {
-        if (!active) {
-          return;
-        }
-
-        setSystemStatus({
-          database: "Unavailable",
-          api: "Unavailable",
-          sync: "Unavailable",
-        });
+        if (active) setError(true);
       }
-    };
-
-    void loadDashboard();
-
+    })();
     return () => {
       active = false;
     };
   }, []);
 
+  const value = (n: number | undefined) => (data ? String(n ?? 0) : "-");
+
+  const cards = [
+    {
+      label: "Inquiries",
+      value: value(data?.contacts.total),
+      note: data ? `${data.contacts.new} new` : "",
+      icon: <Inbox className="w-6 h-6" />,
+      href: "#recent-inquiries",
+      color: "bg-[#EB7416]/10 text-[#EB7416]",
+    },
+    {
+      label: "Job Openings",
+      value: value(data?.jobs.active),
+      note: data ? `${data.jobs.total} total` : "",
+      icon: <Briefcase className="w-6 h-6" />,
+      href: "/admin/careers",
+      color: "bg-blue-500/10 text-blue-400",
+    },
+    {
+      label: "Applications",
+      value: value(data?.applications.total),
+      note: data ? `${data.applications.new} not reviewed` : "",
+      icon: <FileText className="w-6 h-6" />,
+      href: "/admin/careers/applications",
+      color: "bg-green-500/10 text-green-400",
+    },
+    {
+      label: "Media",
+      value: "Library",
+      note: "Upload images",
+      icon: <Image className="w-6 h-6" />,
+      href: "/admin/media",
+      color: "bg-purple-500/10 text-purple-400",
+    },
+  ];
+
   return (
     <div className="space-y-8">
       <div>
         <h2 className="text-3xl font-bold text-white mb-2">Welcome Back!</h2>
-        <p className="text-[#999996]">Here&apos;s an overview of your content management</p>
+        <p className="text-[#999996]">Leads, job openings and applications at a glance.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-        {stats.map((stat) => (
+      {error && (
+        <div className="p-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-300 text-sm">
+          Could not load the dashboard. Check your connection or log in again.
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {cards.map((card) => (
           <Link
-            key={stat.label}
-            href={stat.href}
-            className="group p-6 bg-[#0a0a0a] border border-[#282926] rounded-xl hover:border-[#EB7416] transition-all duration-300 cursor-pointer"
+            key={card.label}
+            href={card.href}
+            className="group p-6 bg-[#0a0a0a] border border-[#282926] rounded-xl hover:border-[#EB7416] transition-all duration-300"
           >
-            <div className={`w-12 h-12 ${stat.color} rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-              {stat.icon}
+            <div className={`w-12 h-12 ${card.color} rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+              {card.icon}
             </div>
-            <p className="text-[#999996] text-sm mb-1">{stat.label}</p>
-            <p className="text-2xl font-bold text-white">{stat.value}</p>
+            <p className="text-[#999996] text-sm mb-1">{card.label}</p>
+            <p className="text-2xl font-bold text-white">{card.value}</p>
+            {card.note && <p className="text-xs text-[#999996] mt-1">{card.note}</p>}
           </Link>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="p-6 bg-[#0a0a0a] border border-[#282926] rounded-xl">
-          <h3 className="text-lg font-semibold text-white mb-4">Quick Actions</h3>
-          <div className="space-y-3">
-            <Link
-              href="/admin/services"
-              className="flex items-center gap-3 p-3 rounded-lg bg-[#1a1a1a] hover:bg-[#EB7416]/10 hover:border-[#EB7416] border border-transparent transition-all text-[#bcbdb9] hover:text-[#EB7416]"
-            >
-              <Briefcase className="w-5 h-5" />
-              <span>Manage Services</span>
-            </Link>
-            <Link
-              href="/admin/projects"
-              className="flex items-center gap-3 p-3 rounded-lg bg-[#1a1a1a] hover:bg-[#EB7416]/10 hover:border-[#EB7416] border border-transparent transition-all text-[#bcbdb9] hover:text-[#EB7416]"
-            >
-              <Image className="w-5 h-5" />
-              <span>Manage Projects</span>
-            </Link>
-            <Link
-              href="/admin/blog"
-              className="flex items-center gap-3 p-3 rounded-lg bg-[#1a1a1a] hover:bg-[#EB7416]/10 hover:border-[#EB7416] border border-transparent transition-all text-[#bcbdb9] hover:text-[#EB7416]"
-            >
-              <FileText className="w-5 h-5" />
-              <span>Manage Blog</span>
-            </Link>
-          </div>
-        </div>
-
-        <div className="p-6 bg-[#0a0a0a] border border-[#282926] rounded-xl">
-          <h3 className="text-lg font-semibold text-white mb-4">System Status</h3>
-          <div className="space-y-3">
-            <div className="flex items-center justify-between p-3 bg-[#1a1a1a] rounded-lg border border-[#282926]">
-              <span className="text-[#bcbdb9]">Database</span>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                <span className="text-green-400 text-sm">{systemStatus.database}</span>
-              </div>
-            </div>
-            <div className="flex items-center justify-between p-3 bg-[#1a1a1a] rounded-lg border border-[#282926]">
-              <span className="text-[#bcbdb9]">API Status</span>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                <span className="text-green-400 text-sm">{systemStatus.api}</span>
-              </div>
-            </div>
-            <div className="flex items-center justify-between p-3 bg-[#1a1a1a] rounded-lg border border-[#282926]">
-              <span className="text-[#bcbdb9]">Last Sync</span>
-              <span className="text-[#999996] text-sm">{systemStatus.sync}</span>
-            </div>
-          </div>
-        </div>
+      <div id="recent-inquiries" className="p-6 bg-[#0a0a0a] border border-[#282926] rounded-xl">
+        <h3 className="text-lg font-semibold text-white mb-4">Recent inquiries</h3>
+        {!data ? (
+          <p className="text-[#999996] text-sm">{error ? "Unavailable." : "Loading…"}</p>
+        ) : data.recentContacts.length === 0 ? (
+          <p className="text-[#999996] text-sm">No inquiries yet.</p>
+        ) : (
+          <ul className="divide-y divide-[#282926]">
+            {data.recentContacts.map((c) => (
+              <li key={c._id} className="py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-white font-medium truncate">
+                    {c.name} {c.company ? <span className="text-[#999996] font-normal">· {c.company}</span> : null}
+                  </p>
+                  <a href={`mailto:${c.email}`} className="text-sm text-[#EB7416] hover:underline">
+                    {c.email}
+                  </a>
+                  {c.service && <span className="text-sm text-[#999996]"> · {c.service}</span>}
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className={`px-2.5 py-1 rounded-full text-xs capitalize ${statusColor[c.status] ?? statusColor.archived}`}>
+                    {c.status}
+                  </span>
+                  <span className="text-xs text-[#999996]">
+                    {new Date(c.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="text-xs text-[#999996] mt-4">
+          A full Inquiries page with status updates and email alerts comes next (fix-plan step 9).
+        </p>
       </div>
     </div>
   );

@@ -21,7 +21,7 @@ import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { Card, CardImage } from "@/components/ui/card";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import type { BlogPostData } from "./page";
+import type { BlogPostData } from "./types";
 
 // ===========================================
 // Animation Hook
@@ -149,16 +149,10 @@ function ArticleContent({ post }: { post: BlogPostData }) {
           .blog-content th { background: #0a0a0a; color: #fff; font-weight: 600; }
           .blog-content td { color: #999996; }
         `}</style>
-        {/^<[a-z]/i.test(post.content.trimStart()) ? (
-          <article
-            className="blog-content max-w-none"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
-        ) : (
-          <article className="blog-content max-w-none">
-            <ReactMarkdown>{post.content}</ReactMarkdown>
-          </article>
-        )}
+        {/* Posts are Markdown files; react-markdown never renders raw HTML, so no script can run. */}
+        <article className="blog-content max-w-none">
+          <ReactMarkdown>{post.content}</ReactMarkdown>
+        </article>
 
         {/* Tags */}
         <div className="mt-12 pt-8 border-t border-white/10">
