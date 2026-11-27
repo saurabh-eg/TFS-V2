@@ -27,7 +27,9 @@ solution: |-
 outcome: >-
   The site is live at eruditeeducare.com, with Georgia's universities listed
   first and more countries planned.
-results: []
+results:
+  - metric: "23"
+    label: Georgian universities listed
 technologies:
   - Node.js
   - Express
@@ -41,7 +43,10 @@ features:
   - Student sign-up and login
   - Live counselling requests
   - Blog and gallery
-gallery: []
+gallery:
+  - /images/projects/eruditeeducare-1.webp
+  - /images/projects/eruditeeducare-2.webp
+  - /images/projects/eruditeeducare-3.webp
 seoTitle: Erudite Educare – Study Abroad Consultancy Website Case Study
 seoDescription: >-
   How we built the website and student portal for Erudite Educare, a Kolkata

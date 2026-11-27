@@ -28,6 +28,10 @@ outcome: >-
   VisitTemples.in is live, with pujas starting from ₹751 and bookings handled
   end to end on WhatsApp.
 results:
+  - metric: "11"
+    label: Holy cities covered
+  - metric: "9"
+    label: Online pujas bookable
   - metric: 24 h
     label: Video proof on WhatsApp
   - metric: "2"
@@ -46,7 +50,10 @@ features:
   - English and Hindi
   - Temple directory, holy-city and puja guides
   - Payments by UPI, international card and PayPal
-gallery: []
+gallery:
+  - /images/projects/visittemples-1.webp
+  - /images/projects/visittemples-2.webp
+  - /images/projects/visittemples-3.webp
 seoTitle: VisitTemples.in – Online Puja Booking Case Study
 seoDescription: >-
   How we built VisitTemples.in, a bilingual online puja booking site where

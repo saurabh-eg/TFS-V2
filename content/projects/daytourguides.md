@@ -32,6 +32,8 @@ outcome: >-
   DayTourGuides is live and taking bookings, with tours rated by travellers on
   the site. We continue to develop the platform and run its SEO.
 results:
+  - metric: "36"
+    label: Tours listed
   - metric: "4"
     label: Countries covered
   - metric: "4"
@@ -58,7 +60,10 @@ features:
   - Four languages and multiple currencies
   - Live chat over WebSockets
   - Blog, CMS and admin-managed SEO redirects
-gallery: []
+gallery:
+  - /images/projects/daytourguides-1.webp
+  - /images/projects/daytourguides-2.webp
+  - /images/projects/daytourguides-3.webp
 seoTitle: DayTourGuides – Tour Booking Marketplace Case Study
 seoDescription: >-
   How we built DayTourGuides, a multilingual tour marketplace for Georgia,
