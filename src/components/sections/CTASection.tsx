@@ -20,7 +20,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // Unified styling for "expert" look - now featuring Previous Client Projects
 const orbitItems = [
-  { id: "ecommerce", label: "E-Commerce", icon: ArrowUpRight, href: "SemesterExam.com" },
+  { id: "edtech", label: "EdTech", icon: ArrowUpRight, href: "/projects/semesterexamcom" },
   { id: "health", label: "Healthcare", icon: ArrowUpRight, href: "/projects" },
   { id: "fintech", label: "Fintech", icon: ArrowUpRight, href: "/projects" },
   { id: "social", label: "Social App", icon: ArrowUpRight, href: "/projects" },
