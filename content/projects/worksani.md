@@ -2,6 +2,7 @@
 title: WorkSani
 client: WorkSani
 category: web
+industry: Home Services
 order: 6
 featured: false
 year: "2025"

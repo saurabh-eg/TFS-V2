@@ -24,6 +24,8 @@ export interface Project {
   title: string;
   client: string;
   category: string;
+  /** e.g. "Healthcare", "Travel & Tourism" — shown on cards and used for the /projects filters */
+  industry: string;
   order: number;
   featured: boolean;
   year: string;
@@ -58,6 +60,7 @@ function readProject(file: string): Project {
     title: str(data.title) || slug,
     client: str(data.client),
     category: str(data.category) || "web",
+    industry: str(data.industry),
     order: Number(data.order ?? 999),
     featured: Boolean(data.featured),
     year: str(data.year),

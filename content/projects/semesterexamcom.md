@@ -2,6 +2,7 @@
 title: SemesterExam.com
 client: SemesterExam.com
 category: web
+industry: Education
 order: 4
 featured: true
 year: "2025"

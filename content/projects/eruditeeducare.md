@@ -2,6 +2,7 @@
 title: Erudite Educare
 client: Erudite Educare LLC
 category: web
+industry: Education
 order: 5
 featured: false
 year: "2025"

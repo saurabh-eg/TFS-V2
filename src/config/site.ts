@@ -37,6 +37,12 @@ export const siteConfig = {
     satisfaction: "95%",
   },
 
+  // Government registrations (shown in the footer and in the site schema)
+  registrations: {
+    udyam: "UDYAM-BR-01-0046574",
+    udyamVerifyUrl: "https://udyamregistration.gov.in/Udyam_Verify.aspx",
+  },
+
   // SEO Defaults
   seo: {
     titleTemplate: "%s | Tech Field Solution",

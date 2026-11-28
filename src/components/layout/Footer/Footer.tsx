@@ -14,6 +14,7 @@ import {
   Facebook,
   Instagram,
   Youtube,
+  BadgeCheck,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { FadeIn, SlideIn } from "@/components/animations";
@@ -102,6 +103,24 @@ export function Footer() {
                 );
               })}
             </div>
+
+            {/* MSME (Udyam) registration. Our own badge: the Ministry's logo
+                needs its written permission, so it is not used here. */}
+            <a
+              href={siteConfig.registrations.udyamVerifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Verify on the Government of India Udyam portal"
+              className="mt-5 inline-flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-3 py-2 hover:border-accent/50 transition-colors"
+            >
+              <BadgeCheck className="w-5 h-5 text-accent shrink-0" aria-hidden="true" />
+              <span className="flex flex-col leading-tight">
+                <span className="text-xs font-semibold text-foreground">MSME Registered (Udyam)</span>
+                <span className="text-[11px] text-muted-foreground tracking-wide">
+                  {siteConfig.registrations.udyam}
+                </span>
+              </span>
+            </a>
           </FadeIn>
 
           {/* Quick Links & Services - Side by Side on Mobile */}

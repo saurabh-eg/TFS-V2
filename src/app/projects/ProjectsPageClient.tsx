@@ -11,7 +11,7 @@ import { AnimatedButton } from "@/components/ui/animated-button";
 import { Card, CardImage } from "@/components/ui/card";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { startNavigationLoader } from "@/components/ui/navigation-loader";
-import { categories, type ProjectCardItem } from "./project-items";
+import { buildProjectFilters, matchesProjectFilter, type ProjectFilter, type ProjectCardItem } from "./project-items";
 
 // ===========================================
 // Projects Data
@@ -74,9 +74,11 @@ function ProjectsHero() {
 // ===========================================
 
 function FilterSection({
+  filters,
   activeFilter,
   onFilterChange
 }: {
+  filters: ProjectFilter[];
   activeFilter: string;
   onFilterChange: (filter: string) => void;
 }) {
@@ -89,16 +91,18 @@ function FilterSection({
         style={prefersReducedMotion ? {} : { opacity, y }}
         className="flex flex-nowrap overflow-x-auto md:flex-wrap md:justify-center justify-start gap-3 pb-4 md:pb-0 px-4 md:px-0 -mx-4 md:mx-0 snap-x [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
       >
-        {categories.map((category) => (
+        {filters.map((category) => (
           <button
             key={category.value}
             onClick={() => onFilterChange(category.value)}
+            aria-pressed={activeFilter === category.value}
             className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap shrink-0 snap-center ${activeFilter === category.value
               ? "bg-accent text-background shadow-lg shadow-accent/20"
               : "bg-card-dark border border-white/10 text-muted-foreground hover:text-foreground hover:bg-white/5"
               }`}
           >
             {category.label}
+            <span className="ml-1.5 opacity-60">{category.count}</span>
           </button>
         ))}
       </motion.div>
@@ -233,6 +237,11 @@ function ProjectCard({ project, index }: ProjectCardProps) {
 
           {/* Project Info */}
           <div className="p-6 flex flex-col flex-1 relative">
+            {project.industry && (
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold/80 mb-2">
+                {project.industry}
+              </p>
+            )}
             <h3 className="text-xl font-heading font-bold text-foreground mb-2 group-hover:text-gold transition-colors duration-300">
               {/* A real link so crawlers can reach each project page; the card click does the same */}
               <Link href={`/projects/${project.slug}`} onClick={(e) => e.stopPropagation()}>
@@ -269,7 +278,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
 function ProjectsGrid({ filter, items }: { filter: string; items: ProjectCardItem[] }) {
   const filteredProjects = filter === "all"
     ? items
-    : items.filter((project: ProjectCardItem) => project.category === filter);
+    : items.filter((project: ProjectCardItem) => matchesProjectFilter(project, filter));
 
   return (
     <Section background="secondary" spacing="none" className="pb-10 pt-8">
@@ -355,7 +364,7 @@ export function ProjectsPageClient({ initialProjects }: { initialProjects: Proje
   return (
     <main>
       <ProjectsHero />
-      <FilterSection activeFilter={activeFilter} onFilterChange={setActiveFilter} />
+      <FilterSection filters={buildProjectFilters(projectItems)} activeFilter={activeFilter} onFilterChange={setActiveFilter} />
       <ProjectsGrid filter={activeFilter} items={projectItems} />
       <ProjectsCTA />
     </main>

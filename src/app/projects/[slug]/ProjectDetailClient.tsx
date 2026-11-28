@@ -89,7 +89,9 @@ function ProjectHero({ project }: { project: ProjectData }) {
           transition={{ duration: prefersReducedMotion ? 0.1 : 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
           <span className="inline-block text-gold text-sm font-medium tracking-wider uppercase mb-4">
-            {categoryLabelByValue[project.category] || project.category}
+            {[project.industry, categoryLabelByValue[project.category] || project.category]
+              .filter(Boolean)
+              .join(" · ")}
           </span>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">

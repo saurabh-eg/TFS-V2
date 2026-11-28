@@ -26,6 +26,7 @@ export function getProjectCards(): ProjectCardItem[] {
     title: p.title,
     category: p.category,
     categoryLabel: categoryLabelByValue[p.category] || p.category,
+    industry: p.industry,
     description: p.shortDescription,
     image: p.coverImage,
     technologies: p.technologies,

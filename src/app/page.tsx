@@ -10,6 +10,7 @@ import { BlogSection } from "@/components/sections/BlogSection";
 import { services } from "@/content/services";
 import { getAllProjects } from "@/lib/content/projects";
 import { getBlogCards } from "@/lib/content/cards";
+import { categoryLabelByValue } from "@/app/projects/project-items";
 import { faqs } from "@/content/faqs";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
@@ -39,7 +40,8 @@ export default function HomePage() {
       _id: p.slug,
       slug: p.slug,
       title: p.title,
-      category: p.category,
+      // Card badge: the industry reads better to buyers than the raw type ("web")
+      category: p.industry || categoryLabelByValue[p.category] || p.category,
       shortDescription: p.shortDescription,
       technologies: p.technologies,
       coverImage: p.coverImage,

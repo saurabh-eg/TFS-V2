@@ -2,6 +2,7 @@
 title: VisitTemples.in
 client: VisitTemples
 category: web
+industry: Religious Services
 order: 2
 featured: true
 year: ""

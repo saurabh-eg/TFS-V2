@@ -118,6 +118,11 @@ export default function RootLayout({
         email: siteConfig.contact.email,
         telephone: siteConfig.contact.phone,
         foundingDate: String(siteConfig.business.foundedYear),
+        identifier: {
+          "@type": "PropertyValue",
+          propertyID: "Udyam Registration Number (MSME, Government of India)",
+          value: siteConfig.registrations.udyam,
+        },
         address: {
           "@type": "PostalAddress",
           streetAddress: "Techno City, Garia",

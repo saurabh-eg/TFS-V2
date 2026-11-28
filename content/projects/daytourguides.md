@@ -2,6 +2,7 @@
 title: DayTourGuides
 client: DayTourGuides
 category: web
+industry: Travel & Tourism
 order: 1
 featured: true
 year: "2025"
