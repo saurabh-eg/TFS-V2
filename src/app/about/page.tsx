@@ -86,8 +86,8 @@ function AboutHero() {
                 <TrendingUp className="w-6 h-6 text-accent" />
               </div>
               <div>
-                <div className="text-2xl font-bold text-foreground">2 Years</div>
-                <div className="text-sm text-muted-foreground">And Growing</div>
+                <div className="text-2xl font-bold text-foreground">Est. 2025</div>
+                <div className="text-sm text-muted-foreground">MSME Registered</div>
               </div>
             </div>
           </motion.div>

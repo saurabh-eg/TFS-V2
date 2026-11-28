@@ -1,7 +1,7 @@
 /**
  * Homepage counters (StatsSection). Edit here.
- * Moved from data/admin-settings.json on 2026-11-27; the values are the ones
- * shown on the live site that day. Keep them true: buyers check.
+ * Keep them true: buyers check. The start year comes from the Udyam
+ * certificate (registered 13 Nov 2025). Team size is deliberately not shown.
  */
 
 export interface Stat {
@@ -11,8 +11,8 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { value: 25, suffix: "+", label: "Projects Completed" },
-  { value: 98, suffix: "%", label: "Client Satisfaction" },
-  { value: 3, suffix: "+", label: "Years Experience" },
-  { value: 15, suffix: "+", label: "Team Members" },
+  { value: 10, suffix: "+", label: "Projects Delivered" },
+  { value: 10, suffix: "+", label: "Clients Served" },
+  { value: 24, suffix: "/7", label: "Support" },
+  { value: 2025, suffix: "", label: "Established" },
 ];

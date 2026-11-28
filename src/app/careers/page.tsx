@@ -204,10 +204,10 @@ export default function CareersPage() {
                 <div className="max-w-6xl mx-auto">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                         {[
-                            { value: "50+", label: "Team Members" },
-                            { value: "4.8", label: "Glassdoor Rating" },
-                            { value: "92%", label: "Retention Rate" },
-                            { value: "15+", label: "Countries" },
+                            { value: "2025", label: "Founded" },
+                            { value: "10+", label: "Projects Delivered" },
+                            { value: "10+", label: "Clients Served" },
+                            { value: "MSME", label: "Udyam Registered" },
                         ].map((stat, i) => (
                             <motion.div
                                 key={stat.label}

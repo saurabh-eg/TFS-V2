@@ -13,7 +13,7 @@ type Entry = MetadataRoute.Sitemap[number];
 /** Date of the last content update to the static marketing pages. */
 const STATIC_PAGES_UPDATED = new Date("2026-11-27");
 
-/** Indexable top-level pages. Auth, admin and /social pages are noindex, so they are left out. */
+/** Indexable top-level pages. Auth and admin pages are noindex, so they are left out. */
 const STATIC_PAGES: Array<{ path: string; priority: number; changeFrequency: Entry["changeFrequency"] }> = [
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },

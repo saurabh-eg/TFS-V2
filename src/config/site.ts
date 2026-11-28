@@ -30,11 +30,11 @@ export const siteConfig = {
 
   // Business Information
   business: {
-    foundedYear: 2024,
-    employees: "50+",
-    clients: "200+",
-    projects: "500+",
-    satisfaction: "95%",
+    // Udyam registration certificate is the source of truth for the start date.
+    foundedYear: 2025,
+    foundingDate: "2025-11-13",
+    clients: "10+",
+    projects: "10+",
   },
 
   // Government registrations (shown in the footer and in the site schema)

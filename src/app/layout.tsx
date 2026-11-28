@@ -117,7 +117,7 @@ export default function RootLayout({
           "Custom software, web and mobile app development, AI development, cloud and DevOps, SEO and digital marketing for startups and businesses worldwide.",
         email: siteConfig.contact.email,
         telephone: siteConfig.contact.phone,
-        foundingDate: String(siteConfig.business.foundedYear),
+        foundingDate: siteConfig.business.foundingDate,
         identifier: {
           "@type": "PropertyValue",
           propertyID: "Udyam Registration Number (MSME, Government of India)",

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About Us - Software Company in Kolkata Since 2024",
   description:
-    "Learn about Tech Field Solution — a software company in Kolkata building custom web apps, mobile apps & AI solutions since 2024. A growing team of developers, designers & strategists serving clients worldwide.",
+    "Learn about Tech Field Solution — a software company in Kolkata building custom web apps, mobile apps & AI solutions since 2025. Developers, designers & strategists serving clients in India and abroad.",
   keywords: [
     "about tech field solution",
     "software development company kolkata",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Us | Tech Field Solution",
     description:
-      "Learn about Tech Field Solution - a growing team of developers, designers & strategists building digital solutions since 2024.",
+      "Learn about Tech Field Solution - developers, designers & strategists building digital solutions since 2025.",
     url: "https://www.techfieldsolution.com/about",
     type: "website",
     images: ["/images/og/og-default.jpg"],

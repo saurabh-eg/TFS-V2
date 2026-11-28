@@ -210,7 +210,7 @@ const features = [
   "Expert team of developers, designers, and strategists",
   "Agile methodology for faster delivery and flexibility",
   "24/7 support and maintenance for all projects",
-  "Proven track record with 150+ successful projects",
+  "10+ projects delivered for clients in India and abroad",
 ];
 
 export default AboutSection;

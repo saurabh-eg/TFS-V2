@@ -68,6 +68,8 @@ const nextConfig: NextConfig = {
       { source: "/content-optimizer", destination: "/services/seo", permanent: true },
       { source: "/brand/:path*", destination: "/about", permanent: true },
       { source: "/careers/test", destination: "/careers", permanent: true },
+      // The per-platform /social/* pages showed made-up follower counts; /social now links the real profiles.
+      { source: "/social/:path+", destination: "/social", permanent: true },
       { source: "/profile", destination: "/", permanent: true },
       // Old blog posts, to the closest current post or service
       { source: "/blog/seo-2025-strategies-that-actually-work", destination: "/services/seo", permanent: true },
