@@ -4,14 +4,7 @@ import { useState, useEffect, useRef, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { AnimatedButton } from "@/components/ui/animated-button";
-import {
-  ArrowLeft,
-  Terminal,
-  RefreshCw,
-  Cpu,
-  HelpCircle,
-  CornerDownLeft
-} from "lucide-react";
+import { ArrowLeft, Terminal, RefreshCw, Cpu, HelpCircle, CornerDownLeft } from "@/components/icons";
 
 // ==========================================
 // Packet Interface for Interactive Nodes

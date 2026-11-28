@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView, type Variants, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";

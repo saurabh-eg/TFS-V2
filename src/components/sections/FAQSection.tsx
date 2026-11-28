@@ -4,7 +4,7 @@ import { useState, useRef } from "react";
 import { faqs } from "@/content/faqs";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { Section } from "@/components/layout/Section";
-import { Plus, Minus } from "lucide-react";
+import { Plus, Minus } from "@/components/icons";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================

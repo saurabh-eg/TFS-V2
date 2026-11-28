@@ -37,7 +37,7 @@ export interface Service {
   cardDescription: string;
   cardImage: string;
   heroImage: string;
-  /** lucide-react icon name for homepage cards (optional) */
+  /** Icon name for homepage cards (optional, not rendered at the moment) */
   icon: string;
   /** H2 above the deliverables grid */
   featuresHeading: string;

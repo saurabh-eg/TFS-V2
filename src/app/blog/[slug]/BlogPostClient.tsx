@@ -5,18 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
-import {
-  Calendar,
-  Clock,
-  ArrowLeft,
-  Share2,
-  Twitter,
-  Linkedin,
-  Facebook,
-  User,
-  Tag,
-  ArrowRight
-} from "lucide-react";
+import { Calendar, Clock, ArrowLeft, Share2, Twitter, Linkedin, Facebook, User, Tag, ArrowRight } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { Card, CardImage } from "@/components/ui/card";

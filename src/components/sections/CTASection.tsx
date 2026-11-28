@@ -3,14 +3,7 @@
 import Link from "next/link";
 import { motion, useInView, useMotionValue, useTransform, useAnimationFrame, useScroll } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import {
-  ArrowUpRight,
-  Briefcase,
-  Calendar,
-  Code2,
-  FileText,
-  Clock,
-} from "lucide-react";
+import { ArrowUpRight } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -20,11 +13,12 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // Unified styling for "expert" look - now featuring Previous Client Projects
 const orbitItems = [
+  // Only industries we have real case studies for.
   { id: "edtech", label: "EdTech", icon: ArrowUpRight, href: "/projects/semesterexamcom" },
-  { id: "health", label: "Healthcare", icon: ArrowUpRight, href: "/projects" },
-  { id: "fintech", label: "Fintech", icon: ArrowUpRight, href: "/projects" },
-  { id: "social", label: "Social App", icon: ArrowUpRight, href: "/projects" },
-  { id: "realestate", label: "Real Estate", icon: ArrowUpRight, href: "/projects" },
+  { id: "health", label: "Healthcare", icon: ArrowUpRight, href: "/projects/doctorhelp" },
+  { id: "travel", label: "Travel & Tourism", icon: ArrowUpRight, href: "/projects/daytourguides" },
+  { id: "religious", label: "Religious Services", icon: ArrowUpRight, href: "/projects/visittemples" },
+  { id: "home", label: "Home Services", icon: ArrowUpRight, href: "/projects/worksani" },
 ];
 
 export function CTASection() {

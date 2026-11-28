@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView, useScroll, useTransform, type Variants } from "framer-motion";
 import { useRef } from "react";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink } from "@/components/icons";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Card, CardImage } from "@/components/ui/card";
 import { AnimatedButton } from "@/components/ui/animated-button";

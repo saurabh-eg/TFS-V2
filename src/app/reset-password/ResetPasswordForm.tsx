@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle, Lock, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle, Lock, Eye, EyeOff } from "@/components/icons";
 import Link from "next/link";
 import Image from "next/image";
 

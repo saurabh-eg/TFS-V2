@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, ArrowRight, ArrowLeft, CheckCircle } from "lucide-react";
+import { Mail, ArrowRight, ArrowLeft, CheckCircle } from "@/components/icons";
 import Link from "next/link";
 import Image from "next/image";
 

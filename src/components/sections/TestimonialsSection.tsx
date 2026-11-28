@@ -5,7 +5,7 @@ import { testimonials as contentTestimonials } from "@/content/testimonials";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import Image from "next/image";
-import { Quote, ChevronLeft, ChevronRight, Star, Play, X } from "lucide-react";
+import { Quote, ChevronLeft, ChevronRight, Star, Play, X } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
 import { Card } from "@/components/ui/card";
 import { useReducedMotion } from "@/hooks/useReducedMotion";

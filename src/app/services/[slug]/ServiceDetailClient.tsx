@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { CheckCircle2, ArrowRight, ArrowLeft, Plus, Minus } from "lucide-react";
+import { CheckCircle2, ArrowRight, ArrowLeft, Plus, Minus } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";

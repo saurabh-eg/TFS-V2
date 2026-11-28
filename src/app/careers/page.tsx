@@ -2,54 +2,30 @@
 
 import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Briefcase, MapPin, Clock, ArrowUpRight, Sparkles, TrendingUp, Shield, Laptop } from "lucide-react";
+import { Briefcase, MapPin, Clock, ArrowUpRight } from "@/components/icons";
 import Link from "next/link";
 import { AnimatedButton } from "@/components/ui/animated-button";
 
-const jobOpenings = [
-    {
-        id: "full-stack-development",
-        title: "Full Stack Developer",
-        type: "Full-time",
-        location: "Kolkata / Remote",
-        department: "Engineering",
-        experience: "2-4 years",
-    },
-    {
-        id: "ui-ux-designer",
-        title: "UI/UX Designer",
-        type: "Full-time",
-        location: "Remote",
-        department: "Design",
-        experience: "3+ years",
-    },
-    {
-        id: "mobile-developer",
-        title: "Mobile App Developer",
-        type: "Full-time",
-        location: "Remote",
-        department: "Engineering",
-        experience: "2-5 years",
-    },
-    {
-        id: "digital-marketing-specialist",
-        title: "Digital Marketing Specialist",
-        type: "Full-time",
-        location: "Kolkata",
-        department: "Marketing",
-        experience: "1-3 years",
-    },
-];
+interface JobCard {
+    id: string;
+    title: string;
+    type: string;
+    location: string;
+    department: string;
+    experience: string;
+}
 
+// Only perks we actually offer.
 const perks = [
-    { icon: Sparkles, title: "Learning Budget", desc: "Annual allowance for courses", image: "/images/careers/perk-learning.webp" },
-    { icon: TrendingUp, title: "Career Growth", desc: "Clear advancement paths", image: "/images/careers/perk-career.webp" },
-    { icon: Shield, title: "Health Coverage", desc: "Full medical insurance", image: "/images/careers/perk-health.webp" },
-    { icon: Laptop, title: "Remote Work", desc: "Work from anywhere", image: "/images/careers/perk-remote.webp" },
+    { title: "Real Client Projects", desc: "Ship live products for clients in India and abroad", image: "/images/careers/perk-career.webp" },
+    { title: "Modern Stack", desc: "Next.js, React Native, Node.js and AI tools", image: "/images/careers/perk-learning.webp" },
+    { title: "Career Growth", desc: "Clear advancement paths", image: "/images/careers/perk-health.webp" },
+    { title: "Remote Work", desc: "Work from anywhere", image: "/images/careers/perk-remote.webp" },
 ];
 
 export default function CareersPage() {
-    const [jobs, setJobs] = useState<Array<{ id: string; title: string; type: string; location: string; department: string; experience: string }>>(jobOpenings);
+    // null while loading; [] means no openings right now (no sample jobs).
+    const [jobs, setJobs] = useState<JobCard[] | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -57,7 +33,7 @@ export default function CareersPage() {
             try {
                 const res = await fetch("/api/careers");
                 const data = await res.json();
-                if (data.success && data.data?.items?.length > 0) {
+                if (data.success && Array.isArray(data.data?.items)) {
                     const mapped = data.data.items.map((item: { slug?: string; _id: string; title: string; type: string; location: string; department: string; experience: string }) => ({
                         id: item.slug || item._id,
                         title: item.title,
@@ -70,6 +46,7 @@ export default function CareersPage() {
                 }
             } catch (error) {
                 console.error("Error fetching jobs:", error);
+                setJobs([]);
             }
         };
         fetchJobs();
@@ -238,8 +215,26 @@ export default function CareersPage() {
                         <p className="text-[#999996]">Find your next opportunity</p>
                     </motion.div>
 
+                    {jobs === null && (
+                        <div className="space-y-3" aria-busy="true" aria-label="Loading open positions">
+                            {[0, 1].map((i) => (
+                                <div key={i} className="h-24 rounded-xl border border-white/10 bg-[#0a0a0a] animate-pulse" />
+                            ))}
+                        </div>
+                    )}
+
+                    {jobs !== null && jobs.length === 0 && (
+                        <div className="rounded-xl border border-white/10 bg-[#0a0a0a] p-8 text-center">
+                            <h3 className="text-lg font-semibold text-white mb-2">No open positions right now</h3>
+                            <p className="text-[#999996]">
+                                We post new roles here as soon as they open. You can still send us your CV
+                                and we&apos;ll keep it on file.
+                            </p>
+                        </div>
+                    )}
+
                     <div className="space-y-3">
-                        {jobs.map((job, index) => (
+                        {(jobs ?? []).map((job, index) => (
                             <motion.div
                                 key={job.id}
                                 initial={{ opacity: 0, x: -20 }}

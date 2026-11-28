@@ -3,19 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  ArrowUpRight,
-  Linkedin,
-  Twitter,
-  Github,
-  Facebook,
-  Instagram,
-  Youtube,
-  BadgeCheck,
-} from "lucide-react";
+import { Mail, Phone, MapPin, ArrowUpRight, Linkedin, Twitter, Github, Facebook, Instagram, Youtube, BadgeCheck } from "@/components/icons";
 import { siteConfig } from "@/config/site";
 import { FadeIn, SlideIn } from "@/components/animations";
 import { AnimatedButton } from "@/components/ui/animated-button";

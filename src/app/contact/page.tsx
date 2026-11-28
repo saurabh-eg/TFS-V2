@@ -2,21 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
-  Send,
-  CheckCircle,
-  Loader2,
-  Twitter,
-  Linkedin,
-  Github,
-  Facebook,
-  Instagram,
-  Youtube
-} from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Send, CheckCircle, Loader2, Twitter, Linkedin, Github, Facebook, Instagram, Youtube } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";

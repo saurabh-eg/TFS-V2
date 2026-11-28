@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
-import { ArrowRight, Calendar, User } from "lucide-react";
+import { ArrowRight } from "@/components/icons";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // ===========================================

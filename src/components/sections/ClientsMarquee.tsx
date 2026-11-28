@@ -1,14 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-    Home,
-    Atom,
-    Repeat,
-    Landmark,
-    Sigma,
-    type LucideIcon,
-} from "lucide-react";
+import { Home, Atom, Repeat, Landmark, Sigma, type IconComponent } from "@/components/icons";
 import Image from "next/image";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -100,7 +93,7 @@ export function ClientsMarquee() {
 interface ClientLogoProps {
     client: {
         name: string;
-        icon?: LucideIcon;
+        icon?: IconComponent;
         imageLogo?: string;
     };
 }

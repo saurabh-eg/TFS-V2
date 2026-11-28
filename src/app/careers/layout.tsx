@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
     title: "Careers - Join Our Team of Innovators",
     description:
-        "Explore exciting career opportunities at Tech Field Solution. We're hiring Full Stack Developers, UI/UX Designers, Mobile Developers & Digital Marketing Specialists. Remote-friendly roles in Kolkata.",
+        "Careers at Tech Field Solution, a software company in Kolkata. See current openings for developers, designers and marketers, or send us your CV.",
     keywords: [
         "tech jobs kolkata",
         "software developer jobs india",
@@ -14,13 +14,12 @@ export const metadata: Metadata = {
         "remote developer jobs india",
         "IT jobs west bengal",
         "tech startup careers",
-        "developer jobs 2024",
         "join tech field solution"
     ],
     openGraph: {
         title: "Careers | Tech Field Solution",
         description:
-            "Join our team of innovators. Explore Full Stack, UI/UX, Mobile Development & Digital Marketing roles.",
+            "See current openings at Tech Field Solution, or send us your CV.",
         url: "https://www.techfieldsolution.com/careers",
         type: "website",
         images: ["/images/og/og-default.jpg"],
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         title: "Careers | Tech Field Solution",
-        description: "Join our team. Full Stack, UI/UX, Mobile & Marketing roles available.",
+        description: "See current openings at Tech Field Solution, or send us your CV.",
     },
     alternates: {
         canonical: "https://www.techfieldsolution.com/careers",

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowLeft, MapPin, Clock, Briefcase, CheckCircle2, ArrowUpRight, Upload, Building2, Users, Receipt } from "lucide-react";
+import { ArrowLeft, MapPin, Briefcase, CheckCircle2, ArrowUpRight, Upload, Users, Receipt } from "@/components/icons";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";

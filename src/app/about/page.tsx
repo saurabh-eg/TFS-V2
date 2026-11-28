@@ -15,7 +15,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import Image from "next/image";
-import { TrendingUp } from "lucide-react";
+import { TrendingUp } from "@/components/icons";
 
 // ===========================================
 // Hero Section (Kept as per user request)
@@ -101,7 +101,7 @@ function AboutHero() {
 // Team Section
 // ===========================================
 
-import { Github, Linkedin, Twitter, ExternalLink } from "lucide-react";
+import { Github, Linkedin, Twitter, ExternalLink } from "@/components/icons";
 import Link from "next/link";
 
 interface TeamMemberData {

@@ -4,12 +4,7 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform, AnimatePresence, type Variants } from "framer-motion";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Lightbulb,
-  ThumbsUp,
-} from "lucide-react";
+import { Lightbulb, ThumbsUp } from "@/components/icons";
 import { siteConfig } from "@/config/site";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
