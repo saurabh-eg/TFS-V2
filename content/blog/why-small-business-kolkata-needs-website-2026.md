@@ -133,4 +133,4 @@ Domain renewal (₹800–₹1,500/year) and hosting (₹3,000–₹12,000/year) 
 ### Q: My business is local — do I really need a website?
 Yes, especially for local businesses. "Near me" searches on Google are dominated by local businesses with websites and Google Business Profiles. "Electrical contractor Jadavpur", "bakery New Alipore", "CA firm Dalhousie" — all of these search terms produce results where local businesses with websites appear prominently.
 
-Tech Field Solution builds professional websites for Kolkata businesses starting at ₹35,000 — with mobile-first design, WhatsApp integration, basic SEO setup, and Google Analytics included as standard. Contact us for a free consultation and quote.
+Tech Field Solution is a [software company in Kolkata](/software-company-kolkata) that builds professional websites for local businesses, with mobile-first design, WhatsApp integration, basic SEO setup and Google Analytics included as standard. [Contact us](/contact) for a free call and a fixed quote.

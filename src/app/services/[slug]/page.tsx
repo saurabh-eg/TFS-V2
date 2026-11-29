@@ -45,7 +45,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const related: RelatedService[] = service.related
     .map((slug) => getService(slug))
     .filter((s) => s !== undefined)
-    .map((s) => ({ slug: s.slug, title: s.title, shortDescription: s.shortDescription }));
+    .map((s) => ({ href: `/services/${s.slug}`, title: s.title, shortDescription: s.shortDescription }));
 
   // No aggregateRating/review markup: add it only when real, on-page reviews exist
   // (Google treats invented ratings as spam).

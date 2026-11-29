@@ -117,4 +117,4 @@ Check Clutch.co (verified client reviews), Google Business Reviews (check the pr
 ### Q: What should a software development contract include?
 At minimum: detailed scope of work, payment schedule tied to milestones, IP and source code ownership clause (you own it), confidentiality/NDA, change request process and pricing, warranty period, and dispute resolution process. Never start work without a signed contract.
 
-Tech Field Solution is a software development company in Kolkata with registered offices at Techno City, Garia. We welcome detailed technical questions and are happy to connect potential clients with past customers for reference calls.
+Tech Field Solution is a [software development company in Kolkata](/software-company-kolkata) with its office at Techno City, Garia. We welcome detailed technical questions and are happy to connect potential clients with past customers for reference calls. [Contact us](/contact) for a free call.

@@ -179,10 +179,13 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <div className="flex items-start gap-3 text-muted-foreground">
+                <Link
+                  href="/software-company-kolkata"
+                  className="flex items-start gap-3 text-muted-foreground hover:text-accent transition-colors"
+                >
                   <MapPin className="w-5 h-5 mt-0.5 shrink-0" />
                   <span className="text-sm">{siteConfig.contact.address}</span>
-                </div>
+                </Link>
               </li>
             </ul>
 

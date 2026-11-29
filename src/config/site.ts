@@ -93,6 +93,7 @@ export const siteConfig = {
         { label: "Google & Meta Ads", href: "/services/google-meta-ads" },
         { label: "Domain, Hosting & Email", href: "/services/domain-hosting-email" },
         { label: "DLT Registration", href: "/services/dlt-registration" },
+        { label: "Hire Developers", href: "/hire" },
       ]
     },
     {
@@ -123,6 +124,8 @@ export const siteConfig = {
     ],
     company: [
       { label: "About Us", href: "/about" },
+      { label: "Hire Developers", href: "/hire" },
+      { label: "Software Company in Kolkata", href: "/software-company-kolkata" },
       { label: "Careers", href: "/careers" },
       { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },

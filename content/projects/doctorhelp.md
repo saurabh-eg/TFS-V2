@@ -23,7 +23,7 @@ challenge: |-
 
   The product also had to meet Google Play's privacy, refund and account-deletion requirements.
 solution: |-
-  We built an Android app for patients and doctors, backed by a Next.js and MongoDB platform. Sign-in is secured with one-time passwords, and onboarding is role-based for patients, doctors and labs.
+  We built the Android app for patients and doctors with React Native and Expo, backed by a Next.js and MongoDB platform. Sign-in is secured with one-time passwords, and onboarding is role-based for patients, doctors and labs.
 
   Doctors are verified and labs approved before they are listed. Patients see how many places are left in each session, get the full price breakdown (consultation fee, service fee and any discount) before paying, and receive a token number once payment is confirmed. Doctors manage their availability from an Availability screen. The platform also covers lab and diagnostic booking, blood availability, appointment reminders, email notifications, and the privacy, refund, terms and account-deletion pages Google Play requires.
 outcome: >-
@@ -31,6 +31,9 @@ outcome: >-
   updated regularly with new features for patients and doctors.
 results: []
 technologies:
+  - React Native
+  - Expo
+  - React Navigation
   - Next.js
   - React
   - TypeScript

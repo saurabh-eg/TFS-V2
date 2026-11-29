@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { CheckCircle2, ArrowRight, ArrowLeft, Plus, Minus } from "@/components/icons";
+import { CheckCircle2, ArrowRight, ArrowLeft, Plus, Minus, MapPin, Phone, Mail } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -14,7 +14,33 @@ import type { Service } from "@/content/services";
 // Types
 // ===========================================
 
-type ServiceData = Service;
+/**
+ * The content this layout renders. Service pages pass a Service; the hire
+ * pages and the Kolkata page pass the same fields with their own text.
+ */
+export type DetailContent = Pick<
+  Service,
+  | "title"
+  | "subtitle"
+  | "description"
+  | "whoFor"
+  | "featuresHeading"
+  | "features"
+  | "techHeading"
+  | "technologies"
+  | "process"
+  | "engagement"
+  | "faqs"
+> & {
+  /** Small label above the H1 (defaults to the title) */
+  label?: string;
+  /** H2 of the "who it is for" block (defaults to "Who our <title> service is for") */
+  whoForHeading?: string;
+  /** Closing call to action: "<lead> <highlight>?" */
+  cta?: { lead: string; highlight: string };
+};
+
+type ServiceData = DetailContent;
 type ServiceFeature = Service["features"][number];
 type ProcessStep = Service["process"][number];
 type FAQ = Service["faqs"][number];
@@ -27,17 +53,30 @@ export interface ServiceCaseStudy {
   coverImage: string;
 }
 
-/** A related service link (built on the server). */
+/** A related page link (built on the server). */
 export interface RelatedService {
-  slug: string;
+  href: string;
   title: string;
   shortDescription: string;
+}
+
+/** Office details, shown on location pages. */
+export interface LocationInfo {
+  heading: string;
+  address: string;
+  phone: string;
+  email: string;
+  mapUrl: string;
 }
 
 interface ServiceDetailClientProps {
   service: ServiceData;
   caseStudies: ServiceCaseStudy[];
   related: RelatedService[];
+  /** Back link above the label (defaults to All Services) */
+  back?: { href: string; label: string };
+  relatedHeading?: string;
+  location?: LocationInfo;
 }
 
 // ===========================================
@@ -63,7 +102,7 @@ function useScrollAnimation() {
 // Hero Section - Premium Design
 // ===========================================
 
-function ServiceHero({ service }: { service: ServiceData }) {
+function ServiceHero({ service, back }: { service: ServiceData; back: { href: string; label: string } }) {
   return (
     <Section background="default" spacing="lg" className="pt-32 md:pt-40 pb-16 md:pb-24">
       <div className="max-w-5xl">
@@ -74,11 +113,11 @@ function ServiceHero({ service }: { service: ServiceData }) {
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
           <Link
-            href="/services"
+            href={back.href}
             className="inline-flex items-center gap-2 text-white/50 hover:text-gold transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span className="text-sm">All Services</span>
+            <span className="text-sm">{back.label}</span>
           </Link>
         </motion.div>
 
@@ -89,7 +128,7 @@ function ServiceHero({ service }: { service: ServiceData }) {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="inline-block text-gold text-sm font-medium tracking-wider uppercase mb-6"
         >
-          {service.title}
+          {service.label ?? service.title}
         </motion.span>
 
         {/* Title: plain text, visible at first paint (it is the page's LCP element) */}
@@ -441,7 +480,7 @@ function FAQItem({
 // CTA Section
 // ===========================================
 
-function ServiceCTA({ title }: { title: string }) {
+function ServiceCTA({ title, cta }: { title: string; cta?: { lead: string; highlight: string } }) {
   const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
 
   return (
@@ -453,7 +492,8 @@ function ServiceCTA({ title }: { title: string }) {
       >
         <div className="relative z-10">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-6">
-            Ready to Get Started with <span className="text-gold">{title}</span>?
+            {cta ? cta.lead : "Ready to Get Started with"}{" "}
+            <span className="text-gold">{cta ? cta.highlight : title}</span>?
           </h2>
           <p className="text-white/60 text-lg max-w-2xl mx-auto mb-10">
             Tell us what you need. After a free call we send a fixed quote, so you know the
@@ -477,19 +517,30 @@ function ServiceCTA({ title }: { title: string }) {
 // Main Component
 // ===========================================
 
-export default function ServiceDetailClient({ service, caseStudies, related }: ServiceDetailClientProps) {
+export default function ServiceDetailClient({
+  service,
+  caseStudies,
+  related,
+  back = { href: "/services", label: "All Services" },
+  relatedHeading = "Related services",
+  location,
+}: ServiceDetailClientProps) {
   return (
     <main>
-      <ServiceHero service={service} />
-      <WhoForSection text={service.whoFor} title={service.title} />
+      <ServiceHero service={service} back={back} />
+      <WhoForSection
+        text={service.whoFor}
+        heading={service.whoForHeading ?? `Who our ${service.title} service is for`}
+      />
       <FeaturesSection features={service.features} heading={service.featuresHeading} />
       <TechnologiesSection technologies={service.technologies} heading={service.techHeading} />
       <ProcessSection process={service.process} />
       <EngagementSection models={service.engagement} />
       <CaseStudiesSection items={caseStudies} />
       <FAQSection faqs={service.faqs} title={service.title} />
-      <RelatedServicesSection items={related} />
-      <ServiceCTA title={service.title} />
+      <RelatedServicesSection items={related} heading={relatedHeading} />
+      {location && <LocationSection info={location} />}
+      <ServiceCTA title={service.title} cta={service.cta} />
     </main>
   );
 }
@@ -498,7 +549,7 @@ export default function ServiceDetailClient({ service, caseStudies, related }: S
 // Who It Is For
 // ===========================================
 
-function WhoForSection({ text, title }: { text: string; title: string }) {
+function WhoForSection({ text, heading }: { text: string; heading: string }) {
   return (
     <Section background="secondary" spacing="md">
       <div className="max-w-4xl mx-auto text-center">
@@ -506,7 +557,7 @@ function WhoForSection({ text, title }: { text: string; title: string }) {
           Who It Is For
         </span>
         <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-6">
-          Who our {title} service is for
+          {heading}
         </h2>
         <p className="text-white/70 text-lg leading-relaxed">{text}</p>
       </div>
@@ -595,18 +646,18 @@ function CaseStudiesSection({ items }: { items: ServiceCaseStudy[] }) {
 // Related Services
 // ===========================================
 
-function RelatedServicesSection({ items }: { items: RelatedService[] }) {
+function RelatedServicesSection({ items, heading }: { items: RelatedService[]; heading: string }) {
   if (items.length === 0) return null;
   return (
     <Section background="default" spacing="md">
       <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground text-center mb-8">
-        Related services
+        {heading}
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
         {items.map((r) => (
           <Link
-            key={r.slug}
-            href={`/services/${r.slug}`}
+            key={r.href}
+            href={r.href}
             className="group rounded-2xl border border-white/10 p-6 hover:border-gold/40 transition-colors"
           >
             <h3 className="text-lg font-heading font-semibold text-white group-hover:text-gold transition-colors mb-2 flex items-center gap-2">
@@ -615,6 +666,40 @@ function RelatedServicesSection({ items }: { items: RelatedService[] }) {
             <p className="text-white/60 text-sm leading-relaxed">{r.shortDescription}</p>
           </Link>
         ))}
+      </div>
+    </Section>
+  );
+}
+
+// ===========================================
+// Location (office address, phone, map)
+// ===========================================
+
+function LocationSection({ info }: { info: LocationInfo }) {
+  return (
+    <Section background="secondary" spacing="md">
+      <div className="max-w-4xl mx-auto rounded-2xl border border-white/10 bg-card-dark/40 p-8 md:p-10">
+        <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-6">{info.heading}</h2>
+        <ul className="space-y-4 text-white/70">
+          <li className="flex items-start gap-3">
+            <MapPin className="w-5 h-5 mt-0.5 shrink-0 text-gold" />
+            <a href={info.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">
+              {info.address}
+            </a>
+          </li>
+          <li className="flex items-start gap-3">
+            <Phone className="w-5 h-5 mt-0.5 shrink-0 text-gold" />
+            <a href={`tel:${info.phone.replace(/\s+/g, "")}`} className="hover:text-gold transition-colors">
+              {info.phone}
+            </a>
+          </li>
+          <li className="flex items-start gap-3">
+            <Mail className="w-5 h-5 mt-0.5 shrink-0 text-gold" />
+            <a href={`mailto:${info.email}`} className="hover:text-gold transition-colors">
+              {info.email}
+            </a>
+          </li>
+        </ul>
       </div>
     </Section>
   );

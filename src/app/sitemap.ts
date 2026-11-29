@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { services } from "@/content/services";
+import { hirePages } from "@/content/hire";
 import { getAllPosts } from "@/lib/content/blog";
 import { getAllProjects } from "@/lib/content/projects";
 
@@ -11,12 +12,14 @@ export const revalidate = 3600;
 type Entry = MetadataRoute.Sitemap[number];
 
 /** Date of the last content update to the static marketing pages. */
-const STATIC_PAGES_UPDATED = new Date("2026-11-27");
+const STATIC_PAGES_UPDATED = new Date("2026-11-29");
 
 /** Indexable top-level pages. Auth and admin pages are noindex, so they are left out. */
 const STATIC_PAGES: Array<{ path: string; priority: number; changeFrequency: Entry["changeFrequency"] }> = [
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/hire", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/software-company-kolkata", priority: 0.9, changeFrequency: "monthly" },
   { path: "/projects", priority: 0.8, changeFrequency: "monthly" },
   { path: "/about", priority: 0.8, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
@@ -67,6 +70,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: STATIC_PAGES_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.9,
+    })),
+    ...hirePages.map((h) => ({
+      url: `${base}/hire/${h.slug}`,
+      lastModified: STATIC_PAGES_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
     ...getAllProjects().map((p) => ({
       url: `${base}/projects/${p.slug}`,
