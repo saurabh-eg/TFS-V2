@@ -147,7 +147,7 @@ export const hirePages: HirePage[] = [
     technologies: ["Next.js", "React", "TypeScript", "Node.js", "MongoDB", "PostgreSQL", "Tailwind CSS", "Vercel", "AWS", "Cloudflare"],
     process: HIRE_PROCESS,
     engagement: HIRE_ENGAGEMENT,
-    projects: ["daytourguides", "semesterexamcom", "visittemples", "doctorhelp"],
+    projects: ["daytourguides", "semesterexamcom", "visittemples"],
     faqs: [
       {
         question: "Can you move our WordPress site to Next.js?",
@@ -179,13 +179,13 @@ export const hirePages: HirePage[] = [
     features: [
       { title: "Android and iOS apps", description: "One codebase for both stores, with screens built from your designs." },
       { title: "Booking and appointment apps", description: "Slots, bookings, payments, reminders and dashboards for customers and staff." },
-      { title: "Push notifications", description: "Reminders and updates sent at the right time, with Expo or Firebase." },
+      { title: "Push notifications", description: "Reminders and updates sent at the right time with Firebase Cloud Messaging." },
       { title: "API and back-end integration", description: "Connecting the app to your API, or building one with Node.js." },
       { title: "Store publishing", description: "Google Play and App Store listings, privacy pages and account-deletion requirements." },
       { title: "Updates and maintenance", description: "New features, SDK upgrades and fixes for an existing app." },
     ],
     techHeading: "React Native tools we work with",
-    technologies: ["React Native", "Expo", "TypeScript", "React Navigation", "Reanimated", "Firebase", "Node.js", "MongoDB", "REST APIs"],
+    technologies: ["React Native", "Expo", "Expo Router", "TypeScript", "Zustand", "TanStack Query", "Firebase", "Node.js", "MongoDB", "REST APIs"],
     process: HIRE_PROCESS,
     engagement: HIRE_ENGAGEMENT,
     projects: ["doctorhelp"],
@@ -229,7 +229,7 @@ export const hirePages: HirePage[] = [
     technologies: ["Node.js", "Express", "NestJS", "TypeScript", "MongoDB", "PostgreSQL", "Socket.IO", "JWT", "AWS", "PM2"],
     process: HIRE_PROCESS,
     engagement: HIRE_ENGAGEMENT,
-    projects: ["worksani", "daytourguides", "semesterexamcom", "eruditeeducare"],
+    projects: ["doctorhelp", "worksani", "daytourguides", "semesterexamcom", "eruditeeducare"],
     faqs: [
       {
         question: "Express or NestJS?",

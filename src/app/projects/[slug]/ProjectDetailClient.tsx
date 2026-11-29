@@ -141,7 +141,7 @@ function ProjectHero({ project }: { project: ProjectData }) {
               className="ml-4"
               icon={<ExternalLink className="w-5 h-5" />}
             >
-              Live Preview
+              {project.liveUrl.includes("play.google.com") ? "View on Google Play" : "Live Preview"}
             </AnimatedButton>
           )}
         </motion.div>
