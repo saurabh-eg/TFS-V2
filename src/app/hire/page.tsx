@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Section } from "@/components/layout/Section";
-import { ArrowRight, CheckCircle2 } from "@/components/icons";
+import { ArrowRight, SealCheck } from "@/components/icons";
 import { hirePages } from "@/content/hire";
 import { siteConfig } from "@/config/site";
 
@@ -100,8 +100,8 @@ export default function HireIndexPage() {
           </h2>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {reasons.map((r) => (
-              <li key={r} className="flex items-start gap-3 text-white/70">
-                <CheckCircle2 className="w-5 h-5 mt-0.5 shrink-0 text-gold" />
+              <li key={r} className="flex items-center gap-3 text-white/70">
+                <SealCheck className="w-6 h-6 shrink-0 text-gold" />
                 {r}
               </li>
             ))}

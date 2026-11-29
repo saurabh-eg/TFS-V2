@@ -51,7 +51,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       shortDescription: p.shortDescription,
       coverImage: p.coverImage,
     }));
-  const schemas = [
+  const schemas: object[] = [
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
@@ -73,6 +73,18 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       ...(project.technologies.length ? { keywords: project.technologies.join(", ") } : {}),
     },
   ];
+
+  if (project.faqs.length > 0) {
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: project.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    });
+  }
 
   return (
     <>

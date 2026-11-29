@@ -84,6 +84,37 @@ testimonial:
     We started in February and by April the app was working. Now patients here book doctors and lab tests from their phone instead of waiting at the clinic. The Tech Field Solution team was patient with all my changes. Really happy with their work.
   author: Shashwat Kumar
   role: Founder, Doctor Help
+faqs:
+  - question: How long did it take to build Doctor Help?
+    answer: >-
+      Work started in February 2026 and the first working version was ready in
+      April 2026, about ten weeks. We have kept adding features since then,
+      including clearer pricing, token numbers and doctor availability in
+      version 1.1.
+  - question: What technology is the Doctor Help app built with?
+    answer: >-
+      The app is built with React Native and Expo, the back end with Node.js,
+      Express and MongoDB, and the admin dashboard with React. Payments run
+      through Cashfree and push notifications through Firebase.
+  - question: Can the same app run on iPhone?
+    answer: >-
+      Yes. React Native builds Android and iOS from one codebase. Doctor Help
+      is published on Google Play today, and an iOS version can be released
+      from the same code.
+  - question: How are doctors and labs verified?
+    answer: >-
+      Doctors upload their documents and labs upload their registration and
+      other certificates. The client's team checks them in the admin dashboard
+      before anyone is listed in the app.
+  - question: How do patients pay and get a token?
+    answer: >-
+      Patients see the full price, including the service fee and any discount,
+      and pay online. Once the payment is confirmed the app gives them a token
+      number for their visit.
+  - question: Can you build a similar app for my clinic, lab or city?
+    answer: >-
+      Yes. We build booking apps for clinics, labs and healthcare startups.
+      After a free call we send a fixed quote with the scope and timeline.
 seoTitle: Doctor Help – Doctor & Lab Booking App Case Study
 seoDescription: >-
   How we built Doctor Help, a React Native app in Forbesganj, Bihar for booking

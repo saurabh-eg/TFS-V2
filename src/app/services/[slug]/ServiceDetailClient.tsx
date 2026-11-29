@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { CheckCircle2, ArrowRight, ArrowLeft, Plus, Minus, MapPin, Phone, Mail } from "@/components/icons";
+import { SealCheck, ArrowRight, ArrowLeft, Plus, Minus, MapPin, Phone, Mail } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -220,7 +220,7 @@ function FeatureCard({ feature, index }: { feature: ServiceFeature; index: numbe
 
       <div className="relative z-10">
         {/* Checkmark Icon - simple, no border */}
-        <CheckCircle2 className={`w-8 h-8 mb-5 transition-colors duration-300 ${index === 0 ? 'text-black' : 'text-gold group-hover:text-black'
+        <SealCheck className={`w-9 h-9 mb-5 transition-colors duration-300 ${index === 0 ? 'text-black [--tick-color:#e5b941]' : 'text-gold group-hover:text-black group-hover:[--tick-color:#e5b941]'
           }`} />
         <h3 className={`text-xl font-heading font-semibold mb-3 transition-colors duration-300 ${index === 0 ? 'text-black' : 'text-white group-hover:text-black'
           }`}>

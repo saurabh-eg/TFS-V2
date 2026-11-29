@@ -103,6 +103,21 @@ export const CheckCircle = icon(
   </>
 );
 export const CheckCircle2 = CheckCircle;
+/**
+ * Filled seal with a dark tick: the "premium" tick for feature lists.
+ * The seal takes the text colour (e.g. text-accent); the tick stays dark.
+ */
+export const SealCheck = icon(
+  "SealCheck",
+  <>
+    <path
+      d="M9.83 3.89Q12 1.8 14.17 3.89Q17.1 3.17 17.94 6.06Q20.83 6.9 20.11 9.83Q22.2 12 20.11 14.17Q20.83 17.1 17.94 17.94Q17.1 20.83 14.17 20.11Q12 22.2 9.83 20.11Q6.9 20.83 6.06 17.94Q3.17 17.1 3.89 14.17Q1.8 12 3.89 9.83Q3.17 6.9 6.06 6.06Q6.9 3.17 9.83 3.89Z"
+      fill="currentColor"
+      stroke="none"
+    />
+    <path d="m8.3 12.3 2.5 2.5 4.9-5.2" stroke="var(--tick-color, #0a0a0a)" strokeWidth="2.2" />
+  </>
+);
 /** Shield with a tick, for verified things (e.g. the MSME registration). */
 export const BadgeCheck = icon(
   "BadgeCheck",

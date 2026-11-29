@@ -19,6 +19,11 @@ export interface ProjectTestimonial {
   role: string;
 }
 
+export interface ProjectFAQ {
+  question: string;
+  answer: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -44,6 +49,7 @@ export interface Project {
   testimonial: ProjectTestimonial | null;
   seoTitle: string;
   seoDescription: string;
+  faqs: ProjectFAQ[];
 }
 
 const PROJECTS_DIR = path.join(process.cwd(), "content", "projects");
@@ -81,6 +87,11 @@ function readProject(file: string): Project {
     testimonial: t && t.quote ? { quote: str(t.quote), author: str(t.author), role: str(t.role) } : null,
     seoTitle: str(data.seoTitle),
     seoDescription: str(data.seoDescription),
+    faqs: Array.isArray(data.faqs)
+      ? data.faqs
+          .map((f: { question?: unknown; answer?: unknown }) => ({ question: str(f.question), answer: str(f.answer) }))
+          .filter((f: ProjectFAQ) => f.question && f.answer)
+      : [],
   };
 }
 

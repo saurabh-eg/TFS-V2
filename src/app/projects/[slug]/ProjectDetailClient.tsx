@@ -4,11 +4,11 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowLeft, ArrowRight, Quote, ExternalLink, Calendar, Clock, Building2, CheckCircle2 } from "@/components/icons";
+import { ArrowLeft, ArrowRight, Quote, ExternalLink, Calendar, Clock, Building2, SealCheck, Plus } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import type { Project, ProjectResult, ProjectTestimonial } from "@/lib/content/projects";
+import type { Project, ProjectResult, ProjectTestimonial, ProjectFAQ } from "@/lib/content/projects";
 import { categoryLabelByValue } from "../project-items";
 
 // ===========================================
@@ -268,14 +268,14 @@ function StorySection({ project }: { project: ProjectData }) {
             </div>
           )}
 
-          <div className="rounded-2xl border border-accent/30 bg-accent/5 p-6">
+          <div className="rounded-2xl border border-white/10 bg-card-dark/50 p-6">
             <h3 className="text-lg font-heading font-semibold text-foreground mb-2">Want something similar?</h3>
-            <p className="text-sm text-muted-foreground mb-4">
+            <p className="text-sm text-muted-foreground mb-5">
               Tell us what you need. After a free call we send a fixed quote.
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 text-accent font-semibold hover:underline"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-black hover:bg-accent/90 transition-colors"
             >
               Get a Fixed Quote <ArrowRight className="w-4 h-4" />
             </Link>
@@ -299,8 +299,8 @@ function FeaturesSection({ features }: { features: string[] }) {
       </h2>
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {features.map((feature) => (
-          <li key={feature} className="flex items-start gap-3 rounded-xl border border-white/5 bg-card-dark/40 p-4">
-            <CheckCircle2 className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+          <li key={feature} className="flex items-center gap-3 rounded-xl border border-white/5 bg-card-dark/40 p-4">
+            <SealCheck className="w-6 h-6 text-accent shrink-0" />
             <span className="text-foreground/90">{feature}</span>
           </li>
         ))}
@@ -332,6 +332,38 @@ function GallerySection({ gallery, title }: { gallery: string[]; title: string }
             />
           </div>
         ))}
+      </div>
+    </Section>
+  );
+}
+
+// ===========================================
+// FAQs (answers stay in the HTML, matching the FAQPage schema)
+// ===========================================
+
+function FAQSection({ faqs, title }: { faqs: ProjectFAQ[]; title: string }) {
+  if (faqs.length === 0) return null;
+  return (
+    <Section background="default" spacing="md">
+      <div className="max-w-3xl mx-auto">
+        <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-8 text-center">
+          {title} <span className="text-gold">FAQs</span>
+        </h2>
+        <div className="space-y-3">
+          {faqs.map((faq, i) => (
+            <details
+              key={faq.question}
+              className="group rounded-xl border border-white/10 bg-card-dark/40 open:border-gold/30 transition-colors"
+              open={i === 0}
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-left font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+                {faq.question}
+                <Plus className="w-5 h-5 shrink-0 text-gold transition-transform duration-300 group-open:rotate-45" />
+              </summary>
+              <p className="px-5 pb-5 text-muted-foreground leading-relaxed">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </Section>
   );
@@ -470,6 +502,7 @@ export default function ProjectDetailClient({ project, more }: ProjectDetailClie
       <FeaturesSection features={project.features} />
       {project.gallery.length > 0 && <GallerySection gallery={project.gallery} title={project.title} />}
       {project.testimonial && <TestimonialSection testimonial={project.testimonial} />}
+      <FAQSection faqs={project.faqs} title={project.title} />
       <MoreProjectsSection items={more} />
       <ProjectCTA />
     </main>

@@ -3,14 +3,7 @@
 import { useRef } from "react";
 import { team } from "@/content/team";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
-import {
-  AboutSection,
-  TestimonialsSection,
-  CTASection,
-  FAQSection,
-  StatsSection,
-  TextMarquee
-} from "@/components/sections";
+import { AboutSection, TestimonialsSection, CTASection, FAQSection, StatsSection, TextMarquee } from "@/components/sections";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
@@ -165,7 +158,7 @@ function TeamSection() {
             {/* Card */}
             <div className="relative overflow-hidden rounded-2xl bg-background-darker">
               {/* Image Container */}
-              <div className="relative aspect-[3/4] overflow-hidden">
+              <div className="relative aspect-3/4 overflow-hidden">
                 {member.image ? (
                   <Image
                     src={member.image}
@@ -175,7 +168,7 @@ function TeamSection() {
                     className="object-cover object-top transition-all duration-700 group-hover:scale-110 group-hover:brightness-75"
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#EB7416]/20 to-[#1a1a1a] flex items-center justify-center">
+                  <div className="absolute inset-0 bg-linear-to-br from-[#EB7416]/20 to-[#1a1a1a] flex items-center justify-center">
                     <span className="text-6xl font-heading font-bold text-accent/60">
                       {member.name.split(" ").map(n => n[0]).join("").slice(0, 2)}
                     </span>
@@ -183,7 +176,7 @@ function TeamSection() {
                 )}
 
                 {/* Hover Overlay with Social Icons */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
 
                 {/* Social Icons - Slide up on hover */}
                 <div className="absolute bottom-20 left-0 right-0 flex justify-center gap-3 translate-y-10 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out">

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView, type Variants, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
-import { CheckCircle2 } from "@/components/icons";
+import { SealCheck } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -189,9 +189,7 @@ export function AboutSection() {
                 animate={isInView ? "visible" : "hidden"}
                 className="flex items-center gap-2"
               >
-                <div className="w-5 h-5 rounded-full bg-secondary flex items-center justify-center shrink-0 border border-white/5">
-                  <CheckCircle2 className="w-3 h-3 text-accent" />
-                </div>
+                <SealCheck className="w-5 h-5 text-accent shrink-0" />
                 <span className="text-foreground text-sm font-medium">{feature}</span>
               </motion.div>
             ))}

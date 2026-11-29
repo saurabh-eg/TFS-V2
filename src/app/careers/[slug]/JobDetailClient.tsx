@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowLeft, MapPin, Briefcase, CheckCircle2, ArrowUpRight, Upload, Users, Receipt } from "@/components/icons";
+import { ArrowLeft, MapPin, Briefcase, SealCheck, ArrowUpRight, Upload, Users, Receipt } from "@/components/icons";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -269,7 +269,7 @@ export function JobDetailClient({ job }: { job: Job }) {
                             <ul className="grid sm:grid-cols-2 gap-4">
                                 {job.requirements.map((item, i) => (
                                     <li key={i} className="bg-card-dark border border-white/5 p-5 rounded-xl flex items-start gap-3 hover:border-gold/30 transition-all group hover:-translate-y-1 duration-300">
-                                        <CheckCircle2 className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                                        <SealCheck className="w-6 h-6 text-gold shrink-0" />
                                         <span className="text-muted-foreground text-sm leading-relaxed group-hover:text-white transition-colors">{item}</span>
                                     </li>
                                 ))}
@@ -351,7 +351,7 @@ export function JobDetailClient({ job }: { job: Job }) {
                                 <ul className="space-y-4">
                                     {job.benefits.map((benefit, i) => (
                                         <li key={i} className="flex items-start gap-3">
-                                            <CheckCircle2 className="w-4 h-4 text-gold/70 mt-0.5 shrink-0" />
+                                            <SealCheck className="w-5 h-5 text-gold shrink-0" />
                                             <span className="text-sm text-gray-300">{benefit}</span>
                                         </li>
                                     ))}
