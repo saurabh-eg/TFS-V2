@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ProjectDetailClient from "./ProjectDetailClient";
+import ProjectDetailClient, { type MoreProject } from "./ProjectDetailClient";
 import { getAllProjects, getProject } from "@/lib/content/projects";
 import { siteConfig } from "@/config/site";
 
@@ -38,6 +38,19 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   if (!project) notFound();
 
   const url = `${siteConfig.url}/projects/${project.slug}`;
+
+  // Three other case studies, same industry first.
+  const more: MoreProject[] = getAllProjects()
+    .filter((p) => p.slug !== project.slug)
+    .sort((a, b) => Number(b.industry === project.industry) - Number(a.industry === project.industry))
+    .slice(0, 3)
+    .map((p) => ({
+      slug: p.slug,
+      title: p.title,
+      industry: p.industry,
+      shortDescription: p.shortDescription,
+      coverImage: p.coverImage,
+    }));
   const schemas = [
     {
       "@context": "https://schema.org",
@@ -66,7 +79,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       {schemas.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
-      <ProjectDetailClient project={project} />
+      <ProjectDetailClient project={project} more={more} />
     </>
   );
 }

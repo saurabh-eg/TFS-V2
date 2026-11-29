@@ -277,14 +277,17 @@ export function TestimonialsSection() {
                           <div className="text-white font-bold text-xl tracking-tight">
                             {currentTestimonial.clientName}
                           </div>
-                          {currentTestimonial.company && (
-                            <div className="text-[#EB7416] font-semibold text-sm">
-                              {currentTestimonial.company}
-                            </div>
-                          )}
-                          {currentTestimonial.clientRole && (
-                            <div className="text-[#bcbdb9] text-sm">
-                              {currentTestimonial.clientRole}
+                          {(currentTestimonial.clientRole || currentTestimonial.company) && (
+                            <div className="text-sm">
+                              {currentTestimonial.clientRole && (
+                                <span className="text-[#bcbdb9]">{currentTestimonial.clientRole}</span>
+                              )}
+                              {currentTestimonial.clientRole && currentTestimonial.company && (
+                                <span className="text-[#bcbdb9]">, </span>
+                              )}
+                              {currentTestimonial.company && (
+                                <span className="text-[#EB7416] font-semibold">{currentTestimonial.company}</span>
+                              )}
                             </div>
                           )}
                         </div>

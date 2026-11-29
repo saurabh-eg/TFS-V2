@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowLeft, Quote, ExternalLink, Calendar, Clock, Building2 } from "@/components/icons";
+import { ArrowLeft, ArrowRight, Quote, ExternalLink, Calendar, Clock, Building2, CheckCircle2 } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -33,8 +33,18 @@ function Paragraphs({ text, className }: { text: string; className?: string }) {
   );
 }
 
+/** Another case study, linked at the bottom of the page. */
+export interface MoreProject {
+  slug: string;
+  title: string;
+  industry: string;
+  shortDescription: string;
+  coverImage: string;
+}
+
 interface ProjectDetailClientProps {
   project: ProjectData;
+  more: MoreProject[];
 }
 
 // ===========================================
@@ -102,7 +112,7 @@ function ProjectHero({ project }: { project: ProjectData }) {
           </h1>
 
           <p className="text-muted-foreground text-lg md:text-xl leading-relaxed mb-8">
-            {project.overview || project.shortDescription}
+            {project.shortDescription || project.overview}
           </p>
 
           {/* Project Meta */}
@@ -170,136 +180,131 @@ function ProjectHero({ project }: { project: ProjectData }) {
 }
 
 // ===========================================
-// Challenge & Solution Section
+// Results strip (numbers first: buyers skim)
 // ===========================================
 
-function ChallengeSection({ project }: { project: ProjectData }) {
-  const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-
+function ResultsStrip({ results }: { results: Result[] }) {
+  if (results.length === 0) return null;
+  const cols = results.length >= 4 ? "lg:grid-cols-4" : results.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2";
   return (
-    <Section background="secondary" spacing="md">
-      <motion.div
-        ref={ref}
-        style={prefersReducedMotion ? {} : { opacity, y }}
-        className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16"
-      >
-        {/* Challenge */}
-        <div className="bg-card-dark border border-white/5 rounded-2xl p-8 lg:p-10">
-          <h2 className="text-2xl font-heading font-bold text-foreground mb-4">
-            The <span className="text-gold">Challenge</span>
-          </h2>
-          <div className="space-y-4">
-            <Paragraphs text={project.challenge} className="text-muted-foreground leading-relaxed" />
+    <Section background="secondary" spacing="sm">
+      <div className={`grid grid-cols-2 ${cols} gap-4 lg:gap-6`}>
+        {results.map((result) => (
+          <div key={result.label} className="text-center p-5 lg:p-6 bg-card-dark/50 rounded-2xl border border-white/5">
+            <div className="text-3xl lg:text-4xl font-bold text-accent mb-1">{result.metric}</div>
+            <div className="text-sm text-muted-foreground">{result.label}</div>
           </div>
-        </div>
-
-        {/* Solution */}
-        <div className="bg-card-dark border border-white/5 rounded-2xl p-8 lg:p-10">
-          <h2 className="text-2xl font-heading font-bold text-foreground mb-4">
-            Our <span className="text-accent">Solution</span>
-          </h2>
-          <div className="space-y-4">
-            <Paragraphs text={project.solution} className="text-muted-foreground leading-relaxed" />
-          </div>
-        </div>
-      </motion.div>
+        ))}
+      </div>
     </Section>
   );
 }
 
 // ===========================================
-// Results Section
+// Story (overview, challenge, solution, outcome) + facts sidebar
 // ===========================================
 
-function ResultsSection({ results, outcome }: { results: Result[]; outcome: string }) {
-  const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
+function StorySection({ project }: { project: ProjectData }) {
+  const blocks = [
+    { id: "overview", title: <>Project <span className="text-gold">Overview</span></>, text: project.overview },
+    { id: "challenge", title: <>The <span className="text-gold">Challenge</span></>, text: project.challenge },
+    { id: "solution", title: <>Our <span className="text-accent">Solution</span></>, text: project.solution },
+    { id: "outcome", title: <>The <span className="text-accent">Outcome</span></>, text: project.outcome },
+  ].filter((b) => b.text);
 
+  const facts: Array<[string, string]> = (
+    [
+      ["Client", project.client],
+      ["Industry", project.industry],
+      ["Type", categoryLabelByValue[project.category] || project.category],
+      ["Year", project.year],
+      ["Timeline", project.duration],
+    ] as Array<[string, string]>
+  ).filter(([, value]) => Boolean(value));
+
+  // Not wrapped in <Section>: its overflow-hidden would stop the sidebar from sticking.
   return (
-    <Section background="default" spacing="md">
-      <motion.div
-        ref={ref}
-        style={prefersReducedMotion ? {} : { opacity, y }}
-      >
-        <div className="text-center mb-12">
-          <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-            {"// Results"}
-          </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground">
-            Impact & <span className="text-accent">Outcomes</span>
-          </h2>
-          {outcome && (
-            <div className="max-w-3xl mx-auto mt-6 space-y-4">
-              <Paragraphs text={outcome} className="text-muted-foreground text-lg leading-relaxed" />
+    <div className="bg-background py-16 md:py-24 w-full max-w-[1320px] mx-auto px-6 md:px-12 xl:px-16">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16">
+        <div className="lg:col-span-2 space-y-12">
+          {blocks.map((block) => (
+            <div key={block.id} id={block.id}>
+              <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4">{block.title}</h2>
+              <div className="space-y-4 max-w-3xl">
+                <Paragraphs text={block.text} className="text-muted-foreground text-lg leading-relaxed" />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <aside className="lg:sticky lg:top-28 self-start space-y-6">
+          {facts.length > 0 && (
+            <div className="rounded-2xl border border-white/10 bg-card-dark/50 p-6">
+              <h3 className="text-lg font-heading font-semibold text-foreground mb-4">Project details</h3>
+              <dl className="text-sm">
+                {facts.map(([label, value]) => (
+                  <div key={label} className="flex justify-between gap-4 py-3 border-b border-white/5 last:border-0">
+                    <dt className="text-muted-foreground">{label}</dt>
+                    <dd className="text-foreground text-right">{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           )}
-        </div>
 
-        {results.length > 0 && <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {results.map((result, index) => (
-            <motion.div
-              key={result.label}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.6 }}
-              className="text-center p-6 lg:p-8 bg-card-dark/50 rounded-2xl border border-white/5"
+          {project.technologies.length > 0 && (
+            <div className="rounded-2xl border border-white/10 bg-card-dark/50 p-6">
+              <h3 className="text-lg font-heading font-semibold text-foreground mb-4">Technologies</h3>
+              <div className="flex flex-wrap gap-2">
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 bg-background border border-white/10 rounded-full text-sm text-foreground/90"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="rounded-2xl border border-accent/30 bg-accent/5 p-6">
+            <h3 className="text-lg font-heading font-semibold text-foreground mb-2">Want something similar?</h3>
+            <p className="text-sm text-muted-foreground mb-4">
+              Tell us what you need. After a free call we send a fixed quote.
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 text-accent font-semibold hover:underline"
             >
-              <div className="text-3xl lg:text-4xl font-bold text-accent mb-2">{result.metric}</div>
-              <div className="text-sm text-muted-foreground">{result.label}</div>
-            </motion.div>
-          ))}
-        </div>}
-      </motion.div>
-    </Section>
+              Get a Fixed Quote <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </aside>
+      </div>
+    </div>
   );
 }
 
 // ===========================================
-// Technologies & Features Section
+// Features
 // ===========================================
 
-function TechFeaturesSection({ project }: { project: ProjectData }) {
-  const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-
+function FeaturesSection({ features }: { features: string[] }) {
+  if (features.length === 0) return null;
   return (
     <Section background="secondary" spacing="md">
-      <motion.div
-        ref={ref}
-        style={prefersReducedMotion ? {} : { opacity, y }}
-        className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16"
-      >
-        {/* Technologies */}
-        <div>
-          <h3 className="text-2xl font-heading font-bold text-foreground mb-6">
-            Technologies <span className="text-accent">Used</span>
-          </h3>
-          <div className="flex flex-wrap gap-3">
-            {project.technologies.map((tech) => (
-              <span
-                key={tech}
-                className="px-4 py-2 bg-card-dark border border-white/10 rounded-full text-foreground font-medium"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Features */}
-        <div>
-          <h3 className="text-2xl font-heading font-bold text-foreground mb-6">
-            Key <span className="text-gold">Features</span>
-          </h3>
-          <ul className="space-y-3">
-            {project.features.map((feature) => (
-              <li key={feature} className="flex items-start gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2.5 shrink-0" />
-                <span className="text-muted-foreground">{feature}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </motion.div>
+      <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-8">
+        What we <span className="text-gold">built</span>
+      </h2>
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {features.map((feature) => (
+          <li key={feature} className="flex items-start gap-3 rounded-xl border border-white/5 bg-card-dark/40 p-4">
+            <CheckCircle2 className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+            <span className="text-foreground/90">{feature}</span>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }
@@ -309,39 +314,73 @@ function TechFeaturesSection({ project }: { project: ProjectData }) {
 // ===========================================
 
 function GallerySection({ gallery, title }: { gallery: string[]; title: string }) {
-  const { ref, opacity, y, prefersReducedMotion } = useScrollAnimation();
-
+  const cols = gallery.length === 1 ? "" : gallery.length === 2 || gallery.length === 4 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3";
   return (
-    <Section background="default" spacing="lg">
-      <motion.div
-        ref={ref}
-        style={prefersReducedMotion ? {} : { opacity, y }}
-      >
-        <h3 className="text-2xl font-heading font-bold text-foreground mb-8 text-center">
-          Project <span className="text-accent">Gallery</span>
-        </h3>
+    <Section background="default" spacing="md">
+      <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-8">
+        Project <span className="text-accent">Gallery</span>
+      </h2>
+      <div className={`grid grid-cols-1 ${cols} gap-6`}>
+        {gallery.map((image, index) => (
+          <div key={image} className="relative aspect-4/3 rounded-xl overflow-hidden border border-white/5">
+            <Image
+              src={image}
+              alt={`${title} screenshot ${index + 1}`}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {gallery.map((image, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.6 }}
-              className="relative aspect-4/3 rounded-xl overflow-hidden"
-            >
+// ===========================================
+// More case studies
+// ===========================================
+
+function MoreProjectsSection({ items }: { items: MoreProject[] }) {
+  if (items.length === 0) return null;
+  return (
+    <Section background="secondary" spacing="md">
+      <div className="flex items-end justify-between gap-4 mb-8">
+        <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground">
+          More case <span className="text-gold">studies</span>
+        </h2>
+        <Link href="/projects" className="text-sm text-accent hover:underline whitespace-nowrap">
+          All projects
+        </Link>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {items.map((p) => (
+          <Link
+            key={p.slug}
+            href={`/projects/${p.slug}`}
+            className="group rounded-2xl overflow-hidden border border-white/10 bg-card-dark/40 hover:border-gold/40 transition-colors"
+          >
+            <div className="relative aspect-video overflow-hidden">
               <Image
-                src={image}
-                alt={`${title} screenshot ${index + 1}`}
+                src={p.coverImage}
+                alt={p.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover hover:scale-105 transition-transform duration-500"
+                className="object-cover group-hover:scale-105 transition-transform duration-500"
               />
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
+            </div>
+            <div className="p-5">
+              {p.industry && (
+                <p className="text-xs font-semibold uppercase tracking-wider text-gold/80 mb-2">{p.industry}</p>
+              )}
+              <h3 className="text-lg font-heading font-semibold text-white group-hover:text-gold transition-colors mb-2">
+                {p.title}
+              </h3>
+              <p className="text-white/60 text-sm leading-relaxed line-clamp-2">{p.shortDescription}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
     </Section>
   );
 }
@@ -422,17 +461,16 @@ function ProjectCTA() {
 // Main Component
 // ===========================================
 
-export default function ProjectDetailClient({ project }: ProjectDetailClientProps) {
+export default function ProjectDetailClient({ project, more }: ProjectDetailClientProps) {
   return (
     <main>
       <ProjectHero project={project} />
-      <ChallengeSection project={project} />
-      {(project.results.length > 0 || project.outcome) && (
-        <ResultsSection results={project.results} outcome={project.outcome} />
-      )}
-      <TechFeaturesSection project={project} />
+      <ResultsStrip results={project.results} />
+      <StorySection project={project} />
+      <FeaturesSection features={project.features} />
       {project.gallery.length > 0 && <GallerySection gallery={project.gallery} title={project.title} />}
       {project.testimonial && <TestimonialSection testimonial={project.testimonial} />}
+      <MoreProjectsSection items={more} />
       <ProjectCTA />
     </main>
   );
