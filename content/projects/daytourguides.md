@@ -29,7 +29,7 @@ solution: |-
 
   Guides and tour companies get their own dashboard: they list tours, upload documents for verification, manage bookings and track their payouts. The admin team runs bookings, payouts, users, reviews and content from one panel. Blog posts can be scheduled to publish on their own, content is translated with Google Cloud Translation, and the Instagram feed refreshes itself.
 
-  In 2026, as the platform grew, we split it into two parts: the Next.js website and a separate NestJS API. We moved it over one area at a time and moved bookings and payments last, so travellers could keep booking the whole time. The website no longer holds any database access or secrets, tests make sure the two sides stay in step, and staging and production are deployed separately, with an automatic rollback if a release fails.
+  In 2026, as the platform grew, we split it into two parts: the Next.js website and a separate NestJS API. We moved it over one area at a time, starting with the public pages, then sign-in, bookings and payments, and the dashboards last. On the new setup the website holds no database access or secrets, tests make sure the two sides stay in step, and staging and production are deployed separately, with an automatic rollback if a release fails. The new API runs on staging first, so the live site keeps taking bookings while each part is tested.
 outcome: >-
   DayTourGuides has been live since October 2025 and has taken 500+ bookings
   across 36 tours. The new API architecture lets us add features without
@@ -101,7 +101,7 @@ faqs:
     answer: >-
       The first version kept the website and the server code in one app. As
       the platform grew, we moved the server code into a separate NestJS API.
-      It is safer, because the website holds no database access or secrets,
+      It is safer, because the website no longer needs database access or secrets,
       and new features can be tested on staging before they reach live
       bookings.
   - question: How do guides join and get paid?
