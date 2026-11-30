@@ -20,10 +20,10 @@ interface DataPacket {
 }
 
 const initialPackets: DataPacket[] = [
-  { id: "pkt-1", name: "route_buffer.bin", size: "4.2 KB", color: "bg-accent", status: "Corrupt", x: 40, y: 30 },
-  { id: "pkt-2", name: "auth_token.jwt", size: "1.8 KB", color: "bg-gold", status: "Expired", x: 180, y: 70 },
-  { id: "pkt-3", name: "user_session.db", size: "124 KB", color: "bg-red-500", status: "Orphaned", x: 90, y: 120 },
-  { id: "pkt-4", name: "caffeine_level.sys", size: "0.1 KB", color: "bg-emerald-500", status: "Critical Low", x: 220, y: 140 },
+  { id: "pkt-1", name: "route_buffer.bin", size: "4.2 KB", color: "bg-accent", status: "Corrupt", x: 16, y: 20 },
+  { id: "pkt-2", name: "auth_token.jwt", size: "1.8 KB", color: "bg-gold", status: "Expired", x: 140, y: 56 },
+  { id: "pkt-3", name: "user_session.db", size: "124 KB", color: "bg-red-500", status: "Orphaned", x: 24, y: 96 },
+  { id: "pkt-4", name: "caffeine_level.sys", size: "0.1 KB", color: "bg-emerald-500", status: "Critical Low", x: 120, y: 120 },
 ];
 
 export default function NotFoundClient() {
@@ -224,7 +224,7 @@ export default function NotFoundClient() {
                     Lost Packets Field
                   </h3>
                 </div>
-                <span className="text-2xs font-mono text-muted-foreground">
+                <span className="hidden sm:inline text-2xs font-mono text-muted-foreground">
                   CONTAINMENT_ACTIVE
                 </span>
               </div>
@@ -353,14 +353,14 @@ export default function NotFoundClient() {
 
               {/* Command Input Area */}
               <form onSubmit={handleCommand} className="bg-black/50 border-t border-white/5 px-4 py-3 flex items-center gap-2">
-                <span className="text-accent font-mono text-xs select-none">tfs-admin@node-rescue ~ %</span>
+                <span className="text-accent font-mono text-xs select-none whitespace-nowrap"><span className="hidden sm:inline">tfs-admin@node-rescue </span>~ %</span>
 
                 <input
                   type="text"
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   disabled={isScanning || redirectCountdown !== null}
-                  placeholder={isScanning ? "Diagnostic running..." : "Type 'scan', 'home', or 'help'..."}
+                  placeholder={isScanning ? "Diagnostic running..." : "Type scan, home or help"}
                   className="flex-1 bg-transparent text-foreground border-0 focus:ring-0 outline-none text-xs md:text-sm font-mono p-0 h-6 selection:bg-accent/40 selection:text-white"
                   autoFocus
                 />

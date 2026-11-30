@@ -31,7 +31,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat with us on WhatsApp"
-                className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full shadow-xl transition-transform hover:scale-110 active:scale-95"
+                className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-xl transition-transform hover:scale-110 active:scale-95"
                 style={{ background: "#25D366" }}
             >
                 <svg viewBox="0 0 24 24" fill="white" width="28" height="28" aria-hidden="true">

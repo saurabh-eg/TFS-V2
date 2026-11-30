@@ -146,7 +146,8 @@ function SmallBlogCard({ post, prefersReducedMotion, index }: SmallBlogCardProps
                     <span className="px-2 py-0.5 bg-gold text-background text-xs font-medium rounded-full">
                         {postCategory}
                     </span>
-                    <span>By {authorName}</span>
+                    {/* Hidden on phones: the narrow column wrapped it over three lines. */}
+                    <span className="hidden sm:inline whitespace-nowrap">By {authorName}</span>
                 </div>
 
                 {/* Title */}

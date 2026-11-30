@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowLeft, MapPin, Briefcase, SealCheck, ArrowUpRight, Upload, Users, Receipt } from "@/components/icons";
+import { ArrowLeft, MapPin, Briefcase, SealCheck, ArrowUpRight, Upload, Users, Clock } from "@/components/icons";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -181,13 +181,13 @@ export function JobDetailClient({ job }: { job: Job }) {
                                 </div>
                                 <div className="bg-[#1e2939] rounded-[32px] border border-white/10 p-8 flex flex-col items-center gap-3 hover:bg-gold hover:text-black transition-all group md:scale-105 z-20 shadow-2xl shadow-gold/10">
                                     <Briefcase className="w-5 h-5 text-gold group-hover:text-black transition-colors" />
-                                    <span className="text-[9px] text-white/40 group-hover:text-black/60 uppercase tracking-[0.2em] font-black">Contract</span>
+                                    <span className="text-[9px] text-white/40 group-hover:text-black/60 uppercase tracking-[0.2em] font-black">Experience</span>
                                     <span className="text-white group-hover:text-black font-bold text-xl tracking-tight">{job.experience}</span>
                                 </div>
                                 <div className="bg-[#1e2939] rounded-[32px] border border-white/5 p-8 flex flex-col items-center gap-3 hover:bg-[#263548] transition-colors group">
-                                    <Receipt className="w-5 h-5 text-gold/60 group-hover:text-gold transition-colors" />
-                                    <span className="text-[9px] text-white/30 uppercase tracking-[0.2em] font-black">Package</span>
-                                    <span className="text-white font-bold text-xl tracking-tight">Enterprise</span>
+                                    <Clock className="w-5 h-5 text-gold/60 group-hover:text-gold transition-colors" />
+                                    <span className="text-[9px] text-white/30 uppercase tracking-[0.2em] font-black">Job Type</span>
+                                    <span className="text-white font-bold text-xl tracking-tight">{job.type}</span>
                                 </div>
                             </motion.div>
                         </motion.div>
@@ -216,7 +216,7 @@ export function JobDetailClient({ job }: { job: Job }) {
                             <div className="text-read prose prose-invert prose-lg text-muted-foreground leading-relaxed max-w-none">
                                 <p>{job.description}</p>
                                 <p>
-                                    We believe in building products that matter. As a {job.title}, you&apos;ll play a crucial role in shaping our technology and culture. You will work with a team of passionate individuals who are dedicated to excellence.
+                                    You&apos;ll work on live client projects, such as web platforms, mobile apps and APIs for clients in India and abroad, with code reviews and a real say in how things are built.
                                 </p>
                             </div>
                         </section>

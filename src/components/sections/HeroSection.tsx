@@ -216,7 +216,7 @@ export function HeroSection() {
         <div className="flex-1 flex items-center">
           {/* Aligned with header: same container padding + matching left margin for logo alignment */}
           <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16">
-            <div className="max-w-5xl pt-28 md:pt-44 pb-32 md:pb-48">
+            <div className="max-w-5xl pt-28 md:pt-44 pb-10 md:pb-48">
               {/* Hero text renders visible in the server HTML (it is the LCP element), so no entrance animation */}
               <motion.div
                 variants={containerVariants}
@@ -261,8 +261,8 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Feature Cards - Mobile: Bottom stacked, Desktop: Bottom Right */}
-        <div className="absolute bottom-8 md:bottom-20 lg:bottom-24 left-0 right-0 z-20">
+        {/* Feature Cards - Mobile: stacked below the button (in the flow, so they never cover it); Desktop: bottom right */}
+        <div className="relative pb-10 md:pb-0 md:absolute md:bottom-20 lg:bottom-24 left-0 right-0 z-20">
           <div className="w-full max-w-330 mx-auto px-4 sm:px-6 md:px-12 xl:px-16">
             <div className="flex flex-col md:flex-row gap-3 md:gap-4 justify-center lg:justify-end">
               {featureCards.map((card, index) => (

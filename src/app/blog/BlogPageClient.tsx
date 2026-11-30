@@ -163,7 +163,8 @@ function SmallBlogCard({ post, index }: { post: BlogCard; index: number }) {
           <span className="px-2 py-0.5 bg-gold text-background text-xs font-medium rounded-full">
             {post.categoryLabel}
           </span>
-          <span>By {post.author}</span>
+          {/* Hidden on phones: the narrow column wrapped it over three lines. */}
+                    <span className="hidden sm:inline whitespace-nowrap">By {post.author}</span>
         </div>
 
         {/* Title */}

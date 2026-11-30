@@ -223,7 +223,7 @@ export function Footer() {
       <div className="w-full max-w-330 mx-auto px-6 md:px-12 xl:px-16 overflow-hidden">
         <motion.div
           style={{ y: bigTextY, opacity: bigTextOpacity }}
-          className="w-full pb-8 md:pb-12"
+          className="w-full pb-24 sm:pb-8 md:pb-12"
         >
           <h2 className="text-[10vw] md:text-[12vw] lg:text-[10vw] font-heading font-bold text-white/[0.07] leading-none tracking-tighter text-center select-none">
             TechFieldSolution

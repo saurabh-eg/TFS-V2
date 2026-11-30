@@ -106,7 +106,7 @@ export function CTASection() {
       spacing="xl"
       className="relative overflow-hidden bg-background pt-0 lg:pt-24"
     >
-      <div ref={containerRef} className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between min-h-150 pb-16 pt-0 lg:py-0 gap-16 lg:gap-20">
+      <div ref={containerRef} className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between lg:min-h-150 pb-16 pt-0 lg:py-0 gap-10 lg:gap-20">
 
         {/* Title Group - Left on Desktop */}
         <motion.div
@@ -159,7 +159,7 @@ export function CTASection() {
           whileInView={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="relative w-full max-w-[320px] lg:max-w-125 aspect-square flex items-center justify-center order-2 my-8 lg:my-0"
+          className="relative w-full max-w-125 aspect-square hidden lg:flex items-center justify-center order-2"
         >
 
           <div
@@ -259,13 +259,35 @@ export function CTASection() {
           </div>
         </motion.div>
 
+        {/* Phones and tablets: the orbit needs room, so the industries are plain links instead. */}
+        <div className="lg:hidden order-2 w-full max-w-md flex flex-col items-center gap-6">
+          <div className="flex flex-wrap justify-center gap-3">
+            {orbitItems.map((item) => (
+              <Link
+                key={item.id}
+                href={item.href}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-card-dark/60 px-4 py-2 text-sm font-medium text-foreground hover:border-gold/40 hover:text-gold transition-colors"
+              >
+                {item.label}
+                <ArrowUpRight className="w-3.5 h-3.5 text-accent" />
+              </Link>
+            ))}
+          </div>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-black hover:bg-accent transition-colors"
+          >
+            Get a Free Demo <ArrowUpRight className="w-4 h-4" />
+          </Link>
+        </div>
+
         {/* Mobile Support Text - visible only on mobile/tablet */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-center px-4 relative z-20 order-3 lg:hidden mt-8"
+          className="text-center px-4 relative z-20 order-3 lg:hidden"
         >
           <p className="text-muted-foreground text-md italic">
             First client? Get a <span className="text-gold font-bold">FREE HOMEPAGE DEMO</span> to see our magic!

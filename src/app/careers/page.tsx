@@ -97,7 +97,7 @@ export default function CareersPage() {
                                 className="inline-flex items-center gap-2 mb-8"
                             >
                                 <span className="text-[#e5b941] font-medium tracking-widest uppercase text-sm">
-                                    {" Our Services"}
+                                    Careers
                                 </span>
                             </motion.div>
 
@@ -144,7 +144,7 @@ export default function CareersPage() {
                                 </div>
 
                                 {/* 2x2 Grid of Benefits with Gaps */}
-                                <div className="grid grid-cols-2 gap-4 p-4 bg-[#111]">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-[#111]">
                                     {perks.map((perk, i) => (
                                         <div
                                             key={perk.title}
@@ -160,7 +160,7 @@ export default function CareersPage() {
                                             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/30 opacity-90 transition-opacity" />
 
                                             {/* Content */}
-                                            <div className="relative p-6 flex flex-col min-h-[180px] justify-end">
+                                            <div className="relative p-6 flex flex-col min-h-[140px] sm:min-h-[180px] justify-end">
                                                 <h4 className="text-lg font-bold text-white mb-1 group-hover:text-[#e5b941] transition-colors">{perk.title}</h4>
                                                 <p className="text-sm text-[#bababa] font-medium leading-relaxed">{perk.desc}</p>
                                             </div>

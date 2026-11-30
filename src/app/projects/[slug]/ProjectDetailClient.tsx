@@ -144,23 +144,25 @@ function ProjectHero({ project }: { project: ProjectData }) {
             )}
           </div>
 
-          <AnimatedButton href="/contact" size="md">
-            Start Similar Project
-          </AnimatedButton>
-
-          {project.liveUrl && (
-            <AnimatedButton
-              href={project.liveUrl}
-              size="md"
-              variant="outline"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-4"
-              icon={<ExternalLink className="w-5 h-5" />}
-            >
-              {project.liveUrl.includes("play.google.com") ? "View on Google Play" : "Live Preview"}
+          {/* One row on wide screens; on phones the buttons wrap and stay left-aligned. */}
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <AnimatedButton href="/contact" size="md">
+              Start Similar Project
             </AnimatedButton>
-          )}
+
+            {project.liveUrl && (
+              <AnimatedButton
+                href={project.liveUrl}
+                size="md"
+                variant="outline"
+                target="_blank"
+                rel="noopener noreferrer"
+                icon={<ExternalLink className="w-5 h-5" />}
+              >
+                {project.liveUrl.includes("play.google.com") ? "View on Google Play" : "Live Preview"}
+              </AnimatedButton>
+            )}
+          </div>
         </motion.div>
 
         {/* Hero Image */}

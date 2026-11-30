@@ -191,17 +191,17 @@ body {
 /*
  * .text-read: justified long-form text (blog posts, case studies, FAQs, legal).
  * Opt-in on purpose: short card text and centered blurbs look worse justified.
- * Phones also hyphenate, so narrow lines don't open wide gaps.
+ * Tablets and up only: a phone line holds ~40 characters, so justifying it
+ * opens wide gaps between words. Phones keep normal left-aligned text.
  */
 @layer components {
   .text-read {
-    text-align: justify;
     text-wrap: pretty;
   }
 
-  @media (max-width: 639px) {
+  @media (min-width: 640px) {
     .text-read {
-      hyphens: auto;
+      text-align: justify;
     }
   }
 }

@@ -215,7 +215,8 @@ export function TestimonialsSection() {
                   >
                     <div className="grid grid-cols-1 md:grid-cols-12 items-stretch text-left">
                       {/* Left Side: Client Image/Video (Col 5) */}
-                      <div className="md:col-span-5 relative min-h-[320px] md:min-h-[480px] overflow-hidden">
+                      {/* Without a photo or video this panel is only a placeholder letter, so phones skip it. */}
+                      <div className={`md:col-span-5 relative min-h-[320px] md:min-h-[480px] overflow-hidden ${currentTestimonial.image || currentTestimonial.videoUrl ? "" : "hidden md:block"}`}>
                         {currentTestimonial.image ? (
                           <Image
                             src={currentTestimonial.image}
@@ -273,7 +274,16 @@ export function TestimonialsSection() {
                         </div>
 
                         {/* Client Info Stack - Left Aligned */}
-                        <div className="space-y-1 pt-4 border-t border-white/5">
+                        <div className="flex items-center gap-4 pt-4 border-t border-white/5">
+                          {!currentTestimonial.image && !currentTestimonial.videoUrl && (
+                            <span
+                              aria-hidden="true"
+                              className="md:hidden w-11 h-11 shrink-0 rounded-full bg-gold/15 text-gold font-heading font-bold text-lg flex items-center justify-center uppercase"
+                            >
+                              {currentTestimonial.clientName.charAt(0)}
+                            </span>
+                          )}
+                          <div className="space-y-1">
                           <div className="text-white font-bold text-xl tracking-tight">
                             {currentTestimonial.clientName}
                           </div>
@@ -290,6 +300,7 @@ export function TestimonialsSection() {
                               )}
                             </div>
                           )}
+                          </div>
                         </div>
                       </div>
                     </div>

@@ -27,7 +27,7 @@ function AboutHero() {
           transition={{ duration: prefersReducedMotion ? 0.1 : 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
           <span className="text-gold text-sm font-medium tracking-wider uppercase mb-4 block">
-            Est. 2024
+            Est. 2025
           </span>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
             Building Digital Solutions That Drive{" "}
@@ -37,7 +37,7 @@ function AboutHero() {
             We&apos;re a growing team of developers, designers, and strategists who believe technology should solve real problems, not create new ones.
           </p>
           <p className="text-read text-muted-foreground leading-relaxed mb-8">
-            Since 2024, we&apos;ve been helping businesses modernize their digital presence through clean code, thoughtful design, and practical solutions that actually work.
+            Since 2025, we&apos;ve been helping businesses modernize their digital presence through clean code, thoughtful design, and practical solutions that actually work.
           </p>
           <div className="flex flex-wrap gap-4">
             <AnimatedButton href="/contact" size="md">

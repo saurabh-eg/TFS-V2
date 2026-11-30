@@ -118,8 +118,8 @@ function ArticleContent({ post }: { post: BlogPostData }) {
           .blog-content h1 { font-size: 2.25rem; font-weight: 700; margin-top: 2rem; margin-bottom: 1rem; color: #fff; font-family: var(--font-heading, inherit); line-height: 1.2; }
           .blog-content h2 { font-size: 1.75rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 0.75rem; color: #fff; font-family: var(--font-heading, inherit); line-height: 1.3; }
           .blog-content h3 { font-size: 1.375rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.5rem; color: #fff; font-family: var(--font-heading, inherit); line-height: 1.4; }
-          .blog-content p { color: #999996; line-height: 1.8; margin-bottom: 1.25rem; font-size: 1.05rem; text-align: justify; text-wrap: pretty; }
-          @media (max-width: 639px) { .blog-content p { hyphens: auto; } }
+          .blog-content p { color: #999996; line-height: 1.8; margin-bottom: 1.25rem; font-size: 1.05rem; text-wrap: pretty; }
+          @media (min-width: 640px) { .blog-content p { text-align: justify; } }
           .blog-content strong, .blog-content b { color: #fff; font-weight: 600; }
           .blog-content a { color: #EB7416; text-decoration: underline; }
           .blog-content a:hover { color: #FF8C2E; }
