@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
-import { Calendar, Clock, ArrowLeft, Share2, Twitter, Linkedin, Facebook, User, Tag, ArrowRight } from "@/components/icons";
+import { Calendar, Clock, ArrowLeft, Share2, Twitter, Linkedin, Facebook, User, Tag, ArrowRight, Plus } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
 import { AnimatedButton } from "@/components/ui/animated-button";
 import { Card, CardImage } from "@/components/ui/card";
@@ -138,10 +138,39 @@ function ArticleContent({ post }: { post: BlogPostData }) {
           .blog-content th, .blog-content td { padding: 0.75rem 1rem; border: 1px solid rgba(255,255,255,0.1); text-align: left; }
           .blog-content th { background: #0a0a0a; color: #fff; font-weight: 600; }
           .blog-content td { color: #999996; }
+          .blog-faq-answer p:last-child, .blog-faq-answer ul:last-child, .blog-faq-answer ol:last-child { margin-bottom: 0; }
         `}</style>
         {/* Posts are Markdown files; react-markdown never renders raw HTML, so no script can run. */}
         <article className="blog-content max-w-none">
           <ReactMarkdown>{post.content}</ReactMarkdown>
+
+          {post.faqs.length > 0 && (
+            <section aria-labelledby="faq-heading">
+              <h2 id="faq-heading">
+                Frequently asked <span className="text-gold">questions</span>
+              </h2>
+              {/* <details> keeps every answer in the HTML, matching the FAQPage schema. */}
+              <div className="mt-6 space-y-3">
+                {post.faqs.map((faq, i) => (
+                  <details
+                    key={faq.question}
+                    className="group rounded-xl border border-white/10 bg-card-dark/40 open:border-gold/30 transition-colors"
+                    open={i === 0}
+                  >
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-left font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+                      {faq.question}
+                      <Plus className="w-5 h-5 shrink-0 text-gold transition-transform duration-300 group-open:rotate-45" />
+                    </summary>
+                    <div className="blog-faq-answer px-5 pb-5">
+                      <ReactMarkdown>{faq.answer}</ReactMarkdown>
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {post.contentAfter && <ReactMarkdown>{post.contentAfter}</ReactMarkdown>}
         </article>
 
         {/* Tags */}

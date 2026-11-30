@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogPostClient from "./BlogPostClient";
-import type { BlogPostData } from "./types";
+import type { BlogFAQ, BlogPostData } from "./types";
 import { getAllPosts, getPost, type BlogPost } from "@/lib/content/blog";
 import { siteConfig } from "@/config/site";
 
@@ -12,12 +12,67 @@ export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
 }
 
+/**
+ * Splits a post at its "## Frequently Asked Questions" section. Questions are
+ * "### Q: ...?", "### ...?" or "**...?**" lines; each answer is the Markdown
+ * up to the next question. The section ends at the next "## " heading.
+ */
+function splitFaqSection(markdown: string): { before: string; faqs: BlogFAQ[]; after: string } {
+  const lines = markdown.split("\n");
+  const start = lines.findIndex((l) => /^##\s+(faqs?|frequently asked questions)\s*$/i.test(l.trim()));
+  if (start === -1) return { before: markdown, faqs: [], after: "" };
+  let end = lines.findIndex((l, i) => i > start && /^##\s/.test(l.trim()));
+  if (end === -1) end = lines.length;
+
+  const faqs: BlogFAQ[] = [];
+  let current: BlogFAQ | null = null;
+  const body: string[] = [];
+  const push = () => {
+    if (current) {
+      current.answer = body.join("\n").trim();
+      if (current.answer) faqs.push(current);
+    }
+    body.length = 0;
+  };
+  for (const line of lines.slice(start + 1, end)) {
+    const t = line.trim();
+    const plain = t.replace(/^#+\s*/, "").replace(/^\*\*/, "").replace(/\*\*$/, "").replace(/^Q:\s*/, "").trim();
+    if ((t.startsWith("#") || (t.startsWith("**") && t.endsWith("**"))) && plain.endsWith("?")) {
+      push();
+      current = { question: plain, answer: "" };
+    } else if (current) {
+      body.push(line);
+    }
+  }
+  push();
+
+  if (faqs.length === 0) return { before: markdown, faqs: [], after: "" };
+  return {
+    before: lines.slice(0, start).join("\n").trim(),
+    faqs,
+    after: lines.slice(end).join("\n").trim(),
+  };
+}
+
+/** Markdown to plain text for schema: links keep their text, emphasis and code marks go. */
+function plainText(markdown: string) {
+  return markdown
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*|`/g, "")
+    .replace(/^\s*[-*]\s+/gm, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function toClientPost(post: BlogPost, withContent = true): BlogPostData {
+  const split = withContent ? splitFaqSection(post.content) : { before: "", faqs: [], after: "" };
   return {
     slug: post.slug,
     title: post.title,
     excerpt: post.excerpt,
-    content: withContent ? post.content : "",
+    content: split.before,
+    faqs: split.faqs,
+    contentAfter: split.after,
     image: post.image,
     category: post.category,
     categoryLabel: post.categoryLabel,
@@ -126,7 +181,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const url = `${siteConfig.url}/blog/${post.slug}`;
   const isoDate = post.date ? new Date(post.date).toISOString() : undefined;
   const isoUpdated = post.updated ? new Date(post.updated).toISOString() : isoDate;
-  const faqs = extractFaqs(post.content);
+  // The FAQ section when the post has one (exactly what the accordion shows), otherwise any question headings.
+  const sectionFaqs = splitFaqSection(post.content).faqs;
+  const faqs =
+    sectionFaqs.length > 0
+      ? sectionFaqs.map((f) => ({ question: f.question, answer: plainText(f.answer) }))
+      : extractFaqs(post.content);
 
   const schemas: object[] = [
     {
