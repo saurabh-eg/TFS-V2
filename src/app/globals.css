@@ -188,6 +188,24 @@ body {
   overflow-x: hidden;
 }
 
+/*
+ * .text-read: justified long-form text (blog posts, case studies, FAQs, legal).
+ * Opt-in on purpose: short card text and centered blurbs look worse justified.
+ * Phones also hyphenate, so narrow lines don't open wide gaps.
+ */
+@layer components {
+  .text-read {
+    text-align: justify;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 639px) {
+    .text-read {
+      hyphens: auto;
+    }
+  }
+}
+
 /* Make all buttons have pointer cursor */
 button,
 [type="button"],

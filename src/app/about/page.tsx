@@ -33,10 +33,10 @@ function AboutHero() {
             Building Digital Solutions That Drive{" "}
             <span className="text-accent">Real Results</span>
           </h1>
-          <p className="text-muted-foreground text-lg leading-relaxed mb-6">
+          <p className="text-read text-muted-foreground text-lg leading-relaxed mb-6">
             We&apos;re a growing team of developers, designers, and strategists who believe technology should solve real problems, not create new ones.
           </p>
-          <p className="text-muted-foreground leading-relaxed mb-8">
+          <p className="text-read text-muted-foreground leading-relaxed mb-8">
             Since 2024, we&apos;ve been helping businesses modernize their digital presence through clean code, thoughtful design, and practical solutions that actually work.
           </p>
           <div className="flex flex-wrap gap-4">

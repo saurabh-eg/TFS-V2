@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Home, Atom, Repeat, Landmark, Sigma, type IconComponent } from "@/components/icons";
 import Image from "next/image";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { siteConfig } from "@/config/site";
 
 // ===========================================
 // Client Data
@@ -42,7 +43,7 @@ export function ClientsMarquee() {
                     className="text-lg md:text-xl text-muted-foreground/80 font-medium tracking-tight"
                 >
                     Trusted by{" "}
-                    <span className="text-foreground font-heading font-black italic tracking-tighter">20+</span>{" "}
+                    <span className="text-foreground font-heading font-black italic tracking-tighter">{siteConfig.business.clients}</span>{" "}
                     Companies We&apos;ve Proudly Served
                 </motion.p>
                 <div className="h-1 w-24 bg-accent mx-auto mt-4" />

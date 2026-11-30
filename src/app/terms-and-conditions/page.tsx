@@ -84,7 +84,7 @@ export default function TermsAndConditionsPage() {
             {/* Content */}
             <section className="pb-24 px-6">
                 <div className="max-w-3xl mx-auto">
-                    <p className="text-[#bcbdb9] text-lg leading-relaxed mb-12">
+                    <p className="text-read text-[#bcbdb9] text-lg leading-relaxed mb-12">
                         Please read these terms carefully before using our services.
                     </p>
 
@@ -102,7 +102,7 @@ export default function TermsAndConditionsPage() {
                                         <h2 className="text-base font-semibold text-white mb-3">
                                             {section.title}
                                         </h2>
-                                        <p className="text-[#bcbdb9] leading-relaxed text-sm">
+                                        <p className="text-read text-[#bcbdb9] leading-relaxed text-sm">
                                             {section.content}
                                         </p>
                                     </div>

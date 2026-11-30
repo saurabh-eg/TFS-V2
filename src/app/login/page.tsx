@@ -79,22 +79,9 @@ export default function LoginPage() {
 
                     <div>
                         <div className="w-16 h-1 bg-[#e5b941] mb-8" />
-                        <blockquote className="text-2xl text-white font-light leading-relaxed mb-6">
-                            &ldquo;Tech Field Solution transformed our digital presence completely. Their team delivered beyond expectations.&rdquo;
-                        </blockquote>
-                        <div className="flex items-center gap-4">
-                            <Image
-                                src="/images/team/team-2.webp"
-                                alt="Sarah Johnson"
-                                width={48}
-                                height={48}
-                                className="w-12 h-12 rounded-full object-cover"
-                            />
-                            <div>
-                                <div className="text-white font-medium">Sarah Johnson</div>
-                                <div className="text-[#999996] text-sm">CEO, Startup Inc.</div>
-                            </div>
-                        </div>
+                        <p className="text-2xl text-white font-light leading-relaxed">
+                            Sign in to manage inquiries, job openings and applications.
+                        </p>
                     </div>
 
                     <div className="text-[#999996] text-sm">

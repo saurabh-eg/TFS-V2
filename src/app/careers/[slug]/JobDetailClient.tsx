@@ -160,28 +160,9 @@ export function JobDetailClient({ job }: { job: Job }) {
 
 
 
-                            <h1 className="text-4xl md:text-6xl lg:text-[74px] font-bold mb-12 font-heading leading-[1.1] tracking-tight max-w-4xl">
+                            <h1 className="text-4xl md:text-6xl lg:text-[74px] font-bold mb-16 md:mb-20 font-heading leading-[1.1] tracking-tight max-w-4xl">
                                 <span className="text-white">{job.title.split(' ')[0]}</span> <span className="text-gold">{job.title.split(' ').slice(1).join(' ')}</span>
                             </h1>
-
-                            <div className="flex flex-col items-center gap-8 mb-20">
-                                {/* Human Connection: The Hiring Lead */}
-                                <div className="flex items-center gap-4 bg-[#1e2939] rounded-full pl-2 pr-6 py-2 border border-white/10 hover:border-gold/30 transition-colors">
-                                    <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-gold/30">
-                                        <Image
-                                            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100&h=100"
-                                            alt="Hiring Specialist"
-                                            width={40}
-                                            height={40}
-                                            className="object-cover"
-                                        />
-                                    </div>
-                                    <div className="text-left">
-                                        <p className="text-white text-xs font-bold leading-tight">Sarah Jenkins</p>
-                                        <p className="text-white/40 text-[9px] uppercase tracking-widest font-bold">Hiring Specialist</p>
-                                    </div>
-                                </div>
-                            </div>
 
 
                             {/* Job Quick Info - Refined Asymmetric Cards */}
@@ -232,7 +213,7 @@ export function JobDetailClient({ job }: { job: Job }) {
                                 <div className="w-8 h-1 bg-gold rounded-full" />
                                 About the Role
                             </h2>
-                            <div className="prose prose-invert prose-lg text-muted-foreground leading-relaxed max-w-none">
+                            <div className="text-read prose prose-invert prose-lg text-muted-foreground leading-relaxed max-w-none">
                                 <p>{job.description}</p>
                                 <p>
                                     We believe in building products that matter. As a {job.title}, you&apos;ll play a crucial role in shaping our technology and culture. You will work with a team of passionate individuals who are dedicated to excellence.

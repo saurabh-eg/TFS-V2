@@ -238,7 +238,7 @@ function StorySection({ project, posts }: { project: ProjectData; posts: Project
             <div key={block.id} id={block.id}>
               <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4">{block.title}</h2>
               <div className="space-y-4 max-w-3xl">
-                <Paragraphs text={block.text} className="text-muted-foreground text-lg leading-relaxed" />
+                <Paragraphs text={block.text} className="text-read text-muted-foreground text-lg leading-relaxed" />
               </div>
             </div>
           ))}
@@ -386,7 +386,7 @@ function FAQSection({ faqs, title }: { faqs: ProjectFAQ[]; title: string }) {
                 {faq.question}
                 <Plus className="w-5 h-5 shrink-0 text-gold transition-transform duration-300 group-open:rotate-45" />
               </summary>
-              <p className="px-5 pb-5 text-muted-foreground leading-relaxed">{faq.answer}</p>
+              <p className="text-read px-5 pb-5 text-muted-foreground leading-relaxed">{faq.answer}</p>
             </details>
           ))}
         </div>

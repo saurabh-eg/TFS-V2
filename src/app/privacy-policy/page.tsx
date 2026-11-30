@@ -88,7 +88,7 @@ export default function PrivacyPolicyPage() {
             <section className="pb-24 px-6">
                 <div className="max-w-3xl mx-auto">
                     <div className="prose prose-invert max-w-none">
-                        <p className="text-[#bcbdb9] text-lg leading-relaxed mb-12">
+                        <p className="text-read text-[#bcbdb9] text-lg leading-relaxed mb-12">
                             At Tech Field Solution, we respect your privacy and are committed to protecting your personal data.
                         </p>
 
@@ -105,7 +105,7 @@ export default function PrivacyPolicyPage() {
                                     </div>
                                     <div className="pl-10 space-y-3">
                                         {section.content.map((item, i) => (
-                                            <p key={i} className="text-[#bcbdb9] leading-relaxed text-sm">
+                                            <p key={i} className="text-read text-[#bcbdb9] leading-relaxed text-sm">
                                                 {item}
                                             </p>
                                         ))}

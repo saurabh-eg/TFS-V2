@@ -468,7 +468,7 @@ function FAQItem({
         className="overflow-hidden"
         aria-hidden={!isOpen}
       >
-        <p className="pt-4 text-muted-foreground text-sm md:text-base leading-relaxed">
+        <p className="text-read pt-4 text-muted-foreground text-sm md:text-base leading-relaxed">
           {faq.answer}
         </p>
       </motion.div>
