@@ -334,7 +334,7 @@ export const services: Service[] = [
       { step: "04", title: "Grow every month", description: "Content, links, tracking and a monthly report on rankings, traffic and leads." },
     ],
     engagement: RETAINER_ENGAGEMENT,
-    projects: ["daytourguides"],
+    projects: [],
     faqs: [
       { question: "How long does SEO take?", answer: "Technical fixes show within weeks; competitive rankings usually take 3 to 6 months of steady work." },
       { question: "Do you guarantee first-page rankings?", answer: "No honest agency can guarantee rankings. We commit to the work, clear reporting and measurable progress." },

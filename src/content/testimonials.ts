@@ -16,7 +16,7 @@ export interface Testimonial {
   videoUrl?: string;
 }
 
-// Approved by the client on 2026-11-29 (keep his written approval on file). No star rating: he gave none.
+// Each quote is approved in writing by the client (keep the approvals on file). No star ratings: none were given.
 export const testimonials: Testimonial[] = [
   {
     id: "shashwat-kumar-doctor-help",
@@ -25,5 +25,14 @@ export const testimonials: Testimonial[] = [
     clientName: "Shashwat Kumar",
     clientRole: "Founder",
     company: "Doctor Help",
+  },
+  // Approved by the client on 2026-11-30.
+  {
+    id: "christos-azoidis-daytourguides",
+    content:
+      "Tech Field Solution built our whole marketplace, from bookings and payments to the guide dashboard. Travellers now book and pay for tours in their own language, and our guides manage everything in one place. The team understood what a tour business needs, and they still build new features for us.",
+    clientName: "Christos Azoidis",
+    clientRole: "Founder",
+    company: "DayTourGuides",
   },
 ];
