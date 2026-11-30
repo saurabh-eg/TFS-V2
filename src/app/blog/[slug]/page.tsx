@@ -38,9 +38,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getPost(slug);
   if (!post) return { title: "Post Not Found" };
 
-  const title = `${post.title} | Tech Field Solution`;
-  const seoTitle = title.length > 60 ? `${title.slice(0, 57).trimEnd()}...` : title;
-  const description = post.excerpt.length > 155 ? `${post.excerpt.slice(0, 152).trimEnd()}...` : post.excerpt;
+  // An explicit seoTitle wins. Otherwise add the brand only when it fits, and never cut a title mid-word.
+  const branded = `${post.title} | Tech Field Solution`;
+  const seoTitle = post.seoTitle || (branded.length <= 60 ? branded : post.title);
+  const description = post.seoDescription || post.excerpt;
 
   return {
     title: { absolute: seoTitle },
@@ -53,14 +54,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       type: "article",
       publishedTime: post.date,
+      ...(post.updated ? { modifiedTime: post.updated } : {}),
       authors: [post.author],
       tags: post.tags,
       images: [{ url: absolute(post.image), width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
+      title: seoTitle,
+      description,
       images: [absolute(post.image)],
     },
   };
@@ -77,15 +79,28 @@ function extractFaqs(markdown: string) {
   let answer: string[] = [];
   const flush = () => {
     if (question && answer.length > 0) {
-      faqs.push({ question, answer: answer.join(" ").replace(/\s+/g, " ").trim() });
+      // Plain text for the schema: links keep their text, bold and code marks go.
+      const text = answer
+        .join(" ")
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/\*\*|`/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      faqs.push({ question, answer: text });
     }
     answer = [];
   };
   for (const line of markdown.split("\n")) {
     const t = line.trim();
-    if ((t.startsWith("##") || t.startsWith("**")) && t.endsWith("?")) {
+    // "## Q: ...?", "### ...?" or a bold line "**...?**"; the "Q:" prefix is not part of the question.
+    const plain = t.replace(/^#+\s*/, "").replace(/^\*\*/, "").replace(/\*\*$/, "").replace(/^Q:\s*/, "").trim();
+    if ((t.startsWith("##") || t.startsWith("**")) && plain.endsWith("?")) {
       flush();
-      question = t.replace(/^#+\s*/, "").replace(/^\*\*Q:\s*/, "").replace(/^\*\*\s*/, "").replace(/\*\*$/, "").trim();
+      question = plain;
+    } else if (t.startsWith("#")) {
+      // Any other heading ends the current answer.
+      flush();
+      question = "";
     } else if (question && t && !t.startsWith("-") && !t.startsWith("*") && !t.startsWith("#")) {
       answer.push(t);
     }
@@ -110,6 +125,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const url = `${siteConfig.url}/blog/${post.slug}`;
   const isoDate = post.date ? new Date(post.date).toISOString() : undefined;
+  const isoUpdated = post.updated ? new Date(post.updated).toISOString() : isoDate;
   const faqs = extractFaqs(post.content);
 
   const schemas: object[] = [
@@ -119,7 +135,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       headline: post.title,
       description: post.excerpt,
       image: absolute(post.image),
-      ...(isoDate ? { datePublished: isoDate, dateModified: isoDate } : {}),
+      ...(isoDate ? { datePublished: isoDate, dateModified: isoUpdated } : {}),
+      ...(post.tags.length > 0 ? { keywords: post.tags.join(", ") } : {}),
       author: { "@type": "Organization", name: post.author, url: siteConfig.url },
       publisher: {
         "@type": "Organization",

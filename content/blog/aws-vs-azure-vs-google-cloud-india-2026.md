@@ -1,5 +1,7 @@
 ---
 title: 'AWS vs Azure vs Google Cloud for Indian Businesses: Which Should You Choose?'
+seoTitle: 'AWS vs Azure vs Google Cloud for Indian Businesses (2026)'
+seoDescription: 'AWS, Azure or Google Cloud for your Indian business? An honest comparison of pricing in rupees, data residency, support and India-specific factors.'
 excerpt: >-
   Confused about which cloud provider is right for your Indian business? This
   honest comparison covers pricing in rupees, data residency, support quality,

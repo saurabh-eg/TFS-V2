@@ -1,5 +1,7 @@
 ---
 title: 'Custom Software vs Off-the-Shelf Software: What''s Right for Indian Businesses?'
+seoTitle: 'Custom vs Off-the-Shelf Software for Indian Businesses'
+seoDescription: 'Buy ready-made software or build custom? The real costs, benefits and decision criteria for Indian businesses weighing both options.'
 excerpt: >-
   Should you buy ready-made software or build custom? This guide breaks down the
   real costs, benefits, and decision criteria for Indian businesses considering

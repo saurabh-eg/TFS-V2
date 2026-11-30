@@ -82,6 +82,8 @@ testimonial:
     Tech Field Solution built our whole marketplace, from bookings and payments to the guide dashboard. Travellers now book and pay for tours in their own language, and our guides manage everything in one place. The team understood what a tour business needs, and they still build new features for us.
   author: Christos Azoidis
   role: Founder, DayTourGuides
+posts:
+  - nextjs-to-nestjs-api-migration
 faqs:
   - question: How long did it take to build DayTourGuides?
     answer: >-

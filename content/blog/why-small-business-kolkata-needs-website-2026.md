@@ -1,5 +1,7 @@
 ---
 title: Why Every Small Business in Kolkata Needs a Professional Website in 2026
+seoTitle: 'Why Small Businesses in Kolkata Need a Website in 2026'
+seoDescription: 'Still relying on a Facebook page or JustDial listing? Why a professional website is the most important digital step for a Kolkata small business.'
 excerpt: >-
   Still relying on a Facebook page or JustDial listing? Here is why a
   professional website is the single most important digital investment for a

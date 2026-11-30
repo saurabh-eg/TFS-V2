@@ -1,5 +1,6 @@
 ---
 title: 'Next.js vs React: Which Should Your Business Choose in 2026?'
+seoDescription: 'Next.js and React are not the same thing, and the wrong choice can cost months of rework. A plain-English guide for business owners.'
 excerpt: >-
   Next.js and React are not the same thing — and choosing the wrong one can cost
   you months of rework. This non-technical guide helps business owners

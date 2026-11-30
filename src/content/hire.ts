@@ -32,8 +32,8 @@ export interface HirePage {
   projects: string[];
   faqs: ServiceFAQ[];
   /** Related links: other hire pages ("hire/<slug>") or services ("services/<slug>") */
+  /** "hire/<slug>", "services/<slug>" or "blog/<slug>" */
   related: string[];
-  /** Word used in the closing CTA: "Ready to hire <cta>?" */
   cta: string;
 }
 
@@ -159,7 +159,7 @@ export const hirePages: HirePage[] = [
       },
       ...COMMON_FAQS,
     ],
-    related: ["hire/react-developers", "hire/nodejs-developers", "services/web-development"],
+    related: ["hire/react-developers", "hire/nodejs-developers", "services/web-development", "blog/nextjs-to-nestjs-api-migration"],
     cta: "Next.js developers",
   },
   {
@@ -241,7 +241,7 @@ export const hirePages: HirePage[] = [
       },
       ...COMMON_FAQS,
     ],
-    related: ["hire/react-developers", "hire/nextjs-developers", "services/cloud-devops"],
+    related: ["hire/react-developers", "hire/nextjs-developers", "services/cloud-devops", "blog/nextjs-to-nestjs-api-migration"],
     cta: "Node.js developers",
   },
 ];

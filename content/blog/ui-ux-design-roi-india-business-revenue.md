@@ -1,5 +1,6 @@
 ---
 title: 'UI/UX Design ROI: How Good Design Increases Revenue for Indian Businesses'
+seoTitle: 'UI/UX Design ROI: How Good Design Increases Revenue'
 excerpt: >-
   Is investing in professional UI/UX design worth it? Research shows every ₹1
   spent on UX returns ₹100 in revenue. Here is how — with India-specific

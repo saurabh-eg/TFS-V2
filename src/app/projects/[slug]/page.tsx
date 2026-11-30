@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ProjectDetailClient, { type MoreProject } from "./ProjectDetailClient";
+import ProjectDetailClient, { type MoreProject, type ProjectPost } from "./ProjectDetailClient";
 import { getAllProjects, getProject } from "@/lib/content/projects";
+import { getPost } from "@/lib/content/blog";
 import { siteConfig } from "@/config/site";
 
 // Case studies come from content/projects/*.md and are built as static HTML at deploy time.
@@ -40,6 +41,11 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const url = `${siteConfig.url}/projects/${project.slug}`;
 
   // Three other case studies, same industry first.
+  const posts: ProjectPost[] = project.posts
+    .map((s) => getPost(s))
+    .filter((p) => p !== undefined)
+    .map((p) => ({ slug: p.slug, title: p.title }));
+
   const more: MoreProject[] = getAllProjects()
     .filter((p) => p.slug !== project.slug)
     .sort((a, b) => Number(b.industry === project.industry) - Number(a.industry === project.industry))
@@ -91,7 +97,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
       {schemas.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
-      <ProjectDetailClient project={project} more={more} />
+      <ProjectDetailClient project={project} more={more} posts={posts} />
     </>
   );
 }

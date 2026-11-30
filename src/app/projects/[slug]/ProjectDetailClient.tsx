@@ -42,9 +42,16 @@ export interface MoreProject {
   coverImage: string;
 }
 
+/** A blog post written about this project. */
+export interface ProjectPost {
+  slug: string;
+  title: string;
+}
+
 interface ProjectDetailClientProps {
   project: ProjectData;
   more: MoreProject[];
+  posts: ProjectPost[];
 }
 
 // ===========================================
@@ -204,7 +211,7 @@ function ResultsStrip({ results }: { results: Result[] }) {
 // Story (overview, challenge, solution, outcome) + facts sidebar
 // ===========================================
 
-function StorySection({ project }: { project: ProjectData }) {
+function StorySection({ project, posts }: { project: ProjectData; posts: ProjectPost[] }) {
   const blocks = [
     { id: "overview", title: <>Project <span className="text-gold">Overview</span></>, text: project.overview },
     { id: "challenge", title: <>The <span className="text-gold">Challenge</span></>, text: project.challenge },
@@ -265,6 +272,25 @@ function StorySection({ project }: { project: ProjectData }) {
                   </span>
                 ))}
               </div>
+            </div>
+          )}
+
+          {posts.length > 0 && (
+            <div className="rounded-2xl border border-white/10 bg-card-dark/50 p-6">
+              <h3 className="text-lg font-heading font-semibold text-foreground mb-4">From our blog</h3>
+              <ul className="space-y-3">
+                {posts.map((post) => (
+                  <li key={post.slug}>
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="group flex items-start gap-2 text-sm text-foreground/90 hover:text-gold transition-colors"
+                    >
+                      <span>{post.title}</span>
+                      <ArrowRight className="w-4 h-4 mt-0.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
@@ -493,12 +519,12 @@ function ProjectCTA() {
 // Main Component
 // ===========================================
 
-export default function ProjectDetailClient({ project, more }: ProjectDetailClientProps) {
+export default function ProjectDetailClient({ project, more, posts }: ProjectDetailClientProps) {
   return (
     <main>
       <ProjectHero project={project} />
       <ResultsStrip results={project.results} />
-      <StorySection project={project} />
+      <StorySection project={project} posts={posts} />
       <FeaturesSection features={project.features} />
       {project.gallery.length > 0 && <GallerySection gallery={project.gallery} title={project.title} />}
       {project.testimonial && <TestimonialSection testimonial={project.testimonial} />}

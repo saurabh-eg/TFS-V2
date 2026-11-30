@@ -1,5 +1,6 @@
 ---
 title: 'The Complete Web Development Process: From Idea to Live Website'
+seoTitle: 'Web Development Process: From Idea to Live Website'
 excerpt: >-
   What actually happens when you hire a web development company? This
   step-by-step guide walks you through every phase so you know what to expect.

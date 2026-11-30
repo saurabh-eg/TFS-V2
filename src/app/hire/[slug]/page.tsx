@@ -8,6 +8,7 @@ import { hirePages, getHirePage } from "@/content/hire";
 import { getService } from "@/content/services";
 import { getProject } from "@/lib/content/projects";
 import { siteConfig } from "@/config/site";
+import { getPost } from "@/lib/content/blog";
 
 // Hire pages come from src/content/hire.ts and are built as static HTML.
 export const dynamicParams = false;
@@ -29,9 +30,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-/** Turns "hire/<slug>" or "services/<slug>" into a link card. */
+/** Turns "hire/<slug>", "services/<slug>" or "blog/<slug>" into a link card. */
 function relatedLink(ref: string): RelatedService | undefined {
   const [kind, slug] = ref.split("/");
+  if (kind === "blog") {
+    const p = getPost(slug);
+    return p && { href: `/blog/${p.slug}`, title: p.title, shortDescription: p.excerpt };
+  }
   if (kind === "hire") {
     const p = getHirePage(slug);
     return p && { href: `/hire/${p.slug}`, title: p.title, shortDescription: p.shortDescription };

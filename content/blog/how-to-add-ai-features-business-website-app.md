@@ -1,5 +1,6 @@
 ---
 title: How to Add AI Features to Your Business Website or App in 2026
+seoTitle: 'How to Add AI Features to Your Website or App in 2026'
 excerpt: >-
   7 specific AI features Indian businesses can add to their website or app today
   — with realistic costs and implementation timelines.

@@ -1,5 +1,7 @@
 ---
 title: 'React Native vs Flutter in 2026: The Complete Guide for App Owners'
+seoTitle: 'React Native vs Flutter in 2026: Guide for App Owners'
+seoDescription: 'React Native or Flutter? A business-focused comparison of cost, performance, hiring and long-term risk for cross-platform apps in 2026.'
 excerpt: >-
   React Native or Flutter — which cross-platform framework should you choose? A
   business-focused comparison covering cost, performance, talent availability,

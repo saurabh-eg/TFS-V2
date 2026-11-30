@@ -26,6 +26,9 @@ export interface BlogPostMeta {
   readTime: string;
   tags: string[];
   featured: boolean;
+  seoTitle: string;
+  seoDescription: string;
+  updated: string;
 }
 
 export interface BlogPost extends BlogPostMeta {
@@ -45,7 +48,8 @@ function toDateLabel(iso: string) {
 function readPost(file: string): BlogPost {
   const slug = file.replace(/\.md$/, "");
   const { data, content } = matter(fs.readFileSync(path.join(BLOG_DIR, file), "utf8"));
-  const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date ?? "");
+  const isoDay = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v ?? ""));
+  const date = isoDay(data.date);
   return {
     slug,
     title: String(data.title ?? slug),
@@ -62,6 +66,9 @@ function readPost(file: string): BlogPost {
     readTime: String(data.readTime ?? ""),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     featured: Boolean(data.featured),
+    seoTitle: String(data.seoTitle ?? ""),
+    seoDescription: String(data.seoDescription ?? ""),
+    updated: data.updated ? isoDay(data.updated) : "",
     content: content.trim(),
   };
 }

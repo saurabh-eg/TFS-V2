@@ -1,5 +1,9 @@
 ---
 title: 'How We Moved a Next.js App to a Separate NestJS API Without Stopping Bookings'
+seoTitle: 'Next.js to NestJS Migration Without Stopping Bookings'
+seoDescription: >-
+  How we moved a live Next.js app with 131 API routes to a separate NestJS
+  API, one area at a time, while it kept taking bookings. Steps and lessons.
 excerpt: >-
   DayTourGuides started as one Next.js app with 131 API routes. Here is how we
   split it into a Next.js website and a NestJS API, one area at a time, while
@@ -14,7 +18,7 @@ authorImage: /images/team/team-1.webp
 authorBio: >-
   Tech Field Solution is a software company in Kolkata building web platforms,
   mobile apps and APIs for clients in India and abroad.
-readTime: 7 min read
+readTime: 8 min read
 tags:
   - Next.js
   - NestJS
@@ -27,7 +31,7 @@ featured: true
 
 We launched it as one Next.js app on purpose. The pages, the API and the background jobs lived in one codebase, which let us ship fast and change things quickly while the business found its feet. Once bookings grew, the next step was clear: give the server side its own home.
 
-This post is how we split it into a Next.js website and a separate NestJS API, one area at a time, while the live site kept taking bookings. We will cover the method, the order we moved things in and why, how we kept it safe, and when we think a split like this is worth doing.
+This post is our Next.js to NestJS migration, step by step: how we split the app into a Next.js website and a separate NestJS API, one area at a time, while the live site kept taking bookings. We will cover the method, the order we moved things in and why, how we kept it safe, and when we think a split like this is worth doing.
 
 ## Why split it
 
@@ -101,7 +105,7 @@ Every area was tested on staging before it went anywhere near real travellers:
 - **Separate staging and production.** The website and the API each deploy on their own to both.
 - **Automatic rollback.** If a new release does not come up healthy, the deploy rolls itself back.
 - **Safe test bookings.** Staging is locked to test data and test payments, so a test booking can never touch real money.
-- **Checks on every change.** Each push runs the type check, the tests and the build. The API has 62 test files that run in seconds without a database or network, so they run all the time.
+- **Checks on every change.** Each push runs the type check, the tests and the build. The API has 62 test files, and they run without a database or network, so they are quick to run on every change.
 
 This careful review on staging is what lets us roll the API out to the live site in stages, with travellers booking as normal throughout.
 
@@ -128,5 +132,29 @@ We would think about it when:
 - different people work on the front end and the back end
 
 If you do it, our advice is the same as what worked here. Organise the app into modules first, write the contract down, make the pages call an API client, then move one area at a time, simplest first. And keep staging well away from real money.
+
+## Frequently asked questions
+
+**How long does a Next.js to NestJS migration take?**
+
+It depends on the size of the app. DayTourGuides had 131 API routes. Organising the code and writing the contracts took about a month, done alongside normal work, and moving the server code into NestJS took about two weeks after that.
+
+**Will the website go down during the migration?**
+
+No, not when it is done in stages. The live site keeps running on the existing app while each area is moved and tested on staging. Travellers on DayTourGuides kept booking the whole time.
+
+**Do I need to rebuild my Next.js front end?**
+
+No. The pages and design stay as they are. What changes is where a page gets its data: it calls the API through a client layer instead of reaching into the database.
+
+**Why NestJS and not plain Express?**
+
+NestJS gives a large API a fixed structure: modules, controllers, services, guards, scheduled jobs and WebSockets are all built in, so every area of the code looks the same. We run it on Fastify, which is fast and works well with NestJS.
+
+**Can I keep my API inside Next.js instead?**
+
+Yes. Next.js route handlers are a good fit for many apps. A separate API pays off when you take payments, need the same API for a mobile app, or run background jobs and live features alongside the site.
+
+## Work with us
 
 If you are planning a move like this, or need a team to build your API, see our [Node.js developers](/hire/nodejs-developers) and [Next.js developers](/hire/nextjs-developers) pages, or read the full [DayTourGuides case study](/projects/daytourguides). Or just [tell us about your project](/contact). After a free call we send a fixed quote.

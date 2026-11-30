@@ -50,6 +50,8 @@ export interface Project {
   seoTitle: string;
   seoDescription: string;
   faqs: ProjectFAQ[];
+  /** Slugs of blog posts written about this project. */
+  posts: string[];
 }
 
 const PROJECTS_DIR = path.join(process.cwd(), "content", "projects");
@@ -87,6 +89,7 @@ function readProject(file: string): Project {
     testimonial: t && t.quote ? { quote: str(t.quote), author: str(t.author), role: str(t.role) } : null,
     seoTitle: str(data.seoTitle),
     seoDescription: str(data.seoDescription),
+    posts: Array.isArray(data.posts) ? data.posts.map(String) : [],
     faqs: Array.isArray(data.faqs)
       ? data.faqs
           .map((f: { question?: unknown; answer?: unknown }) => ({ question: str(f.question), answer: str(f.answer) }))

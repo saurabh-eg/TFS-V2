@@ -1,5 +1,7 @@
 ---
 title: 'Mobile App Development Cost in India 2026: Complete Pricing Guide'
+seoTitle: 'Mobile App Development Cost in India 2026: Pricing Guide'
+seoDescription: 'What does a mobile app cost in India in 2026? Real cost ranges for Android, iOS and cross-platform apps, with timelines and hidden fees to watch.'
 excerpt: >-
   Planning to build a mobile app in India? This detailed pricing guide breaks
   down real costs for Android, iOS and cross-platform apps with timelines and

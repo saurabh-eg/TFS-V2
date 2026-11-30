@@ -1,5 +1,7 @@
 ---
 title: 'How to Choose the Right Software Company in Kolkata: 2026 Buyer''s Guide'
+seoTitle: 'How to Choose a Software Company in Kolkata (2026 Guide)'
+seoDescription: 'Hundreds of IT companies in Kolkata, so how do you pick one? 8 concrete checks to run on any software company before you sign a contract.'
 excerpt: >-
   With hundreds of IT companies in Kolkata, picking the right one is
   challenging. This guide gives you 8 concrete criteria to evaluate any software
